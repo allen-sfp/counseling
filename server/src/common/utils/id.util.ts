@@ -53,4 +53,8 @@ export const IdPrefix = {
   xhsAccount: 'xa_',
   xhsNote: 'xn_',
   xhsScript: 'xs_',
+  // 测试小程序（v1.4）
+  quizSession: 'qs_',
+  quizResult: 'qr_',
+  quizReport: 'qrp_',
 } as const;

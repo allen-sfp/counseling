@@ -24,6 +24,7 @@ import { ImModule } from './modules/im/im.module';
 import { MarketingModule } from './modules/marketing/marketing.module';
 import { OrderModule } from './modules/order/order.module';
 import { PermissionModule } from './modules/permission/permission.module';
+import { QuizModule } from './modules/quiz/quiz.module';
 import { ScheduleModule } from './modules/schedule/schedule.module';
 import { SettlementModule } from './modules/settlement/settlement.module';
 import { SharedModule } from './modules/shared/shared.module';
@@ -58,6 +59,7 @@ import { XhsModule } from './modules/xhs/xhs.module';
     GrowthModule,
     CounselorModule,
     AssessmentModule,
+    QuizModule,
     ClientModule,
     OrderModule,
     SettlementModule,
