@@ -35,9 +35,15 @@ async function main(): Promise<void> {
   try {
     // ---------- 1. 登录 ----------
     console.log('\n[1] C端登录（WX_MOCK）');
-    const login = await api().post('/api/c/auth/wx-login').send({ code: 'smoke-quiz-user-001' });
+    // 每次用独立 code，避免历史额度/订单污染断言（WX_MOCK 下 code 即用户标识）
+    const loginCode = `smoke-quiz-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+    const login = await api().post('/api/c/auth/wx-login').send({ code: loginCode });
     ok(login.status === 200, `登录返回 200 (实际 ${login.status})`, login.body);
-    token = login.body?.data?.accessToken ?? login.body?.accessToken ?? '';
+    token =
+      login.body?.data?.tokens?.accessToken ??
+      login.body?.data?.accessToken ??
+      login.body?.accessToken ??
+      '';
     ok(!!token, '拿到 accessToken', login.body);
     const auth = { Authorization: `Bearer ${token}` };
 
@@ -94,6 +100,58 @@ async function main(): Promise<void> {
     ok(report.status === 200, '报告详情 200', report.body);
     ok(report.body?.data?.unlocked === false, '初始未解锁');
     ok(report.body?.data?.suggestion === null, '未解锁无建议文案');
+
+    // ---------- 4b. mock 支付买断（T-55~T-62，另一份报告）----------
+    console.log('\n[4b] mock 微信支付买断完整报告');
+    // 先造第二份未解锁报告（GAD-7 再测一次）
+    const payS = await api().post('/api/q/sessions').set(auth).send({ quizId: 'GAD7' });
+    const paySid = payS.body?.data?.sessionId;
+    for (const q of (payS.body?.data?.questions ?? [])) {
+      await api().post(`/api/q/sessions/${paySid}/answers`).set(auth).send({ no: q.no, option: '1' });
+    }
+    const paySub = await api().post(`/api/q/sessions/${paySid}/submit`).set(auth).send({});
+    const payReportId = paySub.body?.data?.reportId;
+    ok(!!payReportId, '支付链路拿到报告ID', paySub.body?.data);
+    const idemKey = `idem_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const payOrder = await api().post('/api/g/payments/order').set(auth).send({
+      reportId: payReportId,
+      idempotencyKey: idemKey,
+    });
+    ok(payOrder.status === 201 || payOrder.status === 200, '创建买断订单成功', payOrder.body);
+    ok(payOrder.body?.data?.amountCent === 990, `金额服务端锁定 990 分 (实际 ${payOrder.body?.data?.amountCent})`);
+    ok(payOrder.body?.data?.provider === 'mock_wechat', 'provider=mock_wechat');
+    ok(!!payOrder.body?.data?.payParams?.package, '返回模拟收银台参数');
+    const outTradeNo = payOrder.body?.data?.outTradeNo;
+
+    // 幂等：同幂等键不重复建单（outTradeNo 应一致）
+    const payOrderAgain = await api().post('/api/g/payments/order').set(auth).send({
+      reportId: payReportId,
+      idempotencyKey: idemKey,
+    });
+    ok(
+      payOrderAgain.body?.data?.outTradeNo === outTradeNo,
+      '同幂等键复用不重复建单',
+      payOrderAgain.body?.data,
+    );
+
+    // 模拟支付成功
+    const payConfirm = await api().post('/api/g/payments/mock/confirm').set(auth).send({
+      outTradeNo,
+      success: true,
+    });
+    ok(payConfirm.body?.data?.paid === true, '模拟支付成功', payConfirm.body?.data);
+    ok(payConfirm.body?.data?.unlocked === true, '支付后解锁报告');
+    // 幂等：同订单再次回调不再记账
+    const payConfirm2 = await api().post('/api/g/payments/mock/confirm').set(auth).send({
+      outTradeNo,
+      success: true,
+    });
+    ok(payConfirm2.body?.data?.idempotent === true, '重复回调幂等', payConfirm2.body?.data);
+    const payReport = await api().get(`/api/q/reports/${payReportId}`).set(auth);
+    ok(payReport.body?.data?.unlockStatus === 'paid', '报告状态=paid', payReport.body?.data);
+    // 订单状态查询
+    const payQuery = await api().get(`/api/g/payments/order/${outTradeNo}`).set(auth);
+    ok(payQuery.body?.data?.paid === true, '订单查询显示已支付', payQuery.body?.data);
 
     // ---------- 5. 额度解锁 ----------
     console.log('\n[5] 每周免费额度解锁（T-49~T-54）');

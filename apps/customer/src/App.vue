@@ -1,3 +1,5 @@
+<style src="./styles/quiz.css"></style>
+
 <script setup lang="ts">
 import { onLaunch, onShow } from '@dcloudio/uni-app';
 import { refreshMessageBadge } from './utils/badge';

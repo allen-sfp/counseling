@@ -1,0 +1,85 @@
+/* 测试小程序品牌主题（v1.4，#D98657 陶土暖色），全部以 .quiz-page 作用域隔离，避免影响旧咨询主站。 */
+.quiz-page {
+  min-height: 100vh;
+  background: #f6f2ec;
+  color: #3a3531;
+  font-size: 28rpx;
+  padding-bottom: 60rpx;
+  box-sizing: border-box;
+}
+
+.quiz-page .q-card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(90, 70, 50, 0.08);
+  margin-bottom: 24rpx;
+}
+
+.quiz-page .q-btn-primary {
+  background: linear-gradient(135deg, #d98657, #c26f42);
+  color: #fff;
+  border-radius: 22rpx;
+  font-weight: 700;
+  font-size: 30rpx;
+  box-shadow: 0 8rpx 20rpx rgba(217, 134, 87, 0.28);
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: none;
+}
+.quiz-page .q-btn-primary::after { border: none; }
+
+.quiz-page .q-btn-ghost {
+  background: #fff;
+  color: #c26f42;
+  border: 3rpx solid #d98657;
+  border-radius: 22rpx;
+  font-weight: 700;
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+}
+.quiz-page .q-btn-ghost::after { border: none; }
+
+.quiz-page .q-pill {
+  display: inline-block;
+  padding: 6rpx 20rpx;
+  border-radius: 40rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: #f8ede3;
+  color: #c26f42;
+}
+
+.quiz-page .q-muted { color: #807870; font-size: 24rpx; }
+.quiz-page .q-tiny { color: #a9a19a; font-size: 22rpx; }
+.quiz-page .q-bold { font-weight: 700; }
+.quiz-page .q-center { text-align: center; }
+.quiz-page .q-row { display: flex; align-items: center; gap: 18rpx; }
+.quiz-page .q-between { display: flex; align-items: center; justify-content: space-between; }
+
+.quiz-page .q-hd {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 0 24rpx;
+}
+.quiz-page .q-hd-title { font-size: 32rpx; font-weight: 700; }
+.quiz-page .q-hd-back { font-size: 44rpx; color: #807870; line-height: 1; }
+
+.quiz-page .q-sec-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin: 28rpx 0 18rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.quiz-page .q-sec-title .bar {
+  width: 6rpx;
+  height: 28rpx;
+  background: #d98657;
+  border-radius: 6rpx;
+}

@@ -1,3 +1,5 @@
+import { join } from 'path';
+import { existsSync } from 'fs';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestExpressApplication } from '@nestjs/platform-express';
@@ -17,6 +19,13 @@ export function configureHttpApp(app: NestExpressApplication): void {
   app.set('trust proxy', true);
 
   app.setGlobalPrefix(prefix);
+
+  // 图片脑力测静态资源（T-11）：mock 阶段由本地目录提供，生产应替换为 CDN/COS。
+  // seed 落库路径形如「图片测评题库/01_图形序列/SEQ-001_stem.png」，挂载根为其上级 quiz_images。
+  const imageDir = join(process.cwd(), 'src/database/seeds/data/quiz_images');
+  if (existsSync(imageDir)) {
+    app.useStaticAssets(imageDir, { prefix: `/${prefix}/static/quiz-images/` });
+  }
   app.enableCors({
     origin: true,
     credentials: true,

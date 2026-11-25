@@ -1,0 +1,232 @@
+<template>
+  <view class="quiz-page play">
+    <view class="q-hd">
+      <text class="q-hd-back" @click="onBack">‹</text>
+      <text class="q-hd-title">{{ quizName }}</text>
+      <text class="q-tiny" style="margin-left:auto">{{ answeredCount }}/{{ questions.length }}</text>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress">
+      <view class="progress-bar" :style="{ width: progressPercent + '%' }" />
+    </view>
+
+    <view v-if="loading" class="q-card q-center q-muted">题目加载中…</view>
+
+    <template v-else>
+      <view class="q-card question-card">
+        <text class="q-pill" v-if="current?.type === 'image'">图片脑力测</text>
+        <text class="q-pill" v-else-if="current?.type === 'likert'">状态自评</text>
+
+        <view class="q-title" v-if="current?.text">{{ current.no }}. {{ current.text }}</view>
+
+        <!-- 图片题：题面图 + 4 选项图 -->
+        <block v-if="current?.type === 'image'">
+          <image v-if="current.stemImage" class="stem-image" :src="imgUrl(current.stemImage)" mode="widthFix" />
+          <view class="option-grid">
+            <view
+              v-for="(opt, i) in imageOptions"
+              :key="i"
+              class="image-option"
+              :class="{ selected: selected === opt.value }"
+              @click="choose(opt.value)"
+            >
+              <image v-if="opt.image" :src="imgUrl(opt.image)" mode="aspectFit" class="option-img" />
+              <text class="option-label">{{ opt.value }}</text>
+            </view>
+          </view>
+        </block>
+
+        <!-- 文字题 / 李克特题 -->
+        <view v-else class="option-list">
+          <view
+            v-for="opt in textOptions"
+            :key="opt.value"
+            class="option-item"
+            :class="{ selected: selected === opt.value }"
+            @click="choose(opt.value)"
+          >
+            <view class="opt-dot">{{ opt.value }}</view>
+            <text class="opt-label">{{ opt.label }}</text>
+          </view>
+        </view>
+      </view>
+
+      <text class="q-tiny hint">请根据真实感受作答，选项没有对错之分 · 作答完全免费</text>
+    </template>
+
+    <view class="bottom-bar">
+      <button class="q-btn-primary" :disabled="!selected || submitting" @click="next">
+        {{ isLast ? '提交并查看结果' : '下一题' }}
+      </button>
+    </view>
+  </view>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { onLoad } from '@dcloudio/uni-app';
+import { quizApi, type PublicQuestion } from '../../api/quiz';
+
+const quizId = ref('');
+const quizName = ref('测评中');
+const kind = ref('');
+const sessionId = ref('');
+const questions = ref<PublicQuestion[]>([]);
+const currentNo = ref(1);
+const selected = ref('');
+const loading = ref(true);
+const submitting = ref(false);
+const startAt = Date.now();
+
+const current = computed(() => questions.value.find((q) => q.no === currentNo.value));
+const isLast = computed(() => currentNo.value >= questions.value.length);
+const answeredCount = computed(() => questions.value.filter((q) => q.no < currentNo.value).length);
+const progressPercent = computed(() =>
+  questions.value.length ? Math.round((answeredCount.value / questions.value.length) * 100) : 0,
+);
+const textOptions = computed(() =>
+  (current.value?.options || []).map((o, i) => ({
+    value: o.value ?? o.label ?? String(i),
+    label: o.label ?? o.value ?? '',
+  })),
+);
+const imageOptions = computed(() => {
+  const opts = current.value?.options || [];
+  const imgs = current.value?.optionImages || [];
+  return (opts.length ? opts : [{ value: 'A' }, { value: 'B' }, { value: 'C' }, { value: 'D' }]).map(
+    (o, i) => ({ value: o.value ?? String.fromCharCode(65 + i), image: imgs[i] }),
+  );
+});
+
+function imgUrl(path?: string): string {
+  if (!path) return '';
+  if (/^https?:\/\//.test(path)) return path;
+  // seed 路径形如「图片测评题库/01_图形序列/SEQ-001_stem.png」，
+  // 后端把 quiz_images 挂到 /api/static/quiz-images/，故去掉首层中文前缀并对分段编码。
+  const rel = path.replace(/^图片测评题库\//, '').split('/').map(encodeURIComponent).join('/');
+  return `/api/static/quiz-images/${rel}`;
+}
+
+function choose(value: string) {
+  selected.value = value;
+}
+
+function onBack() {
+  uni.showModal({
+    title: '退出测评？',
+    content: '当前进度已自动保存，下次可继续作答。',
+    success: (r) => {
+      if (r.confirm) uni.navigateBack();
+    },
+  });
+}
+
+async function init() {
+  loading.value = true;
+  try {
+    // 先尝试恢复会话（断点续答）
+    const cached = uni.getStorageSync(`quiz_session_${quizId.value}`) as string;
+    let resumed = false;
+    if (cached) {
+      try {
+        const r = await quizApi.resume(cached);
+        if (r.status === 'ongoing') {
+          sessionId.value = r.sessionId;
+          questions.value = r.questions;
+          const answered = Object.keys(r.answers || {}).length;
+          currentNo.value = Math.min(answered + 1, r.questions.length);
+          resumed = true;
+        }
+      } catch { /* 会话失效，重新创建 */ }
+    }
+    if (!resumed) {
+      const r = await quizApi.start(quizId.value);
+      sessionId.value = r.sessionId;
+      questions.value = r.questions;
+      currentNo.value = 1;
+      uni.setStorageSync(`quiz_session_${quizId.value}`, r.sessionId);
+    }
+  } catch (e) {
+    uni.showToast({ title: '题目加载失败', icon: 'none' });
+  } finally {
+    loading.value = false;
+  }
+}
+
+async function next() {
+  if (!selected.value || submitting.value) return;
+  submitting.value = true;
+  const durationMs = Math.min(Date.now() - startAt, 3_600_000);
+  try {
+    const r = await quizApi.answer(sessionId.value, currentNo.value, selected.value, durationMs);
+    if (r.interrupt) {
+      uni.removeStorageSync(`quiz_session_${quizId.value}`);
+      uni.navigateTo({ url: `/pages/quiz/risk-interrupt?message=${encodeURIComponent(r.message || '')}` });
+      return;
+    }
+    selected.value = '';
+    if (isLast.value) {
+      const score = await quizApi.submit(sessionId.value);
+      uni.removeStorageSync(`quiz_session_${quizId.value}`);
+      const q = encodeURIComponent(quizId.value);
+      const n = encodeURIComponent(quizName.value);
+      uni.redirectTo({
+        url: `/pages/quiz/result?reportId=${score.reportId || ''}&quizId=${q}&name=${n}&kind=${kind.value}&score=${encodeURIComponent(JSON.stringify(score))}`,
+      });
+    } else {
+      currentNo.value += 1;
+    }
+  } catch (e) {
+    // 错误已由请求层 toast
+  } finally {
+    submitting.value = false;
+  }
+}
+
+onLoad((options) => {
+  quizId.value = options?.quizId || '';
+  quizName.value = options?.name || '测评中';
+  kind.value = options?.kind || '';
+  if (!quizId.value) {
+    uni.showToast({ title: '缺少测评参数', icon: 'none' });
+    return;
+  }
+  void init();
+});
+</script>
+
+<style scoped>
+.progress { height: 12rpx; background: #ece5dc; border-radius: 12rpx; margin: 8rpx 4rpx 28rpx; overflow: hidden; }
+.progress-bar { height: 100%; background: linear-gradient(135deg, #d98657, #e4b46a); border-radius: 12rpx; transition: width .2s; }
+.question-card { min-height: 480rpx; }
+.q-title { font-size: 32rpx; font-weight: 700; line-height: 1.6; margin: 20rpx 0 32rpx; }
+.stem-image { width: 100%; border-radius: 18rpx; margin: 16rpx 0 24rpx; }
+.option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18rpx; }
+.image-option {
+  border: 3rpx solid #ece5dc; border-radius: 18rpx; padding: 16rpx;
+  display: flex; flex-direction: column; align-items: center; background: #fdfaf6;
+}
+.image-option.selected { border-color: #d98657; background: #fdf4ec; }
+.option-img { width: 100%; height: 180rpx; }
+.option-label { font-size: 30rpx; font-weight: 700; color: #c26f42; margin-top: 10rpx; }
+.option-list { display: flex; flex-direction: column; gap: 18rpx; }
+.option-item {
+  border: 3rpx solid #ece5dc; border-radius: 18rpx; padding: 24rpx;
+  display: flex; align-items: center; gap: 20rpx; background: #fdfaf6;
+}
+.option-item.selected { border-color: #d98657; background: #fdf4ec; }
+.opt-dot {
+  width: 48rpx; height: 48rpx; flex: 0 0 48rpx; border-radius: 50%;
+  background: #f8ede3; color: #c26f42; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; font-size: 24rpx;
+}
+.option-item.selected .opt-dot { background: #d98657; color: #fff; }
+.opt-label { font-size: 28rpx; line-height: 1.5; }
+.hint { display: block; margin: 8rpx 12rpx 160rpx; line-height: 1.6; }
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 20rpx 30rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, #f6f2ec 72%, rgba(246,242,236,0));
+}
+</style>

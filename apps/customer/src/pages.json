@@ -138,6 +138,70 @@
       "style": {
         "navigationBarTitleText": "协议"
       }
+    },
+    {
+      "path": "pages/quiz/square",
+      "style": {
+        "navigationBarTitleText": "拾光心理测试",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/guide",
+      "style": {
+        "navigationBarTitleText": "测评说明",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/play",
+      "style": {
+        "navigationBarTitleText": "测评中",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/result",
+      "style": {
+        "navigationBarTitleText": "测评结果",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/unlock",
+      "style": {
+        "navigationBarTitleText": "解锁完整报告",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/pay-order",
+      "style": {
+        "navigationBarTitleText": "确认订单",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/pay-result",
+      "style": {
+        "navigationBarTitleText": "支付结果",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/report-full",
+      "style": {
+        "navigationBarTitleText": "完整报告",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/risk-interrupt",
+      "style": {
+        "navigationBarTitleText": "温馨提示",
+        "backgroundColor": "#F6F2EC"
+      }
     }
   ],
   "tabBar": {

@@ -465,8 +465,10 @@ export class QuizService {
         rows = rows.slice(0, pack.questionCount);
       }
       raw = rows;
-      questions = rows.map((r) => ({
-        no: r.no,
+      // 图片题 seed 的 no 为题库全局编号（如 31~42），但作答校验/计分按 1..N 连续下标，
+      // 故按展示顺序重编号为 1..N（raw[i] 与 questions[i] 仍一一对应）。
+      questions = rows.map((r, i) => ({
+        no: i + 1,
         type: 'image',
         dimension: r.dimension,
         correct: r.correct,

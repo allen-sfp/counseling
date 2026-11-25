@@ -8,6 +8,16 @@
       </view>
     </view>
 
+    <!-- 🎉 测试广场入口（v1.4 测试小程序 · mock 流程） -->
+    <view class="quiz-square-entry" @click="goQuizSquare">
+      <view class="qse-icon">✨</view>
+      <view class="qse-main">
+        <text class="qse-title">拾光心理测试</text>
+        <text class="qse-desc">趣味心理测试 · 专业量表 · 每周 3 次免费额度</text>
+      </view>
+      <text class="qse-arrow">›</text>
+    </view>
+
     <!-- 心理测评（C4-02） -->
     <view class="section">
       <view class="section-head">
@@ -241,6 +251,11 @@ function goSearch() {
   uni.navigateTo({ url: '/pages/search/index' });
 }
 
+function goQuizSquare() {
+  track('quiz_square_view', { from: 'home' }, 'home');
+  uni.navigateTo({ url: '/pages/quiz/square' });
+}
+
 function goAssessmentCenter() {
   track('scale_center_view', { from: 'home' }, 'home');
   uni.navigateTo({ url: '/pages/assessment/index' });
@@ -283,6 +298,33 @@ onShow(() => {
   min-height: 100vh;
   padding-bottom: 40rpx;
 }
+
+/* ---- 测试广场入口（v1.4） ---- */
+.quiz-square-entry {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin: 4rpx 24rpx 20rpx;
+  padding: 24rpx 26rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #d98657, #c26f42);
+  box-shadow: 0 8rpx 24rpx rgba(217, 134, 87, 0.28);
+}
+.qse-icon {
+  width: 80rpx;
+  height: 80rpx;
+  flex: 0 0 80rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+}
+.qse-main { flex: 1; min-width: 0; }
+.qse-title { display: block; color: #fff; font-size: 32rpx; font-weight: 800; }
+.qse-desc { display: block; color: rgba(255, 255, 255, 0.85); font-size: 22rpx; margin-top: 6rpx; }
+.qse-arrow { color: #fff; font-size: 44rpx; font-weight: 700; }
 
 /* ---- 搜索 ---- */
 .topbar {

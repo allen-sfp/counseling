@@ -9,13 +9,16 @@ import {
   BizRiskEvent,
 } from '../../database/entities/miniapp-quiz.entities';
 import { BizScale, BizScaleQuestion } from '../../database/entities/business-assessment.entities';
+import { BizOrder, BizPayment } from '../../database/entities/business-order.entities';
 import {
   QuotaController,
   QuizAnswerController,
   QuizCatalogController,
 } from './quiz.controller';
+import { QuizPayController } from './quiz-pay.controller';
 import { GuideService } from './guide.service';
 import { QuotaService } from './quota.service';
+import { QuizPayService } from './quiz-pay.service';
 import { QuizService } from './quiz.service';
 
 /**
@@ -36,10 +39,17 @@ import { QuizService } from './quiz.service';
       BizRiskEvent,
       BizScale,
       BizScaleQuestion,
+      BizOrder,
+      BizPayment,
     ]),
   ],
-  controllers: [QuizCatalogController, QuizAnswerController, QuotaController],
-  providers: [QuizService, QuotaService, GuideService],
-  exports: [QuizService, QuotaService, GuideService],
+  controllers: [
+    QuizCatalogController,
+    QuizAnswerController,
+    QuotaController,
+    QuizPayController,
+  ],
+  providers: [QuizService, QuotaService, GuideService, QuizPayService],
+  exports: [QuizService, QuotaService, GuideService, QuizPayService],
 })
 export class QuizModule {}
