@@ -1,0 +1,11 @@
+type: Workflow
+version: 1.0.0
+main:
+    id: 7652402519645634587
+    name: G265_TOMxiuxinganwu
+    desc: 汤姆猫修心人生感悟【更新日志20260618：修复变量聚合节点错误】
+    icon: FileBizType.BIZ_BOT_WORKFLOW/4237988494589307_1781719930580544559_dutvwEpZSq.jpg
+    version: ""
+    flowMode: 0
+    commitId: ""
+sub: []

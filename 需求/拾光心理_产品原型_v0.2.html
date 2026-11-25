@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="YO9vqKeSJE8jU9svttIdFA">
+<head data-page-node-id="EIGWrs0u2rexUaBYBMjOfx">
+<meta charset="UTF-8" data-page-node-id="yZL8ZoFz30fzGBZccYZsKh">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="O0WyasJLIMsyHAygOe5wsM">
+<title>拾光心理 Seeksoul · 产品原型 v0.1</title>
+<style>
+:root{
+  --brand:#D98657; --brand-deep:#C26F42; --brand-soft:#F8EDE3; --brand-tint:#FDF4EC;
+  --sage:#6E9083; --sage-deep:#4F7367; --sage-soft:#EAF2EE;
+  --bg:#F6F2EC; --card:#FFFFFF; --ink:#3A3531; --ink2:#807870; --ink3:#A9A19A;
+  --line:#ECE5DC; --alert:#C15749; --alert-soft:#FBEAE7; --gold:#E4B46A;
+  --shadow:0 8px 30px rgba(90,70,50,.10); --shadow-s:0 2px 10px rgba(90,70,50,.06);
+  --r:16px; --r-s:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#EDE7DF;color:var(--ink);font-size:13px;line-height:1.5}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ============ 左侧导航 ============ */
+.sidebar{width:252px;flex:0 0 252px;background:#FFFFFF;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.brand{padding:22px 20px 18px;border-bottom:1px solid var(--line)}
+.brand-logo{display:flex;align-items:center;gap:10px}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--gold));display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;box-shadow:0 4px 12px rgba(217,134,87,.3)}
+.brand-name{font-size:16px;font-weight:700;letter-spacing:.5px}
+.brand-en{font-size:10px;color:var(--ink3);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.brand-ver{margin-top:12px;font-size:10px;color:var(--ink3)}
+.sys-tabs{display:flex;padding:12px 12px 0;gap:6px}
+.sys-tab{flex:1;text-align:center;padding:9px 4px;border-radius:9px;cursor:pointer;font-size:11px;color:var(--ink2);background:#F7F4F0;transition:.15s;font-weight:600}
+.sys-tab.active{background:var(--brand);color:#fff;box-shadow:0 3px 8px rgba(217,134,87,.28)}
+.nav-list{flex:1;overflow-y:auto;padding:14px 12px 30px}
+.nav-group{font-size:10px;color:var(--ink3);letter-spacing:1px;padding:12px 8px 6px;font-weight:700}
+.nav-item{padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink2);font-size:12px;display:flex;align-items:center;gap:8px;transition:.12s;margin-bottom:2px}
+.nav-item:hover{background:var(--brand-tint);color:var(--brand-deep)}
+.nav-item.active{background:var(--brand-soft);color:var(--brand-deep);font-weight:700}
+.nav-item .dot{width:5px;height:5px;border-radius:50%;background:var(--ink3);flex:0 0 5px}
+.nav-item.active .dot{background:var(--brand)}
+.side-foot{padding:12px 18px;border-top:1px solid var(--line);font-size:10px;color:var(--ink3)}
+
+/* ============ 画布 ============ */
+.stage{flex:1;overflow:auto;background:radial-gradient(circle at 30% 10%,#F7F1E9,#E9E1D7);padding:24px 30px 60px}
+.stage-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;max-width:1100px;margin-left:auto;margin-right:auto}
+.stage-title{font-size:15px;font-weight:700}
+.stage-desc{font-size:11px;color:var(--ink2)}
+.stage-badge{font-size:10px;padding:3px 9px;border-radius:20px;background:var(--sage-soft);color:var(--sage-deep);font-weight:700}
+.canvas{max-width:1100px;margin:0 auto;display:flex;justify-content:center;align-items:flex-start}
+
+/* ============ 手机框架 ============ */
+.phone{width:390px;flex:0 0 390px;background:#2B2724;border-radius:46px;padding:9px;box-shadow:0 20px 50px rgba(60,45,32,.28);position:relative}
+.phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:150px;height:26px;background:#2B2724;border-radius:0 0 16px 16px;z-index:5}
+.screen{width:100%;height:780px;background:var(--bg);border-radius:38px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.statusbar{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:12px;font-weight:700;z-index:4;background:transparent}
+.statusbar .sb-r{display:flex;gap:5px;align-items:center;font-size:11px}
+.screen-scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.screen-scroll::-webkit-scrollbar{display:none}
+.tabbar{height:62px;flex:0 0 62px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding-bottom:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink3);cursor:pointer;width:20%}
+.tab .ico{font-size:19px;line-height:1}
+.tab.active{color:var(--brand);font-weight:700}
+.home-ind{height:4px;width:120px;background:#333;border-radius:4px;margin:6px auto 0;opacity:.3}
+
+/* ============ Web 框架 ============ */
+.webwin{width:100%;max-width:1080px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.web-top{height:44px;background:#F7F4F0;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:8px}
+.wdot{width:10px;height:10px;border-radius:50%}
+.web-url{margin-left:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 14px;font-size:10px;color:var(--ink3);flex:1;max-width:420px}
+.web-body{display:flex;height:720px}
+.web-menu{width:190px;flex:0 0 190px;background:#FBFAF8;border-right:1px solid var(--line);padding:14px 0;overflow-y:auto}
+.web-menu .wm-brand{padding:4px 18px 14px;font-weight:700;font-size:13px;color:var(--brand-deep);border-bottom:1px solid var(--line);margin-bottom:8px}
+.web-menu .wm-item{padding:9px 18px;font-size:12px;color:var(--ink2);cursor:pointer;display:flex;gap:9px;align-items:center}
+.web-menu .wm-item.active{background:var(--brand-soft);color:var(--brand-deep);font-weight:700;border-right:3px solid var(--brand)}
+.web-menu .wm-item:hover{background:var(--brand-tint)}
+.web-main{flex:1;overflow-y:auto;padding:22px 26px;background:#FCFBF9}
+
+/* ============ 通用组件 ============ */
+.pg{padding:4px 18px 24px}
+.hd{display:flex;align-items:center;gap:10px;padding:6px 0 14px}
+.hd-back{font-size:20px;color:var(--ink2);cursor:pointer;line-height:1}
+.hd-title{font-size:16px;font-weight:700}
+.hd-sub{font-size:11px;color:var(--ink3);margin-left:auto}
+.hero{background:linear-gradient(135deg,var(--brand),#E8A06E);color:#fff;border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h2{font-size:19px;margin-bottom:6px}
+.hero p{font-size:11px;opacity:.92;line-height:1.6}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-s);margin-bottom:12px}
+.card-t{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.card-t .bar{width:3px;height:15px;background:var(--brand);border-radius:2px}
+.sec-t{font-size:13px;font-weight:700;margin:18px 0 10px;display:flex;align-items:center;justify-content:space-between}
+.sec-t .more{font-size:11px;color:var(--ink3);font-weight:400;cursor:pointer}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;text-align:center;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:.15s}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 5px 14px rgba(217,134,87,.3)}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{background:var(--brand-soft);color:var(--brand-deep)}
+.btn-line{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.btn-sage{background:var(--sage);color:#fff}
+.btn-sm{padding:9px;font-size:12px;width:auto;display:inline-block;border-radius:9px}
+.chip{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;background:var(--brand-soft);color:var(--brand-deep);margin:0 5px 5px 0}
+.chip-sage{background:var(--sage-soft);color:var(--sage-deep)}
+.chip-gray{background:#F1EEEA;color:var(--ink2)}
+.tag{font-size:10px;padding:2px 7px;border-radius:5px;background:var(--brand-soft);color:var(--brand-deep)}
+.tag-sage{background:var(--sage-soft);color:var(--sage-deep)}
+.tag-alert{background:var(--alert-soft);color:var(--alert)}
+.muted{color:var(--ink2)}.tiny{font-size:10px}.small{font-size:11px}
+.row{display:flex;align-items:center;gap:10px}
+.row-b{display:flex;align-items:center;justify-content:space-between}
+.divider{height:1px;background:var(--line);margin:12px 0}
+.li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.li:last-child{border-bottom:none}
+.li-ico{width:38px;height:38px;border-radius:11px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 38px}
+.li-ico.sage{background:var(--sage-soft)}
+.li-main{flex:1;min-width:0}
+.li-t{font-weight:600;font-size:13px;margin-bottom:2px}
+.li-d{font-size:10.5px;color:var(--ink3)}
+.li-arrow{color:var(--ink3);font-size:16px}
+.avatar{border-radius:50%;background:linear-gradient(135deg,var(--sage-soft),var(--brand-soft));display:flex;align-items:center;justify-content:center;color:var(--sage-deep);font-weight:700;flex:0 0 auto}
+.searchbar{background:#fff;border-radius:11px;padding:10px 14px;color:var(--ink3);font-size:12px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.tabs-h{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs-h .th{padding:0 0 10px;font-size:12px;color:var(--ink2);white-space:nowrap;cursor:pointer;position:relative}
+.tabs-h .th.active{color:var(--brand-deep);font-weight:700}
+.tabs-h .th.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--brand);border-radius:2px}
+.factor{margin-bottom:11px}
+.factor-h{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px}
+.factor-track{height:7px;background:#F0EBE4;border-radius:5px;overflow:hidden}
+.factor-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--sage),var(--brand))}
+.factor-fill.high{background:linear-gradient(90deg,var(--gold),var(--alert))}
+.notice{background:var(--brand-tint);border:1px solid #F0DAC5;border-radius:var(--r-s);padding:11px 13px;font-size:11px;color:var(--ink2);line-height:1.6}
+.notice.alert{background:var(--alert-soft);border-color:#F0CFC9;color:#9A4438}
+.notice.sage{background:var(--sage-soft);border-color:#D3E4DB;color:var(--sage-deep)}
+.price{color:var(--alert);font-weight:700}
+.price-old{color:var(--ink3);text-decoration:line-through;font-size:11px}
+.float-ad{position:absolute;right:14px;bottom:80px;width:120px;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:10px;font-size:10px;z-index:3;border:1px solid var(--line)}
+.float-ad .x{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--ink2);color:#fff;text-align:center;line-height:20px;cursor:pointer;font-size:12px}
+.msg-bubble{max-width:78%;padding:10px 13px;border-radius:14px;font-size:12px;margin-bottom:10px;line-height:1.5}
+.msg-left{background:#fff;border-bottom-left-radius:4px}
+.msg-right{background:var(--brand-soft);border-bottom-right-radius:4px;margin-left:auto}
+.msg-time{text-align:center;font-size:10px;color:var(--ink3);margin:8px 0}
+
+/* Web 表格/KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:14px}
+.kpi .k-l{font-size:11px;color:var(--ink2);margin-bottom:6px}
+.kpi .k-v{font-size:22px;font-weight:700;color:var(--ink)}
+.kpi .k-d{font-size:10px;margin-top:4px}
+.up{color:var(--alert)}.down{color:var(--sage-deep)}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:16px;margin-bottom:14px}
+.wcard h3{font-size:13px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{text-align:left;color:var(--ink2);font-weight:600;padding:9px 8px;background:#FAF8F5;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+tr:last-child td{border-bottom:none}
+.wbtn{padding:6px 12px;border-radius:7px;font-size:11px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.wbtn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.wbtn.sage{background:var(--sage);color:#fff;border-color:var(--sage)}
+.wbtn.sm{padding:4px 9px;font-size:10px}
+.form-row{margin-bottom:13px}
+.form-row label{display:block;font-size:11px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+.form-row input,.form-row textarea,.form-row select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-family:inherit;background:#fff;color:var(--ink)}
+.form-row textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.step{padding:6px 11px;border-radius:7px;background:var(--brand-soft);color:var(--brand-deep);font-size:11px;font-weight:600}
+.step-arrow{color:var(--ink3)}
+.crumb{font-size:11px;color:var(--ink3);margin-bottom:12px}
+.crumb b{color:var(--ink)}
+.hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(58,53,49,.9);color:#fff;padding:9px 18px;border-radius:22px;font-size:11px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+.hint.show{opacity:1}
+</style>
+</head>
+<body data-page-node-id="OAN4KZiNckBzIUWoDNNms8">
+<div class="app" data-page-node-id="fntTi3dmSCmvmOFvfaMoha">
+  <aside class="sidebar" data-page-node-id="cGL2Y46tH2r5p9LFLXDQry">
+    <div class="brand" data-page-node-id="BgSTi50kGdqFtmyNF3WVQQ">
+      <div class="brand-logo" data-page-node-id="pcODh3LsPgKrg7QZP8Fdem">
+        <div class="brand-mark" data-page-node-id="qGY8H722fKC2MK3DBA17BX">✦</div>
+        <div data-page-node-id="smujXGHyz7GUJVDhaVtkaB">
+          <div class="brand-name" data-page-node-id="el9ZUuavI0JeFT4LWP1plC">拾光心理</div>
+          <div class="brand-en" data-page-node-id="vQQDAAqFovUU2ZutahzD08">Seeksoul</div>
+        </div>
+      </div>
+      <div class="brand-ver" data-page-node-id="JDVdKQA1JCvsFPBbOjBBpu">产品原型 v0.1 · 三系统全量</div>
+    </div>
+    <div class="sys-tabs" data-page-node-id="3vbdrSxw6qxSjYNKlV1qXR">
+      <div class="sys-tab active" data-sys="c" data-page-node-id="NIVDABJ24mGb9Omm1WmMUa">C 端用户</div>
+      <div class="sys-tab" data-sys="z" data-page-node-id="DUbhOoxqDxsMhYiUcZKGxF">咨询师端</div>
+      <div class="sys-tab" data-sys="o" data-page-node-id="CFFk2dsZU7kceTA6rnUhK2">运营系统</div>
+    </div>
+    <div class="nav-list" id="navList" data-page-node-id="DIAFKhAn8Do8ETKfy67CGd"></div>
+    <div class="side-foot" data-page-node-id="JQ5sIUuVg2awhx3iosJ9CK">点击页面内按钮可跳转 · 拾光心理 Seeksoul</div>
+  </aside>
+  <main class="stage" data-page-node-id="F9zfFfWb8BBzr1Tg5Cebbg">
+    <div class="stage-head" data-page-node-id="BibNuk8AnSGiGIzLvVqFFR">
+      <div class="stage-badge" id="stageBadge" data-page-node-id="01APmLfjNwKvSZRcdXOWOY">C 端</div>
+      <div class="stage-title" id="stageTitle" data-page-node-id="4ILsB6PspIJYCXwuOE6mfo">首页</div>
+      <div class="stage-desc" id="stageDesc" data-page-node-id="fGeCbJ9w5uR2pFMbD0IHEP"></div>
+    </div>
+    <div class="canvas" id="canvas" data-page-node-id="lXd7phddYfU76v4qYFDL1N"></div>
+  </main>
+</div>
+<div class="hint" id="hint" data-page-node-id="PATS6DDqhjiRipUhynFbgw"></div>
+<script>
+/* ================= 页面数据 ================= */
+const PAGES_C = {
+"c-landing":{frame:"phone",nav:"引流落地页",desc:"渠道码钩子 · 首次触达归因",html:`
+<div class="pg">
+  <div class="hero" style="margin-top:8px">
+    <div class="tiny" style="opacity:.85;letter-spacing:1px">拾光心理 · SEEKSoul</div>
+    <h2 style="margin-top:14px">最近，是不是有点累？</h2>
+    <p>花 3 分钟，做一份专业的心理自评<br>看见此刻的自己，从一束光开始</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-t"><span class="bar"></span>免费心理自评</div>
+    <div class="li" data-go="c-scale-list"><div class="li-ico">📝</div><div class="li-main"><div class="li-t">SCL-90 症状自评量表</div><div class="li-d">90 题 · 约 8 分钟 · 免费</div></div><div class="li-arrow">›</div></div>
+    <div class="li" data-go="c-scale-list"><div class="li-ico sage">🌙</div><div class="li-main"><div class="li-t">睡眠与情绪自评</div><div class="li-d">20 题 · 约 3 分钟 · 免费</div></div><div class="li-arrow">›</div></div>
+  </div>
+  <div class="notice sage">✦ 自评结果仅供成长参考，不构成任何医疗诊断。</div>
+  <div style="margin-top:18px"><button class="btn btn-primary" data-go="c-login">免费开始自评 →</button></div>
+  <div class="tiny muted" style="text-align:center;margin-top:12px">已有 12,860 人完成自评</div>
+</div>`},
+
+"c-login":{frame:"phone",nav:"登录授权",desc:"微信授权 + 手机号 + 归因记录",html:`
+<div class="pg" style="padding-top:60px">
+  <div style="text-align:center;margin-bottom:40px">
+    <div style="width:70px;height:70px;border-radius:22px;background:linear-gradient(135deg,var(--brand),var(--gold));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;box-shadow:0 8px 20px rgba(217,134,87,.3)">✦</div>
+    <div style="font-size:20px;font-weight:700;letter-spacing:1px">拾光心理</div>
+    <div class="tiny" style="letter-spacing:3px;color:var(--ink3);margin-top:4px">SEEKSOUL</div>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:6px">欢迎来到拾光心理</div>
+    <div class="small muted" style="line-height:1.7">登录后你可以保存测评记录、获取专属报告解读、预约咨询服务。</div>
+    <div class="divider"></div>
+    <div class="notice">登录即代表你同意 <span style="color:var(--brand-deep)">《用户协议》</span> 与 <span style="color:var(--brand-deep)">《隐私政策》</span>。你的心理数据将加密存储，仅本人可见。</div>
+  </div>
+  <div style="margin-top:24px">
+    <button class="btn btn-sage" data-go="c-home">微信一键登录</button>
+    <button class="btn btn-line" style="margin-top:10px" data-go="c-home">游客身份浏览</button>
+  </div>
+  <div class="tiny muted" style="text-align:center;margin-top:16px">下单或预约前需授权手机号</div>
+</div>`},
+
+"c-home":{frame:"phone",nav:"首页",tab:"home",desc:"搜索 · 测评中心 · 分类内容 · 咨询师卡片流",html:`
+<div class="pg">
+  <div class="row-b" style="padding:8px 0 12px"><div><div style="font-size:12px;color:var(--ink3)">早上好 ☀</div><div style="font-size:18px;font-weight:700">今天，照顾好自己</div></div><div class="avatar" style="width:38px;height:38px;font-size:13px" data-go="c-me">拾</div></div>
+  <div class="searchbar">🔍 搜索测评、课程、咨询师…</div>
+
+  <div class="hero">
+    <div class="tiny" style="opacity:.85">免费心理自评</div>
+    <h2 style="margin:8px 0 6px">看见此刻的自己</h2>
+    <p>SCL-90、情绪、睡眠等多套专业量表</p>
+    <button class="btn btn-sm" style="background:#fff;color:var(--brand-deep);margin-top:12px" data-go="c-scale-list">立即自评 →</button>
+  </div>
+
+  <div class="sec-t"><span>心理测评中心</span><span class="more" data-go="c-scale-list">更多测评 ›</span></div>
+  <div class="grid3">
+    <div class="card" style="text-align:center;padding:14px 6px;margin:0" data-go="c-quiz"><div style="font-size:24px">📝</div><div class="small" style="margin-top:6px;font-weight:600">情绪自评</div><div class="tiny muted">3分钟</div></div>
+    <div class="card" style="text-align:center;padding:14px 6px;margin:0" data-go="c-quiz"><div style="font-size:24px">🌙</div><div class="small" style="margin-top:6px;font-weight:600">睡眠质量</div><div class="tiny muted">3分钟</div></div>
+    <div class="card" style="text-align:center;padding:14px 6px;margin:0" data-go="c-quiz"><div style="font-size:24px">💞</div><div class="small" style="margin-top:6px;font-weight:600">亲密关系</div><div class="tiny muted">5分钟</div></div>
+  </div>
+
+  <div class="sec-t"><span>为你推荐</span></div>
+  <div class="tabs-h"><div class="th active" data-th>精选</div><div class="th" data-th>亲子</div><div class="th" data-th>婚姻</div><div class="th" data-th>情绪</div><div class="th" data-th>睡眠</div></div>
+
+  <div class="card" data-go="c-therapist">
+    <div class="row">
+      <div class="avatar" style="width:52px;height:52px;font-size:17px">林</div>
+      <div style="flex:1">
+        <div class="row"><b style="font-size:14px">林知远</b><span class="tag">国家二级</span></div>
+        <div class="tiny muted" style="margin:3px 0">情绪管理 · 亲密关系 · 12 年经验</div>
+        <div class="tiny"><span style="color:var(--gold)">★★★★★</span> 98% 好评 · 服务 2,340 人</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="row-b"><div><span class="price">¥299</span> <span class="price-old">¥399</span> <span class="tiny muted">/次</span></div><button class="wbtn pri">立即预约</button></div>
+  </div>
+  <div class="card" data-go="c-therapist">
+    <div class="row">
+      <div class="avatar" style="width:52px;height:52px;font-size:17px;background:linear-gradient(135deg,#F3E4D4,#EAD9C6)">苏</div>
+      <div style="flex:1">
+        <div class="row"><b style="font-size:14px">苏晚晴</b><span class="tag tag-sage">注册系统</span></div>
+        <div class="tiny muted" style="margin:3px 0">亲子教育 · 个人成长 · 9 年经验</div>
+        <div class="tiny"><span style="color:var(--gold)">★★★★★</span> 96% 好评 · 服务 1,780 人</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="row-b"><div><span class="price">¥269</span> <span class="price-old">¥329</span> <span class="tiny muted">/次</span></div><button class="wbtn pri">立即预约</button></div>
+  </div>
+  <div style="text-align:center" class="small muted" data-go="c-therapist">换一换 ↻</div>
+</div>`},
+
+"c-scale-list":{frame:"phone",nav:"测评中心列表",desc:"量表列表 · 自评定位 · 题目说明",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-home">‹</span><span class="hd-title">心理测评中心</span></div>
+  <div class="notice sage">✦ 所有测评均为自评工具，结果仅供成长参考，不构成医疗诊断。</div>
+  <div class="card" style="margin-top:14px" data-go="c-quiz">
+    <div class="row-b"><div class="card-t" style="margin:0"><span class="bar"></span>SCL-90 症状自评量表</div><span class="chip chip-sage">专业</span></div>
+    <div class="small muted" style="margin:8px 0"> internationally 广泛使用的心理健康自评工具，从 9 个维度了解当前身心状态。</div>
+    <div class="row"><span class="chip-gray chip">90 题</span><span class="chip-gray chip">约 8 分钟</span><span class="chip chip-sage">免费</span></div>
+  </div>
+  <div class="card" data-go="c-quiz">
+    <div class="row-b"><div class="card-t" style="margin:0"><span class="bar"></span>睡眠与情绪自评</div><span class="chip chip-sage">热门</span></div>
+    <div class="small muted" style="margin:8px 0">评估近期睡眠质量、日间功能与情绪状态，给出改善建议。</div>
+    <div class="row"><span class="chip-gray chip">20 题</span><span class="chip-gray chip">约 3 分钟</span><span class="chip chip-sage">免费</span></div>
+  </div>
+  <div class="card" data-go="c-quiz">
+    <div class="card-t"><span class="bar"></span>亲密关系满意度</div>
+    <div class="small muted" style="margin:8px 0">了解你在亲密关系中的需求、沟通模式与满意度。</div>
+    <div class="row"><span class="chip-gray chip">28 题</span><span class="chip-gray chip">约 5 分钟</span><span class="chip chip-sage">免费</span></div>
+  </div>
+  <div class="card" data-go="c-quiz">
+    <div class="card-t"><span class="bar"></span>大五人格简版</div>
+    <div class="small muted" style="margin:8px 0">从五个维度认识你的性格特质与行为倾向。</div>
+    <div class="row"><span class="chip-gray chip">40 题</span><span class="chip-gray chip">约 6 分钟</span><span class="chip chip-sage">免费</span></div>
+  </div>
+</div>`},
+
+"c-quiz":{frame:"phone",nav:"在线答题",desc:"固定量表 · 进度保存 · 中途可续答",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-scale-list">‹</span><span class="hd-title">情绪自评</span><span class="hd-sub">草稿已保存</span></div>
+  <div class="factor" style="margin-bottom:16px"><div class="factor-h"><span class="small muted">答题进度</span><span class="small" style="color:var(--brand-deep);font-weight:700">12 / 20</span></div><div class="factor-track"><div class="factor-fill" style="width:60%"></div></div></div>
+  <div class="card">
+    <div class="card-t">第 12 题</div>
+    <div style="font-size:15px;font-weight:600;line-height:1.6;margin:10px 0 20px">过去两周，你有多少时候感到情绪低落、沮丧或绝望？</div>
+    <div style="display:grid;gap:9px">
+      <div class="btn btn-line" style="text-align:left;font-weight:400">完全没有</div>
+      <div class="btn btn-line" style="text-align:left;font-weight:400">有几天</div>
+      <div class="btn btn-line" style="text-align:left;font-weight:400">一半以上时间</div>
+      <div class="btn btn-line" style="text-align:left;font-weight:400">几乎每天</div>
+    </div>
+  </div>
+  <div class="notice">✦ 请按真实感受作答，答案没有对错。中途退出会自动保存，7 天内可继续。</div>
+  <div style="margin-top:14px;display:flex;gap:10px"><button class="btn btn-line" style="width:35%" data-go="c-scale-list">上一题</button><button class="btn btn-primary" style="flex:1" data-go="c-result-free">下一题</button></div>
+</div>`},
+"c-result-free":{frame:"phone",nav:"免费测评结果",desc:"因子分概览 + 免责声明 · 付费触点 T1",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-home">‹</span><span class="hd-title">测评结果</span><span class="hd-sub">2026-11-19</span></div>
+  <div class="card" style="text-align:center">
+    <div class="tiny muted">你的情绪状态自评</div>
+    <div style="font-size:32px;font-weight:700;color:var(--sage-deep);margin:8px 0">基本平稳</div>
+    <div class="small muted">多数维度处于正常范围，个别维度需留意</div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>各维度得分概览</div>
+    <div class="factor"><div class="factor-h"><span>情绪低落</span><span>轻度倾向</span></div><div class="factor-track"><div class="factor-fill" style="width:35%"></div></div></div>
+    <div class="factor"><div class="factor-h"><span>睡眠状况</span><span>中度关注</span></div><div class="factor-track"><div class="factor-fill high" style="width:62%"></div></div></div>
+    <div class="factor"><div class="factor-h"><span>人际关系敏感</span><span>正常范围</span></div><div class="factor-track"><div class="factor-fill" style="width:28%"></div></div></div>
+    <div class="factor"><div class="factor-h"><span>焦虑</span><span>轻度倾向</span></div><div class="factor-track"><div class="factor-fill" style="width:40%"></div></div></div>
+    <div class="tiny muted" style="margin-top:10px">仅展示部分维度概览 · 完整分析需解锁报告</div>
+  </div>
+  <div class="card" style="background:linear-gradient(135deg,var(--brand-tint),#fff)">
+    <div class="row"><div class="li-ico">🔍</div><div style="flex:1"><div style="font-weight:700;font-size:13px">想知道这些分数意味着什么？</div><div class="tiny muted" style="margin-top:3px">解锁完整解读，获得个性化建议</div></div></div>
+    <button class="btn btn-primary" style="margin-top:12px" data-go="c-paywall">解锁完整报告 · 首单 ¥9.9</button>
+  </div>
+  <div class="notice">✦ 本结果基于自评量表，仅供参考，不构成医疗诊断。如有持续困扰，建议寻求专业帮助。</div>
+</div>`},
+
+"c-paywall":{frame:"phone",nav:"付费解锁页",desc:"9.9 新客首单 · 锚定展示 · 3 步支付",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-result-free">‹</span><span class="hd-title">解锁完整报告</span></div>
+  <div class="hero" style="text-align:center">
+    <div style="font-size:26px;margin-bottom:6px">📖</div>
+    <h2>完整解读你的心理自评</h2>
+    <p>专业视角 · 个性化建议 · 可长期保存</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-t"><span class="bar"></span>解锁后你将获得</div>
+    <div class="small" style="line-height:2">
+      ✓ 9 个维度的完整分数与专业解读<br>
+      ✓ 结合你的作答生成个性化成长建议<br>
+      ✓ 可下载、可长期保存的报告<br>
+      ✓ 一次免费的专业咨询师报告解读
+    </div>
+  </div>
+  <div class="card" style="border:2px solid var(--brand)">
+    <div class="row-b">
+      <div><div style="font-weight:700;font-size:14px">完整报告解读</div><div class="tiny muted">新客首单体验价</div></div>
+      <div style="text-align:right"><span class="price" style="font-size:24px">¥9.9</span><br><span class="price-old">¥29.9</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="tiny muted">对比：一对一心理咨询 ¥3000/次 · 成长训练营 ¥199</div>
+  </div>
+  <div class="notice">首单优惠每位新客限用一次。支付成功后立即解锁，7 天内可申请退款。</div>
+  <div style="margin-top:16px"><button class="btn btn-primary" data-go="c-pay">立即解锁 · ¥9.9</button></div>
+</div>`},
+
+"c-report":{frame:"phone",nav:"完整报告",desc:"付费后完整解读 · 付费触点 T2 阅读 50%",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-home">‹</span><span class="hd-title">完整测评报告</span><span class="hd-sub">✅ 已解锁</span></div>
+  <div class="card" style="text-align:center;background:linear-gradient(135deg,var(--sage-soft),#fff)">
+    <div class="tiny muted">SCL-90 症状自评 · 完整解读</div>
+    <div style="font-size:28px;font-weight:700;color:var(--sage-deep);margin:6px 0">整体状态：基本平稳</div>
+    <div class="small muted">总均分 1.62 · 阳性项目数 24 项</div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>维度深度解读</div>
+    <div class="small" style="line-height:1.9">
+      <b>睡眠状况（关注）</b><br>
+      你在睡眠维度得分偏高，可能反映近期存在入睡困难或睡眠质量下降。这与情绪状态常相互影响。<br><br>
+      <b>情绪低落（轻度）</b><br>
+      处于轻度倾向区间，尚未达到需要专业干预的程度，但值得关注。<br><br>
+      <b>人际关系敏感（正常）</b><br>
+      该维度表现良好，你在社交中较为自在。
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>给你的成长建议</div>
+    <div class="small" style="line-height:1.9">
+      1. 建立固定的睡眠节律，睡前一小时减少屏幕使用<br>
+      2. 尝试每天 10 分钟的正念呼吸练习<br>
+      3. 记录情绪波动，识别触发因素<br>
+      4. 如困扰持续两周以上，考虑寻求专业支持
+    </div>
+  </div>
+  <div class="card" style="background:var(--brand-tint)">
+    <div class="small" style="font-weight:700;margin-bottom:6px">想更深入地聊聊？</div>
+    <div class="tiny muted" style="margin-bottom:10px">持证咨询师可为你一对一解读这份报告</div>
+    <button class="btn btn-primary btn-sm" data-go="c-therapist">预约报告解读 →</button>
+  </div>
+  <div class="notice">✦ 本报告为自评参考，不构成医疗诊断或治疗建议。</div>
+</div>`},
+
+"c-crisis":{frame:"phone",nav:"高风险危机干预页",desc:"G-23 硬中断 · 禁营销 · 保留中性服务入口",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-home">‹</span><span class="hd-title">求助资源</span></div>
+  <div class="card" style="text-align:center;border:1px solid #F0CFC9;background:var(--alert-soft)">
+    <div style="font-size:30px;margin:8px">🤝</div>
+    <div style="font-size:16px;font-weight:700;color:#9A4438;line-height:1.6">你并不孤单<br>有人愿意倾听你</div>
+    <div class="small" style="color:#9A4438;margin-top:10px;line-height:1.7">我们注意到你的回答显示，你可能正在经历比较艰难的时刻。请考虑与专业寻求帮助。</div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar" style="background:var(--alert)"></span>24 小时心理援助热线</div>
+    <div class="li"><div class="li-ico" style="background:var(--alert-soft)">☎</div><div class="li-main"><div class="li-t">全国心理援助热线</div><div class="li-d">400-161-9995</div></div></div>
+    <div class="li"><div class="li-ico" style="background:var(--alert-soft)">☎</div><div class="li-main"><div class="li-t">希望 24 小时热线</div><div class="li-d">400-821-1215</div></div></div>
+    <div class="tiny muted" style="margin-top:8px">如遇紧急情况，请立即联系当地医院或拨打 120。</div>
+  </div>
+  <div class="card" style="background:var(--sage-soft)">
+    <div class="card-t"><span class="bar" style="background:var(--sage)"></span>如果你愿意，也可以</div>
+    <div class="small muted" style="margin-bottom:10px">预约一位专业咨询师，一对一倾听与陪伴。</div>
+    <button class="btn btn-sage btn-sm" data-go="c-therapist">预约专业咨询</button>
+  </div>
+  <div class="notice alert">✦ 本页不提供任何付费解锁或优惠活动。你的安全永远排在第一位。</div>
+</div>`},
+
+"c-therapist":{frame:"phone",nav:"咨询师详情",desc:"资质背书 · 困扰标签 · 付费触点 T3",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-home">‹</span><span class="hd-title">咨询师主页</span></div>
+  <div class="card" style="text-align:center">
+    <div class="avatar" style="width:72px;height:72px;font-size:26px;margin:6px auto 12px">林</div>
+    <div style="font-size:18px;font-weight:700">林知远 <span class="tag">国家二级</span></div>
+    <div class="small muted" style="margin-top:4px">12 年心理咨询经验 · 累计 3,200+ 小时</div>
+    <div style="margin-top:10px"><span class="chip chip-sage">情绪管理</span><span class="chip chip-sage">亲密关系</span><span class="chip chip-sage">职场压力</span></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>咨询师介绍</div>
+    <div class="small muted" style="line-height:1.9">国家二级心理咨询师，长期从事情绪与关系议题的个体咨询。风格温和、耐心，善于营造安全的倾诉空间。</div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>你目前的困扰是？</div>
+    <div class="small muted" style="margin-bottom:8px">选择后，咨询师会更有针对性地准备</div>
+    <div><span class="chip" style="cursor:pointer">😔 情绪低落</span><span class="chip" style="cursor:pointer">😴 睡眠问题</span><span class="chip" style="cursor:pointer">💔 关系困扰</span><span class="chip" style="cursor:pointer">😰 焦虑紧张</span><span class="chip" style="cursor:pointer">💼 工作压力</span></div>
+  </div>
+  <div class="card">
+    <div class="row-b"><div><span class="price" style="font-size:22px">¥299</span><span class="price-old">¥399</span><span class="tiny muted"> / 50分钟</span></div><span class="tag-sage tag">可预约</span></div>
+    <div class="tiny muted" style="margin-top:6px">近 7 天可预约时段：周五 14:00、周六 10:00</div>
+    <button class="btn btn-primary" style="margin-top:12px" data-go="c-book">立即预约咨询</button>
+  </div>
+</div>`},
+"c-book":{frame:"phone",nav:"预约下单",desc:"选时段 · 手机号授权 · 订单确认",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-therapist">‹</span><span class="hd-title">预约咨询</span></div>
+  <div class="card">
+    <div class="row"><div class="avatar" style="width:44px;height:44px;font-size:15px">林</div><div><div style="font-weight:700">林知远 · 一对一咨询</div><div class="tiny muted">50 分钟 / 视频咨询</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>选择时间</div>
+    <div class="small muted" style="margin-bottom:10px">11 月 · 第 3 周</div>
+    <div class="grid3">
+      <div class="btn btn-line btn-sm">周四<br>20日</div><div class="btn btn-line btn-sm">周五<br>21日</div><div class="btn btn-ghost btn-sm">周六<br>22日</div>
+    </div>
+    <div class="divider"></div>
+    <div class="small muted" style="margin-bottom:8px">可预约时段</div>
+    <div><span class="chip" style="cursor:pointer">10:00-10:50</span><span class="chip chip-sage" style="cursor:pointer">14:00-14:50</span><span class="chip" style="cursor:pointer">16:00-16:50</span></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>联系方式</div>
+    <div class="form-row" style="margin:0"><label>手机号（下单前需授权）</label><input value="138 **** 5678" readonly></div>
+  </div>
+  <div class="card">
+    <div class="row-b"><span class="small muted">咨询费用</span><span class="price" style="font-size:20px">¥299</span></div>
+    <div class="row-b" style="margin-top:6px"><span class="small muted">新客券</span><span class="small" style="color:var(--alert)">-¥0</span></div>
+  </div>
+  <button class="btn btn-primary" data-go="c-pay">确认预约 · 去支付</button>
+</div>`},
+
+"c-pay":{frame:"phone",nav:"微信支付",desc:"3 步内完成 · 支付失败保留 15 分钟",html:`
+<div class="pg" style="text-align:center">
+  <div class="hd" style="text-align:left"><span class="hd-back" data-go="c-book">‹</span><span class="hd-title">确认支付</span></div>
+  <div style="padding:30px 0 10px"><div class="tiny muted">支付金额</div><div style="font-size:40px;font-weight:700;color:var(--ink);margin:8px">¥299.00</div></div>
+  <div class="card" style="text-align:left">
+    <div class="li"><div class="li-ico sage">💬</div><div class="li-main"><div class="li-t">一对一心理咨询</div><div class="li-d">林知远 · 11月22日 14:00</div></div></div>
+  </div>
+  <div class="card" style="text-align:left">
+    <div class="row-b"><span class="small">💚 微信支付</span><span style="color:var(--sage-deep)">✓</span></div>
+  </div>
+  <button class="btn btn-sage" style="margin-top:20px" data-go="c-pay-success">确认支付 ¥299.00</button>
+  <div class="tiny muted" style="margin-top:14px">支付失败将为你保留权益 15 分钟，可安全重试</div>
+</div>`},
+
+"c-pay-success":{frame:"phone",nav:"支付成功",desc:"权益发放 · 履约成功",html:`
+<div class="pg" style="text-align:center;padding-top:50px">
+  <div style="width:66px;height:66px;border-radius:50%;background:var(--sage-soft);color:var(--sage-deep);font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px">✓</div>
+  <div style="font-size:20px;font-weight:700">支付成功</div>
+  <div class="small muted" style="margin:8px 0 28px">预约已确认，权益已发放</div>
+  <div class="card" style="text-align:left">
+    <div class="li"><div class="li-ico">📅</div><div class="li-main"><div class="li-t">咨询时间</div><div class="li-d">11月22日（周六）14:00-14:50</div></div></div>
+    <div class="li"><div class="li-ico sage">👤</div><div class="li-main"><div class="li-t">咨询师</div><div class="li-d">林知远 · 国家二级心理咨询师</div></div></div>
+  </div>
+  <div class="notice sage" style="text-align:left">咨询开始前 24 小时会提醒你。如需改期或退款，请在订单中心操作。</div>
+  <button class="btn btn-primary" style="margin-top:18px" data-go="c-orders">查看我的订单</button>
+  <button class="btn btn-line" style="margin-top:8px" data-go="c-home">返回首页</button>
+</div>`},
+
+"c-learn":{frame:"phone",nav:"学习中心",tab:"learn",desc:"班级 · 视频/直播/题库/资料 · 悬浮营销位",html:`
+<div class="pg">
+  <div class="row-b" style="padding:8px 0 14px"><div style="font-size:18px;font-weight:700">学习中心</div><span class="tiny muted">📅 直播日历</span></div>
+  <div class="card" style="background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff">
+    <div class="row-b"><div><div class="tiny" style="opacity:.85">我的班级</div><div style="font-size:16px;font-weight:700;margin-top:4px">情绪管理成长营 · 第 2 期</div></div><div style="text-align:right"><div class="tiny" style="opacity:.85">剩余有效期</div><div style="font-size:18px;font-weight:700">23 天</div></div></div>
+  </div>
+  <div class="grid3">
+    <div class="card" style="text-align:center;padding:14px 6px;margin:0" data-go="c-course"><div style="font-size:22px">🎬</div><div class="tiny" style="margin-top:5px">视频课</div></div>
+    <div class="card" style="text-align:center;padding:14px 6px;margin:0"><div style="font-size:22px">🔴</div><div class="tiny" style="margin-top:5px">直播</div></div>
+    <div class="card" style="text-align:center;padding:14px 6px;margin:0"><div style="font-size:22px">📝</div><div class="tiny" style="margin-top:5px">题库</div></div>
+  </div>
+  <div class="sec-t"><span>继续学习</span><span class="more">学习记录 ›</span></div>
+  <div class="card" data-go="c-course">
+    <div class="row"><div class="li-ico">▶</div><div class="li-main"><div class="li-t">第 3 讲：认识你的情绪</div><div class="li-d">已学至 08:20 / 18:40</div><div class="factor-track" style="margin-top:6px;height:5px"><div class="factor-fill" style="width:44%"></div></div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>资料下载</div>
+    <div class="li"><div class="li-ico sage">📄</div><div class="li-main"><div class="li-t">情绪记录表.pdf</div><div class="li-d">配套练习材料</div></div></div>
+  </div>
+  <div class="float-ad"><span class="x" data-close>×</span><div style="font-weight:700;color:var(--brand-deep)">限时活动</div><div class="tiny muted" style="margin:4px 0">成长训练营<br>新客享优惠</div><div class="tiny" style="color:var(--brand)">了解详情 ›</div></div>
+</div>`},
+
+"c-course":{frame:"phone",nav:"课程播放",desc:"视频详情 · 学习进度 · 内容末尾触点 T4",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-learn">‹</span><span class="hd-title">课程学习</span></div>
+  <div style="background:linear-gradient(135deg,#4A5A54,#2B3832);border-radius:14px;height:180px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px">▶</div>
+  <div class="card" style="margin-top:12px">
+    <div style="font-size:15px;font-weight:700">第 3 讲：认识你的情绪</div>
+    <div class="small muted" style="margin-top:6px">情绪管理成长营 · 18 分钟</div>
+    <div class="factor" style="margin-top:12px"><div class="factor-h"><span class="tiny muted">学习进度</span><span class="tiny">44%</span></div><div class="factor-track"><div class="factor-fill" style="width:44%"></div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>课程目录</div>
+    <div class="li"><div class="li-ico sage">✓</div><div class="li-main"><div class="li-t">第 1 讲：什么是情绪</div><div class="li-d">已完成</div></div></div>
+    <div class="li"><div class="li-ico sage">✓</div><div class="li-main"><div class="li-t">第 2 讲：情绪从哪里来</div><div class="li-d">已完成</div></div></div>
+    <div class="li"><div class="li-ico">▶</div><div class="li-main"><div class="li-t">第 3 讲：认识你的情绪</div><div class="li-d" style="color:var(--brand)">正在学习</div></div></div>
+    <div class="li"><div class="li-ico">4</div><div class="li-main"><div class="li-t">第 4 讲：与情绪相处</div><div class="li-d">未开始</div></div></div>
+  </div>
+  <div class="card" style="background:var(--brand-tint)">
+    <div class="small" style="font-weight:700">学完了，想更深入？</div>
+    <div class="tiny muted" style="margin:6px 0 10px"> Growth 训练营 · 系列课程 + 练习</div>
+    <button class="btn btn-primary btn-sm" data-go="c-mall">查看训练营</button>
+  </div>
+</div>`},
+
+"c-msg-list":{frame:"phone",nav:"消息列表",tab:"msg",desc:"会话 · 未读角标 · 系统通知",html:`
+<div class="pg">
+  <div style="font-size:18px;font-weight:700;padding:8px 0 14px">消息</div>
+  <div class="card">
+    <div class="li" data-go="c-chat"><div class="avatar" style="width:46px;height:46px;font-size:15px">林</div><div class="li-main"><div class="row-b"><div class="li-t">林知远</div><span class="tiny muted">10:32</span></div><div class="li-d">好的，那我们周六见 😊</div></div><span class="tag-alert tag" style="border-radius:50%;padding:2px 6px">2</span></div>
+    <div class="li"><div class="li-ico sage">📢</div><div class="li-main"><div class="row-b"><div class="li-t">系统通知</div><span class="tiny muted">昨天</span></div><div class="li-d">你的测评报告已生成，点击查看</div></div></div>
+    <div class="li"><div class="li-ico">💬</div><div class="li-main"><div class="row-b"><div class="li-t">服务消息</div><span class="tiny muted">周一</span></div><div class="li-d">咨询 reminders：记得提前准备哦</div></div></div>
+  </div>
+  <div class="notice sage">✦ 你的对话内容经过加密保护，咨询师之外无人可见。</div>
+</div>`},
+
+"c-chat":{frame:"phone",nav:"咨询对话",desc:"IM 对话 · 敏感消息监测 · 高风险提示",html:`
+<div class="pg" style="padding:0">
+  <div class="hd" style="padding:6px 18px 12px"><span class="hd-back" data-go="c-msg-list">‹</span><div class="avatar" style="width:32px;height:32px;font-size:12px">林</div><span class="hd-title" style="font-size:14px">林知远</span><span class="hd-sub">● 在线</span></div>
+  <div style="padding:0 18px 20px;min-height:520px;background:var(--bg)">
+    <div class="msg-time">今天 10:20</div>
+    <div class="msg-bubble msg-left">你好，我是林知远。看到你预约了周六的咨询，想先了解一下，最近是什么让你感到困扰？</div>
+    <div class="msg-bubble msg-right">最近工作压力很大，晚上总是睡不着，情绪也容易低落。</div>
+    <div class="msg-bubble msg-left">听起来你承受了不少。睡眠和情绪确实会互相影响。周六我们可以详细聊聊。这段时间有出现比较极端的想法吗？</div>
+    <div class="msg-bubble msg-right">有过，但不强烈，就是偶尔会觉得撑不下去。</div>
+    <div class="notice alert" style="margin:14px 0">⚠ 系统检测到高风险表达，已通知咨询师并启动关怀流程。</div>
+    <div class="msg-bubble msg-left">谢谢你愿意告诉我。你的感受很重要，我会陪着你一起面对。如果你现在很难受，可以随时拨打 24 小时热线 400-161-9995。</div>
+  </div>
+  <div style="position:sticky;bottom:0;background:#fff;padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px"><input style="flex:1;border:1px solid var(--line);border-radius:20px;padding:9px 14px;font-size:12px;font-family:inherit" placeholder="输入消息…"><button class="btn btn-primary btn-sm">发送</button></div>
+</div>`},
+"c-me":{frame:"phone",nav:"我的",tab:"me",desc:"资料卡 · 订单中心 · 余额 · 认证 · 设置",html:`
+<div class="pg">
+  <div class="card" style="background:linear-gradient(135deg,var(--brand-soft),#fff)">
+    <div class="row"><div class="avatar" style="width:56px;height:56px;font-size:20px">拾</div><div style="flex:1"><div style="font-size:16px;font-weight:700">拾光用户</div><div class="tiny muted" style="margin-top:3px">相识第 12 天 ✦</div></div><span style="font-size:20px;color:var(--ink3)" data-go="c-settings">⚙</span></div>
+  </div>
+  <div class="grid3" style="margin-bottom:12px">
+    <div class="card" style="text-align:center;padding:14px 4px;margin:0"><div style="font-size:20px;font-weight:700;color:var(--brand-deep)">3</div><div class="tiny muted">测评</div></div>
+    <div class="card" style="text-align:center;padding:14px 4px;margin:0"><div style="font-size:20px;font-weight:700;color:var(--brand-deep)">1</div><div class="tiny muted">订单</div></div>
+    <div class="card" style="text-align:center;padding:14px 4px;margin:0"><div style="font-size:20px;font-weight:700;color:var(--brand-deep)">120</div><div class="tiny muted">积分</div></div>
+  </div>
+  <div class="card">
+    <div class="li" data-go="c-orders"><div class="li-ico">📦</div><div class="li-main"><div class="li-t">订单中心</div></div><div class="li-arrow">›</div></div>
+    <div class="li" data-go="c-archive"><div class="li-ico sage">📋</div><div class="li-main"><div class="li-t">我的档案与测评记录</div></div><div class="li-arrow">›</div></div>
+    <div class="li"><div class="li-ico">💰</div><div class="li-main"><div class="li-t">我的余额</div></div><div class="tiny muted">¥0.00</div></div>
+  </div>
+  <div class="card">
+    <div class="li"><div class="li-ico sage">🆔</div><div class="li-main"><div class="li-t">实名认证</div></div><span class="tag tag-sage">未认证</span></div>
+    <div class="li"><div class="li-ico">🎓</div><div class="li-main"><div class="li-t">报考入口</div></div><div class="li-arrow">›</div></div>
+    <div class="li"><div class="li-ico sage">📮</div><div class="li-main"><div class="li-t">发票管理</div></div><div class="li-arrow">›</div></div>
+    <div class="li"><div class="li-ico">📞</div><div class="li-main"><div class="li-t">联系我们</div></div><div class="li-arrow">›</div></div>
+  </div>
+  <div class="card" data-go="c-mall">
+    <div class="card-t"><span class="bar"></span>好物推荐</div>
+    <div class="row"><div class="li-ico">🎁</div><div class="li-main"><div class="li-t">为你精选的心理成长好物</div><div class="li-d">书籍 · 课程 · 训练营</div></div><div class="li-arrow">›</div></div>
+  </div>
+</div>`},
+
+"c-orders":{frame:"phone",nav:"订单中心",desc:"状态分组 · 售后入口 · 退款",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-me">‹</span><span class="hd-title">我的订单</span></div>
+  <div class="tabs-h"><div class="th active" data-th>全部</div><div class="th" data-th>待使用</div><div class="th" data-th>已完成</div><div class="th" data-th>退款/售后</div></div>
+  <div class="card">
+    <div class="row-b"><span class="tiny muted">订单号 2026112200391</span><span class="tag tag-sage">待使用</span></div>
+    <div class="divider"></div>
+    <div class="row"><div class="li-ico">💬</div><div class="li-main"><div class="li-t">一对一心理咨询</div><div class="li-d">林知远 · 11月22日 14:00</div></div><div class="price">¥299</div></div>
+    <div class="divider"></div>
+    <div class="row-b"><button class="wbtn sm">申请退款</button><button class="wbtn pri sm">查看咨询</button></div>
+  </div>
+  <div class="card">
+    <div class="row-b"><span class="tiny muted">订单号 2026111900088</span><span class="tag">已完成</span></div>
+    <div class="divider"></div>
+    <div class="row"><div class="li-ico sage">📖</div><div class="li-main"><div class="li-t">完整报告解读</div><div class="li-d">情绪自评 · 已解锁</div></div><div class="price">¥9.9</div></div>
+    <div class="divider"></div>
+    <div class="row-b"><span class="tiny muted">过售后期</span><button class="wbtn sm" data-go="c-report">查看报告</button></div>
+  </div>
+  <div class="notice">✦ 各商品退款窗口不同，详情见订单说明。售后期过后不可申请无理由退款。</div>
+</div>`},
+
+"c-archive":{frame:"phone",nav:"我的档案",desc:"C 端档案视图 · 时间线 · 授权撤回",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-me">‹</span><span class="hd-title">我的成长档案</span></div>
+  <div class="card" style="background:var(--sage-soft)">
+    <div class="small" style="font-weight:700;color:var(--sage-deep)">拾光用户 · 成长轨迹</div>
+    <div class="tiny muted" style="margin-top:4px">共 3 次测评 · 1 次咨询</div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>成长时间线</div>
+    <div class="li"><div class="li-ico">📝</div><div class="li-main"><div class="li-t">完成情绪自评</div><div class="li-d">11-19 · 整体状态：基本平稳</div></div></div>
+    <div class="li"><div class="li-ico sage">📖</div><div class="li-main"><div class="li-t">解锁完整报告</div><div class="li-d">11-19 · ¥9.9</div></div></div>
+    <div class="li"><div class="li-ico">💬</div><div class="li-main"><div class="li-t">预约心理咨询</div><div class="li-d">11-20 · 林知远</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-t"><span class="bar"></span>数据授权</div>
+    <div class="small muted" style="line-height:1.8">你的心理数据加密存储，仅本人及授权的咨询师可见。你可以随时撤回授权或申请注销。</div>
+    <div style="margin-top:10px"><button class="wbtn sm">撤回授权</button> <button class="wbtn sm" style="color:var(--alert)">申请注销</button></div>
+  </div>
+</div>`},
+
+"c-mall":{frame:"phone",nav:"好物商城",desc:"推荐位 · 商品下单复用 C3 · 可关闭悬浮活动",html:`
+<div class="pg">
+  <div style="font-size:18px;font-weight:700;padding:8px 0 14px">成长好物</div>
+  <div class="hero"><div class="tiny" style="opacity:.85">精选好物 · 陪伴成长</div><h2 style="margin:8px 0 6px">给自己的一份礼物</h2><p>书籍 · 课程 · 训练营，用心挑选</p></div>
+  <div class="sec-t"><span>成长训练营</span></div>
+  <div class="card" data-go="c-paywall">
+    <div class="row"><div class="li-ico">🎓</div><div class="li-main"><div class="li-t">情绪管理成长训练营</div><div class="li-d">系列课程 + 练习 · 30 天</div><div class="tiny" style="color:var(--alert);margin-top:4px">¥199 <span class="price-old">¥299</span></div></div></div>
+  </div>
+  <div class="sec-t"><span>推荐书单</span></div>
+  <div class="card"><div class="row"><div class="li-ico sage">📚</div><div class="li-main"><div class="li-t">《也许你该找个人聊聊》</div><div class="li-d">心理咨询主题畅销书</div><div class="tiny price" style="margin-top:4px">¥45.00</div></div></div></div>
+  <div class="float-ad"><span class="x" data-close>×</span><div style="font-weight:700;color:var(--brand-deep)">新客专享</div><div class="tiny muted" style="margin:4px 0">首单立减<br>限时优惠</div></div>
+</div>`},
+
+"c-settings":{frame:"phone",nav:"设置",desc:"账号设置 · 隐私 · 关于",html:`
+<div class="pg">
+  <div class="hd"><span class="hd-back" data-go="c-me">‹</span><span class="hd-title">设置</span></div>
+  <div class="card">
+    <div class="li"><div class="li-ico">👤</div><div class="li-main"><div class="li-t">个人资料</div></div><div class="li-arrow">›</div></div>
+    <div class="li"><div class="li-ico sage">🔒</div><div class="li-main"><div class="li-t">隐私设置</div></div><div class="li-arrow">›</div></div>
+    <div class="li"><div class="li-ico">🔔</div><div class="li-main"><div class="li-t">消息通知</div></div><div class="li-arrow">›</div></div>
+  </div>
+  <div class="card">
+    <div class="li"><div class="li-ico sage">📄</div><div class="li-main"><div class="li-t">用户协议</div></div><div class="li-arrow">›</div></div>
+    <div class="li"><div class="li-ico sage">📄</div><div class="li-main"><div class="li-t">隐私政策</div></div><div class="li-arrow">›</div></div>
+    <div class="li"><div class="li-ico">ℹ️</div><div class="li-main"><div class="li-t">关于拾光心理</div></div><div class="tiny muted">v1.0.0</div></div>
+  </div>
+  <button class="btn btn-line" style="color:var(--alert)" data-go="c-login">退出登录</button>
+</div>`},
+};
+const ZMENU=[
+  ["工作台","z-home","◫"],["来访者管理","z-clients","☺"],["测评发放与解读","z-send-scale","📝"],
+  ["排班与预约","z-schedule","📅"],["收入与提现","z-income","💰"],["服务上架","z-service","🏷"],["咨询沟通","z-chat","💬"],["入驻资质","z-apply","🆔"]
+];
+const PAGES_Z = {
+"z-login":{frame:"web",nav:"咨询师登录",desc:"手机号 + 验证码登录",menu:[],html:`
+<div style="max-width:420px;margin:60px auto">
+  <div style="text-align:center;margin-bottom:30px"><div style="font-size:30px">✦</div><div style="font-size:20px;font-weight:700;margin-top:8px">拾光心理 · 咨询师平台</div><div class="tiny muted">Seeksoul Counselor Workspace</div></div>
+  <div class="wcard">
+    <div class="form-row"><label>手机号</label><input placeholder="请输入手机号"></div>
+    <div class="form-row"><label>验证码</label><div class="row"><input placeholder="6 位验证码" style="flex:1"><button class="wbtn">获取验证码</button></div></div>
+    <button class="btn btn-primary" data-go="z-home">登录</button>
+    <div class="tiny muted" style="text-align:center;margin-top:14px">首次使用？<span style="color:var(--brand-deep);cursor:pointer" data-go="z-apply">申请入驻 →</span></div>
+  </div>
+</div>`},
+
+"z-apply":{frame:"web",nav:"入驻申请",desc:"资料提交 · 证件上传 · 审核状态",menu:[],html:`
+<div class="crumb">咨询师平台 / <b>入驻申请</b></div>
+<div class="wcard" style="max-width:760px">
+  <h3>咨询师入驻申请 <span class="tag">待提交</span></h3>
+  <div class="notice">请如实填写资料，平台将审核你的执业资质。证件信息仅对平台管理员可见。</div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="form-row"><label>真实姓名</label><input placeholder="姓名"></div>
+    <div class="form-row"><label>手机号</label><input placeholder="手机号"></div>
+  </div>
+  <div class="form-row"><label>资质证书类型</label><select><option>国家二级心理咨询师</option><option>注册心理师</option><option>其他</option></select></div>
+  <div class="form-row"><label>证书编号</label><input placeholder="证书编号"></div>
+  <div class="form-row"><label>擅长领域</label><div><span class="chip" style="cursor:pointer">情绪管理</span><span class="chip" style="cursor:pointer">亲密关系</span><span class="chip" style="cursor:pointer">亲子教育</span><span class="chip chip-sage" style="cursor:pointer">+ 添加</span></div></div>
+  <div class="form-row"><label>证件照片（身份证 / 资格证 / 执业证明）</label><div style="border:2px dashed var(--line);border-radius:8px;padding:24px;text-align:center;color:var(--ink3);cursor:pointer">＋ 点击上传图片</div></div>
+  <button class="btn btn-primary" style="width:auto;padding:11px 30px" data-go="z-status">提交审核</button>
+</div>`},
+
+"z-status":{frame:"web",nav:"审核状态",desc:"待审核 / 驳回原因 / 到期续期",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>入驻进度</b></div>
+<div class="wcard">
+  <div class="step-flow"><span class="step">提交资料</span><span class="step-arrow">→</span><span class="step">平台审核</span><span class="step-arrow">→</span><span class="step" style="background:#F1EEEA;color:var(--ink3)">开通权限</span></div>
+  <div class="notice" style="margin-top:16px">🕐 你的入驻申请正在审核中，预计 1-2 个工作日完成。审核结果将通过短信通知。</div>
+</div>
+<div class="wcard">
+  <h3>审核信息</h3>
+  <table><tr><th>项目</th><th>内容</th><th>状态</th></tr>
+  <tr><td>身份信息</td><td>林知远</td><td><span class="tag tag-sage">已通过</span></td></tr>
+  <tr><td>资质证书</td><td>国家二级心理咨询师</td><td><span class="tag tag-sage">已通过</span></td></tr>
+  <tr><td>执业证明</td><td>—</td><td><span class="tag">审核中</span></td></tr></table>
+</div>`},
+
+"z-home":{frame:"web",nav:"工作台首页",desc:"今日预约 · 待办 · 收入概览 · 高风险提醒",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>工作台</b></div>
+<div style="font-size:18px;font-weight:700;margin-bottom:16px">早上好，林老师 ☀</div>
+<div class="notice alert" style="margin-bottom:16px">⚠ 高风险来访者事件 1 条 —— 来访者「小 A」在昨晚对话中出现自伤表达，请查看并跟进。</div>
+<div class="kpi-row">
+  <div class="kpi"><div class="k-l">今日预约</div><div class="k-v">3</div><div class="k-d muted">待确认 1</div></div>
+  <div class="kpi"><div class="k-l">待解读测评</div><div class="k-v">2</div><div class="k-d muted">需今日处理</div></div>
+  <div class="kpi"><div class="k-l">未读消息</div><div class="k-v">2</div><div class="k-d muted">来自 1 位来访者</div></div>
+  <div class="kpi"><div class="k-l">本月收入</div><div class="k-v">¥2,396</div><div class="k-d up">待结算 ¥598</div></div>
+</div>
+<div class="grid2">
+  <div class="wcard"><h3>今日日程 <span class="tiny muted" data-go="z-schedule" style="cursor:pointer">查看排班 ›</span></h3>
+    <div class="li"><div class="li-ico sage">10:00</div><div class="li-main"><div class="li-t">小 A · 情绪管理咨询</div><div class="li-d">视频咨询 · 50 分钟</div></div></div>
+    <div class="li"><div class="li-ico">14:00</div><div class="li-main"><div class="li-t">张女士 · 报告解读</div><div class="li-d">视频咨询 · 50 分钟</div></div></div>
+    <div class="li"><div class="li-ico sage">16:00</div><div class="li-main"><div class="li-t">陈先生 · 首次咨询</div><div class="li-d">视频咨询 · 50 分钟</div></div></div>
+  </div>
+  <div class="wcard"><h3>快捷操作</h3>
+    <div class="grid2">
+      <button class="wbtn sage" style="padding:14px" data-go="z-send-scale">📝 发放测评</button>
+      <button class="wbtn" style="padding:14px" data-go="z-schedule">📅 设置排班</button>
+      <button class="wbtn" style="padding:14px" data-go="z-service">🏷 上架服务</button>
+      <button class="wbtn" style="padding:14px" data-go="z-clients">☺ 来访者</button>
+    </div>
+  </div>
+</div>`},
+
+"z-clients":{frame:"web",nav:"来访者管理",desc:"列表 · 标签体系 · 风险等级",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>来访者管理</b></div>
+<div class="wcard">
+  <h3>来访者列表 <button class="wbtn pri" style="float:right" data-go="z-send-scale">＋ 发放测评</button></h3>
+  <div class="row" style="margin-bottom:12px"><input placeholder="搜索来访者姓名 / 标签" style="flex:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px"><button class="wbtn">筛选</button></div>
+  <table><tr><th>来访者</th><th>诉求标签</th><th>风险等级</th><th>付费层级</th><th>最近互动</th><th>操作</th></tr>
+  <tr><td><b>小 A</b></td><td><span class="chip chip-gray">情绪低落</span></td><td><span class="tag tag-alert">高风险</span></td><td>L2 报告解读</td><td>昨晚 23:40</td><td><button class="wbtn sm pri" data-go="z-client-detail">查看</button></td></tr>
+  <tr><td><b>张女士</b></td><td><span class="chip chip-gray">睡眠问题</span></td><td><span class="tag tag-sage">正常</span></td><td>L2 报告解读</td><td>今天 09:12</td><td><button class="wbtn sm pri" data-go="z-client-detail">查看</button></td></tr>
+  <tr><td><b>陈先生</b></td><td><span class="chip chip-gray">职场压力</span><span class="chip chip-gray">焦虑</span></td><td><span class="tag tag-sage">正常</span></td><td>L4 咨询</td><td>昨天 15:30</td><td><button class="wbtn sm pri" data-go="z-client-detail">查看</button></td></tr>
+  <tr><td><b>李同学</b></td><td><span class="chip chip-gray">亲子关系</span></td><td><span class="tag tag-sage">正常</span></td><td>免费测评</td><td>11-15</td><td><button class="wbtn sm pri" data-go="z-client-detail">查看</button></td></tr></table>
+</div>`},
+
+"z-client-detail":{frame:"web",nav:"来访者详情",desc:"档案 · 时间线 · 咨询笔记 · 关怀提醒",menu:ZMENU,html:`
+<div class="crumb"><span data-go="z-clients" style="cursor:pointer">来访者管理</span> / <b>小 A</b></div>
+<div class="grid2">
+  <div class="wcard"><h3>基础信息</h3>
+    <table><tr><td>姓名</td><td>小 A（化名）</td></tr><tr><td>诉求标签</td><td><span class="chip chip-gray">情绪低落</span><span class="chip chip-gray">睡眠问题</span></td></tr><tr><td>风险等级</td><td><span class="tag tag-alert">高风险 · 需关注</span></td></tr><tr><td>紧急联系人</td><td>已登记 ✓</td></tr><tr><td>归属咨询师</td><td>林知远</td></tr></table>
+  </div>
+  <div class="wcard"><h3>关怀节点 <button class="wbtn sm" style="float:right">＋ 添加</button></h3>
+    <div class="li"><div class="li-ico">🎂</div><div class="li-main"><div class="li-t">生日关怀</div><div class="li-d">12 月 3 日</div></div></div>
+    <div class="li"><div class="li-ico sage">📅</div><div class="li-main"><div class="li-t">咨询周期提醒</div><div class="li-d">每周六咨询，下次 11-22</div></div></div>
+    <div class="notice alert" style="margin-top:10px">⚠ 高风险来访者，请保持关注并记录跟进。</div>
+  </div>
+</div>
+<div class="wcard"><h3>成长时间线</h3>
+  <div class="li"><div class="li-ico">📝</div><div class="li-main"><div class="li-t">完成情绪自评</div><div class="li-d">11-19 · 睡眠维度得分偏高，总分轻度倾向</div></div></div>
+  <div class="li"><div class="li-ico sage">💬</div><div class="li-main"><div class="li-t">咨询对话 · 高风险标记</div><div class="li-d" style="color:var(--alert)">11-18 23:40 · 出现自伤表达，已启动关怀流程</div></div></div>
+  <div class="li"><div class="li-ico">💰</div><div class="li-main"><div class="li-t">购买 L2 完整报告解读</div><div class="li-d">11-19 · ¥9.9</div></div></div>
+</div>
+<div class="wcard"><h3>咨询进展笔记 <span class="tiny muted">仅归属咨询师可见</span></h3>
+  <div class="form-row"><textarea placeholder="记录本次咨询的观察、进展与后续计划…">来访者情绪较敏感，睡眠问题与工作压力相关。已完成安全感建立，下次探讨应对方式。</textarea></div>
+  <button class="wbtn sage" style="width:auto;padding:9px 20px">保存笔记</button>
+</div>`},
+"z-send-scale":{frame:"web",nav:"发放测评",desc:"生成专属测评链接/二维码 · 绑定来访者",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>测评发放</b></div>
+<div class="wcard" style="max-width:720px">
+  <h3>发放心理测评</h3>
+  <div class="form-row"><label>选择来访者</label><select><option>小 A</option><option>张女士</option><option>陈先生</option></select></div>
+  <div class="form-row"><label>选择量表</label><select><option>SCL-90 症状自评量表</option><option>睡眠与情绪自评</option><option>亲密关系满意度</option></select></div>
+  <button class="btn btn-primary" style="width:auto;padding:11px 26px" data-go="z-report">生成测评链接</button>
+  <div class="divider"></div>
+  <div class="notice sage">✓ 已生成专属测评链接，二维码已绑定来访者与你的租户，来访者完成作答后报告将回传至此。</div>
+  <div class="grid2" style="margin-top:14px">
+    <div style="border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center">
+      <div style="font-size:56px">▦</div><div class="tiny muted">扫码作答</div>
+    </div>
+    <div>
+      <div class="form-row"><label>测评链接</label><input value="seeksoul.cn/scale/s/8f3a2" readonly></div>
+      <button class="wbtn sm">复制链接</button> <button class="wbtn sm">发送给来访者</button>
+    </div>
+  </div>
+</div>`},
+
+"z-report":{frame:"web",nav:"报告解读",desc:"查看来访者报告 · 填写解读意见回写 C 端",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>报告解读</b></div>
+<div class="grid2">
+  <div class="wcard"><h3>来访者报告 · 小 A</h3>
+    <div class="card" style="text-align:center;box-shadow:none;border:1px solid var(--line)"><div class="tiny muted">情绪自评 · 整体</div><div style="font-size:24px;font-weight:700;color:var(--sage-deep)">轻度倾向</div></div>
+    <div class="factor"><div class="factor-h"><span>情绪低落</span><span>轻度</span></div><div class="factor-track"><div class="factor-fill" style="width:38%"></div></div></div>
+    <div class="factor"><div class="factor-h"><span>睡眠状况</span><span>中度关注</span></div><div class="factor-track"><div class="factor-fill high" style="width:65%"></div></div></div>
+    <div class="factor"><div class="factor-h"><span>焦虑</span><span>轻度</span></div><div class="factor-track"><div class="factor-fill" style="width:42%"></div></div></div>
+  </div>
+  <div class="wcard"><h3>填写解读意见</h3>
+    <div class="notice">你填写的解读意见将回写至来访者 C 端可见范围，并写入成长时间线。</div>
+    <div class="form-row" style="margin-top:12px"><label>专业解读</label><textarea placeholder="从专业视角解读报告，给出建议…">睡眠维度得分偏高，建议从睡眠卫生入手，配合情绪觉察练习。</textarea></div>
+    <button class="wbtn sage" style="width:auto;padding:9px 20px" data-go="z-clients">提交并回写</button>
+  </div>
+</div>`},
+
+"z-schedule":{frame:"web",nav:"排班与预约",desc:"时段粒度 50 分钟 · 预约列表 · 标记不可约",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>排班与预约</b></div>
+<div class="wcard"><h3>可预约时段设置 <span class="tiny muted">粒度 50 分钟</span></h3>
+  <div class="tiny muted" style="margin-bottom:10px">11 月 2026</div>
+  <table><tr><th>日期</th><th>上午</th><th>下午</th><th>晚上</th></tr>
+  <tr><td>11-20 周四</td><td><span class="tag tag-sage">10:00 可约</span></td><td><span class="tag tag-sage">14:00 已约</span></td><td><span class="tag">20:00 不可约</span></td></tr>
+  <tr><td>11-21 周五</td><td><span class="tag tag-sage">可约</span></td><td><span class="tag tag-sage">可约</span></td><td><span class="tag">不可约</span></td></tr>
+  <tr><td>11-22 周六</td><td><span class="tag tag-sage">10:00 已约</span></td><td><span class="tag tag-sage">14:00 已约</span></td><td><span class="tag tag-sage">16:00 可约</span></td></tr></table>
+  <div class="tiny muted" style="margin-top:10px">点击时段可切换「可约 / 不可约」。标记不可约会释放未确认预约并通知来访者。</div>
+</div>
+<div class="wcard"><h3>预约列表 <span class="tag">待确认 1</span></h3>
+  <table><tr><th>来访者</th><th>时间</th><th>状态</th><th>操作</th></tr>
+  <tr><td>陈先生</td><td>11-22 16:00</td><td><span class="tag">待确认</span></td><td><button class="wbtn sm sage">确认</button> <button class="wbtn sm">拒绝</button></td></tr>
+  <tr><td>小 A</td><td>11-22 10:00</td><td><span class="tag tag-sage">已确认</span></td><td><button class="wbtn sm">改期</button></td></tr></table>
+</div>`},
+
+"z-income":{frame:"web",nav:"收入与提现",desc:"结算概览 · 提现申请 · 对账单",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>收入与提现</b></div>
+<div class="kpi-row">
+  <div class="kpi"><div class="k-l">累计收入</div><div class="k-v">¥8,640</div></div>
+  <div class="kpi"><div class="k-l">待结算</div><div class="k-v">¥598</div><div class="k-d muted">过售后期后结算</div></div>
+  <div class="kpi"><div class="k-l">可提现</div><div class="k-v">¥2,396</div></div>
+  <div class="kpi"><div class="k-l">已提现</div><div class="k-v">¥5,646</div></div>
+</div>
+<div class="wcard" style="max-width:600px"><h3>提现申请</h3>
+  <div class="form-row"><label>提现金额</label><input value="2000"></div>
+  <div class="form-row"><label>收款账户</label><input value="微信零钱 · 已绑定"></div>
+  <div class="tiny muted" style="margin-bottom:12px">提现门槛 ¥100 · 预计 T+1 到账</div>
+  <button class="btn btn-primary" style="width:auto;padding:10px 24px">申请提现</button>
+</div>
+<div class="wcard"><h3>结算明细 <button class="wbtn sm" style="float:right">导出对账单</button></h3>
+  <table><tr><th>订单</th><th>类型</th><th>金额</th><th>平台分成</th><th>状态</th></tr>
+  <tr><td>...</td><td>一对一咨询</td><td>¥299</td><td>-¥30</td><td><span class="tag tag-sage">已结算</span></td></tr>
+  <tr><td>...</td><td>报告解读</td><td>¥9.9</td><td>-¥1</td><td><span class="tag">待结算</span></td></tr></table>
+</div>`},
+
+"z-service":{frame:"web",nav:"服务上架",desc:"创建服务 · 提交审核 · 上下架",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>服务上架</b></div>
+<div class="wcard"><h3>我的服务 <button class="wbtn pri" style="float:right">＋ 新建服务</button></h3>
+  <table><tr><th>服务名称</th><th>时长</th><th>价格</th><th>状态</th><th>操作</th></tr>
+  <tr><td>情绪管理 · 一对一咨询</td><td>50 分钟</td><td>¥299</td><td><span class="tag tag-sage">生效中</span></td><td><button class="wbtn sm">下架</button></td></tr>
+  <tr><td>首次咨询体验 · 报告解读</td><td>30 分钟</td><td>¥99</td><td><span class="tag">审核中</span></td><td><button class="wbtn sm">查看</button></td></tr>
+  <tr><td>亲子关系专项咨询</td><td>50 分钟</td><td>¥329</td><td><span class="tag">已下架</span></td><td><button class="wbtn sm">重新上架</button></td></tr></table>
+  <div class="notice" style="margin-top:12px">服务需经平台审核通过后，才会在 C 端首页展示。价格写入统一商品口径，与 C 端展示一致。</div>
+</div>`},
+
+"z-chat":{frame:"web",nav:"咨询沟通",desc:"Web 端咨询对话 · 敏感消息监测",menu:ZMENU,html:`
+<div class="crumb">咨询师平台 / <b>咨询沟通</b></div>
+<div class="wcard" style="padding:0;display:flex;height:520px">
+  <div style="width:220px;border-right:1px solid var(--line);padding:10px 0;overflow-y:auto">
+    <div class="li" style="padding:12px 14px;background:var(--alert-soft)"><div class="avatar" style="width:34px;height:34px;font-size:12px">小</div><div class="li-main"><div class="li-t">小 A <span class="tag tag-alert">高风险</span></div><div class="li-d">10:32 · 谢谢老师</div></div></div>
+    <div class="li" style="padding:12px 14px"><div class="avatar" style="width:34px;height:34px;font-size:12px">张</div><div class="li-main"><div class="li-t">张女士</div><div class="li-d">昨天 · 好的</div></div></div>
+    <div class="li" style="padding:12px 14px"><div class="avatar" style="width:34px;height:34px;font-size:12px">陈</div><div class="li-main"><div class="li-t">陈先生</div><div class="li-d">周一 · 收到</div></div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;padding:16px">
+    <div class="row" style="padding-bottom:12px;border-bottom:1px solid var(--line)"><div class="avatar" style="width:36px;height:36px;font-size:13px">小</div><b>小 A</b></div>
+    <div style="flex:1;padding:16px 0;overflow-y:auto">
+      <div class="msg-time">今天 10:28</div>
+      <div class="msg-bubble msg-left">老师，我这周睡眠好一点了，但情绪还是有点起伏。</div>
+      <div class="msg-bubble msg-right">能坚持记录睡眠很棒。情绪起伏时，你通常会做什么？</div>
+      <div class="msg-bubble msg-left">谢谢老师，我会试试你说的呼吸练习 🙏</div>
+    </div>
+    <div class="row"><input style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-family:inherit" placeholder="输入消息…"><button class="wbtn pri">发送</button></div>
+  </div>
+</div>`},
+};
+const OMENU=[
+  ["数据看板","o-dashboard","◫"],["咨询师审核","o-audit-therapist","🆔"],["内容审核","o-audit-content","📄"],
+  ["订单与分账","o-orders","💰"],
+  ["用户管理","o-users","👥"],["角色管理","o-role","🎭"],["权限点","o-perm","🔑"],["菜单管理","o-menu","☰"],["资源管理","o-resource","🔐"],
+  ["小红书·选题","o-xhs-topic","🔍"],["小红书·笔记","o-xhs-compose","✎"],["小红书·矩阵排期","o-xhs-matrix","📅"],
+  ["小红书·话术库","o-xhs-script","💬"],["小红书·ROI","o-xhs-roi","📊"],["营销审批","o-approve","✓"]
+];
+const PAGES_O = {
+"o-dashboard":{frame:"web",nav:"数据看板",desc:"北极星指标 · 漏斗 · 渠道 ROI",menu:OMENU,html:`
+<div class="crumb">运营系统 / <b>数据看板</b></div>
+<div style="font-size:18px;font-weight:700;margin-bottom:16px">运营总览 <span class="tiny muted" style="font-weight:400">2026-11-19</span></div>
+<div class="kpi-row">
+  <div class="kpi"><div class="k-l">有效咨询转化数（北极星）</div><div class="k-v">48</div><div class="k-d up">↑ 12% 本周</div></div>
+  <div class="kpi"><div class="k-l">本月新增授权</div><div class="k-v">1,286</div><div class="k-d up">↑ 8.3%</div></div>
+  <div class="kpi"><div class="k-l">测评完成数</div><div class="k-v">862</div><div class="k-d muted">完成率 67%</div></div>
+  <div class="kpi"><div class="k-l">本月 GMV</div><div class="k-v">¥32,640</div><div class="k-d up">↑ 15%</div></div>
+</div>
+<div class="wcard"><h3>转化漏斗</h3>
+  <div class="step-flow"><span class="step">笔记曝光 52k</span>→<span class="step">落地页 8.6k</span>→<span class="step">授权 1.2k</span>→<span class="step">测评完成 862</span>→<span class="step">报告解锁 214</span>→<span class="step" style="background:var(--brand);color:#fff">咨询下单 48</span></div>
+  <div class="tiny muted">报告解锁率 24.8% · 报告→咨询转化率 22%（参考行业 22%）</div>
+</div>
+<div class="grid2">
+  <div class="wcard"><h3>付费触点转化 <span class="tiny muted">P4 埋点</span></h3>
+    <table><tr><th>触点</th><th>曝光</th><th>点击</th><th>转化</th></tr>
+    <tr><td>T1 测评结果页</td><td>862</td><td>310</td><td>24.8%</td></tr>
+    <tr><td>T2 报告阅读 50%</td><td>640</td><td>198</td><td>18.2%</td></tr>
+    <tr><td>T3 咨询师详情</td><td>1,120</td><td>420</td><td>9.6%</td></tr>
+    <tr><td>T4 学习末尾</td><td>380</td><td>62</td><td>4.1%</td></tr></table>
+  </div>
+  <div class="wcard"><h3>供给指标 <span class="tiny muted" data-go="o-audit-therapist" style="cursor:pointer">审核台 ›</span></h3>
+    <div class="li"><div class="li-ico sage">👥</div><div class="li-main"><div class="li-t">入驻咨询师</div><div class="li-d">生效中 12 · 待审核 3</div></div></div>
+    <div class="li"><div class="li-ico">📊</div><div class="li-main"><div class="li-t">审核通过率</div><div class="li-d">75%</div></div></div>
+    <div class="li"><div class="li-ico sage">📅</div><div class="li-main"><div class="li-t">人均接单</div><div class="li-d">4 单/周</div></div></div>
+  </div>
+</div>`},
+
+"o-audit-therapist":{frame:"web",nav:"咨询师审核台",desc:"资质审核 · 待审列表 · 通过/驳回",menu:OMENU,html:`
+<div class="crumb">运营系统 / <b>咨询师审核</b></div>
+<div class="wcard"><h3>待审核申请 <span class="tag">3</span></h3>
+  <table><tr><th>申请人</th><th>资质</th><th>提交时间</th><th>状态</th><th>操作</th></tr>
+  <tr><td>王女士</td><td>国家二级心理咨询师</td><td>11-19 09:20</td><td><span class="tag">待审核</span></td><td><button class="wbtn sm sage">通过</button> <button class="wbtn sm">驳回</button> <button class="wbtn sm">查看证件</button></td></tr>
+  <tr><td>李先生</td><td>注册心理师</td><td>11-18 16:40</td><td><span class="tag">待审核</span></td><td><button class="wbtn sm sage">通过</button> <button class="wbtn sm">驳回</button></td></tr>
+  <tr><td>赵女士</td><td>其他证书</td><td>11-18 11:05</td><td><span class="tag">待审核</span></td><td><button class="wbtn sm sage">通过</button> <button class="wbtn sm">驳回</button></td></tr></table>
+  <div class="notice" style="margin-top:12px">🔒 证件信息仅平台管理员可见，审核操作全程留痕。</div>
+</div>`},
+
+"o-audit-content":{frame:"web",nav:"内容审核台",desc:"笔记/课程/资料审核 ·AI生成内容人工复核",menu:OMENU,html:`
+<div class="crumb">运营系统 / <b>内容审核</b></div>
+<div class="wcard"><h3>待审核内容 <span class="tag">4</span></h3>
+  <table><tr><th>内容</th><th>类型</th><th>来源</th><th>合规检查</th><th>操作</th></tr>
+  <tr><td>《睡不着的时候，试试这三件事》</td><td>小红书笔记</td><td>AI 生成 + 人审</td><td><span class="tag tag-sage">通过</span></td><td><button class="wbtn sm sage">发布</button> <button class="wbtn sm">驳回</button></td></tr>
+  <tr><td>《情绪自救指南》</td><td>课程资料</td><td>人工撰写</td><td><span class="tag tag-alert">含诊断词</span></td><td><button class="wbtn sm">去修改</button></td></tr>
+  <tr><td>《关于焦虑，你不知道的事》</td><td>小红书笔记</td><td>AI 生成</td><td><span class="tag tag-alert">疗效承诺</span></td><td><button class="wbtn sm">去修改</button></td></tr>
+  <tr><td>SCL90 解读讲义</td><td>课程资料</td><td>采购授权</td><td><span class="tag tag-sage">通过</span></td><td><button class="wbtn sm sage">发布</button></td></tr></table>
+  <div class="notice alert" style="margin-top:12px">⚠ 合规检查拦截诊断词、疗效承诺、恐慌表述（G-21/G-22）。含风险内容不得发布。</div>
+</div>`},
+
+"o-orders":{frame:"web",nav:"订单与分账",desc:"订单查询 · 退款审批 · 分账结算",menu:OMENU,html:`
+<div class="crumb">运营系统 / <b>订单与分账</b></div>
+<div class="wcard"><h3>订单管理</h3>
+  <div class="row" style="margin-bottom:12px"><input placeholder="按用户 / 商品 / 渠道码 / 状态查询" style="flex:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px"><button class="wbtn">查询</button><button class="wbtn">导出</button></div>
+  <table><tr><th>订单号</th><th>用户</th><th>商品</th><th>金额</th><th>渠道码</th><th>状态</th></tr>
+  <tr><td>...0391</td><td>拾光用户</td><td>一对一咨询</td><td>¥299</td><td>xhs-0921</td><td><span class="tag tag-sage">已支付</span></td></tr>
+  <tr><td>...0088</td><td>u_2281</td><td>报告解读</td><td>¥9.9</td><td>xhs-0915</td><td><span class="tag tag-sage">已完成</span></td></tr>
+  <tr><td>...0076</td><td>u_2140</td><td>成长训练营</td><td>¥199</td><td>—</td><td><span class="tag tag-alert">退款中</span></td></tr></table>
+</div>
+<div class="grid2">
+  <div class="wcard"><h3>退款审批 <span class="tag">1</span></h3>
+    <div class="small">订单 ...0076 · 成长训练营 · ¥199</div>
+    <div class="tiny muted" style="margin:6px 0">退款原因：重复购买 · 在售后期内</div>
+    <button class="wbtn sage sm">同意退款</button> <button class="wbtn sm">拒绝</button>
+  </div>
+  <div class="wcard"><h3>分账与结算</h3>
+    <div class="li"><div class="li-ico sage">💰</div><div class="li-main"><div class="li-t">待结算批次</div><div class="li-d">12 单 · ¥1,842</div></div></div>
+    <div class="li"><div class="li-ico">⚠</div><div class="li-main"><div class="li-t">分账失败</div><div class="li-d" style="color:var(--alert)">1 单 · 连续 3 次失败，已转人工</div></div></div>
+  </div>
+</div>`},
+
+"o-users":{frame:"web",nav:"用户管理",desc:"后台账号 · 角色分配 · 启停与登录锁定",menu:OMENU,html:`
+<div class="crumb">运营系统 / 权限中心 / <b>用户管理</b></div>
+<div class="wcard"><h3>后台账号 <button class="wbtn sage sm" style="float:right">+ 新建账号</button></h3>
+  <div class="row" style="margin-bottom:12px"><input placeholder="按账号 / 姓名 / 手机号 / 身份查询" style="flex:1;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px"><button class="wbtn">查询</button></div>
+  <table><tr><th>账号</th><th>姓名</th><th>身份类型</th><th>tenant_id</th><th>角色</th><th>状态</th><th>登录失败</th><th>操作</th></tr>
+  <tr><td>admin@seeksoul</td><td>沈女士</td><td>平台管理员</td><td>—</td><td>平台管理员</td><td><span class="tag tag-sage">启用</span></td><td>0</td><td><button class="wbtn sm" data-go="o-users">编辑</button> <button class="wbtn sm">停用</button></td></tr>
+  <tr><td>ops01@seeksoul</td><td>陈先生</td><td>运营人员</td><td>—</td><td>运营人员</td><td><span class="tag tag-sage">启用</span></td><td>0</td><td><button class="wbtn sm">编辑</button> <button class="wbtn sm">停用</button></td></tr>
+  <tr><td>legal@seeksoul</td><td>法务</td><td>独立审批人</td><td>—</td><td>独立审批人</td><td><span class="tag tag-sage">启用</span></td><td>0</td><td><button class="wbtn sm">编辑</button> <button class="wbtn sm">停用</button></td></tr>
+  <tr><td>wang@seeksoul</td><td>王女士</td><td>外部咨询师</td><td>T-0021</td><td>外部咨询师</td><td><span class="tag tag-sage">启用</span></td><td>0</td><td><button class="wbtn sm">编辑</button> <button class="wbtn sm">停用</button></td></tr>
+  <tr><td>li@seeksoul</td><td>李先生</td><td>外部咨询师</td><td>T-0024</td><td>外部咨询师</td><td><span class="tag tag-alert">已停用</span></td><td>5</td><td><button class="wbtn sm">编辑</button> <button class="wbtn sm sage">启用</button></td></tr></table>
+  <div class="notice" style="margin-top:12px">🔒 仅后台账号受管（A1-01）；C 端来访者走 G1 统一账号。连续 5 次登录失败自动锁定 15 分钟（A1-07）；停用账号禁止登录但保留数据（A1-05）。</div>
+</div>
+<div class="grid2">
+  <div class="wcard"><h3>新建 / 编辑账号</h3>
+    <div class="small" style="margin-bottom:6px">姓名</div><input placeholder="真实姓名" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px;margin-bottom:8px">
+    <div class="small" style="margin-bottom:6px">手机号（登录凭据）</div><input placeholder="11 位手机号" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px;margin-bottom:8px">
+    <div class="small" style="margin-bottom:6px">身份类型</div><input placeholder="运营 / 管理员 / 审批人 / 咨询师" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px;margin-bottom:8px">
+    <div class="small" style="margin-bottom:6px">分配角色（多选）</div><input placeholder="点击选择角色 ›" data-go="o-role" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px;margin-bottom:10px;cursor:pointer">
+    <button class="wbtn sage sm">保存账号</button> <button class="wbtn sm">重置密码</button>
+  </div>
+  <div class="wcard"><h3>配置说明</h3>
+    <div class="li"><div class="li-ico sage">👥</div><div class="li-main"><div class="li-t">管理边界</div><div class="li-d">只管后台账号，不含 C 端来访者</div></div></div>
+    <div class="li"><div class="li-ico">🔑</div><div class="li-main"><div class="li-t">自动开户</div><div class="li-d">咨询师审核通过后自动创建账号并绑定租户（A1-03）</div></div></div>
+    <div class="li"><div class="li-ico">📋</div><div class="li-main"><div class="li-t">变更留痕</div><div class="li-d">新建/编辑/启停均记审计日志（A6-02）</div></div></div>
+  </div>
+</div>`},
+
+"o-role":{frame:"web",nav:"角色管理",desc:"预置角色 · 自定义角色 · 数据范围",menu:OMENU,html:`
+<div class="crumb">运营系统 / 权限中心 / <b>角色管理</b></div>
+<div class="wcard"><h3>角色列表 <button class="wbtn sage sm" style="float:right">+ 新建角色</button></h3>
+  <table><tr><th>角色</th><th>类型</th><th>数据范围</th><th>权限点数</th><th>引用账号</th><th>操作</th></tr>
+  <tr><td>平台管理员</td><td><span class="tag tag-sage">预置</span></td><td>全平台</td><td>28</td><td>1</td><td><button class="wbtn sm" data-go="o-perm">配权限</button> <span class="tiny muted">不可删</span></td></tr>
+  <tr><td>运营人员</td><td><span class="tag tag-sage">预置</span></td><td>全平台</td><td>16</td><td>2</td><td><button class="wbtn sm">配权限</button> <span class="tiny muted">不可删</span></td></tr>
+  <tr><td>独立审批人</td><td><span class="tag tag-sage">预置</span></td><td>全平台</td><td>4</td><td>1</td><td><button class="wbtn sm">配权限</button> <span class="tiny muted">不可删</span></td></tr>
+  <tr><td>外部咨询师</td><td><span class="tag tag-sage">预置</span></td><td>本租户</td><td>9</td><td>12</td><td><button class="wbtn sm">配权限</button> <span class="tiny muted">不可删</span></td></tr>
+  <tr><td>内容专员</td><td><span class="tag">自定义</span></td><td>全平台</td><td>7</td><td>1</td><td><button class="wbtn sm">编辑</button> <button class="wbtn sm">删除</button></td></tr></table>
+  <div class="notice" style="margin-top:12px">🔒 预置角色不可删除，仅可改权限点（A2-04）；仍被账号引用的角色不可删（A2-05）；不得赋予超出创建人自身的权限（A2-03）。</div>
+</div>
+<div class="grid2">
+  <div class="wcard"><h3>新建自定义角色</h3>
+    <div class="small" style="margin-bottom:6px">角色名称</div><input placeholder="如：数据分析员" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px;margin-bottom:8px">
+    <div class="small" style="margin-bottom:6px">数据范围</div><input placeholder="全平台 / 本租户" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px;margin-bottom:8px">
+    <div class="small" style="margin-bottom:6px">权限点（勾选）</div>
+    <div class="tiny" style="line-height:2">☑ 内容审核　☑ 数据看板　☐ 订单导出　☐ 分账配置　☐ 查看证件</div>
+    <button class="wbtn sage sm" style="margin-top:10px">保存角色</button>
+  </div>
+  <div class="wcard"><h3>角色权限矩阵 <span class="tiny muted">示例</span></h3>
+    <table><tr><th>权限</th><th>管理员</th><th>运营</th><th>审批人</th><th>咨询师</th></tr>
+    <tr><td>内容/咨询师审核</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+    <tr><td>营销配置创建</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+    <tr><td>营销配置审批</td><td>✓</td><td>—</td><td>✓</td><td>—</td></tr>
+    <tr><td>查看证件信息</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>来访者档案</td><td>✓</td><td>—</td><td>—</td><td>✓ 本租户</td></tr></table>
+  </div>
+</div>`},
+
+"o-perm":{frame:"web",nav:"权限点管理",desc:"菜单级 / 操作级权限点 · 权限码",menu:OMENU,html:`
+<div class="crumb">运营系统 / 权限中心 / <b>权限点管理</b></div>
+<div class="wcard"><h3>权限点清单 <button class="wbtn sage sm" style="float:right">+ 新增权限点</button></h3>
+  <div class="row" style="margin-bottom:12px"><span class="tiny">级别筛选：</span><span class="tag tag-sage">全部</span> <span class="tag">菜单级</span> <span class="tag">操作级</span></div>
+  <table><tr><th>权限码</th><th>名称</th><th>级别</th><th>所属系统</th><th>引用角色</th><th>操作</th></tr>
+  <tr><td>menu.audit</td><td>审核台菜单</td><td><span class="tag tag-sage">菜单级</span></td><td>运营</td><td>3</td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>order.export</td><td>订单导出</td><td><span class="tag">操作级</span></td><td>运营</td><td>2</td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>auth.cert.view</td><td>查看咨询师证件</td><td><span class="tag">操作级</span></td><td>运营</td><td>1</td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>market.config.approve</td><td>营销配置审批</td><td><span class="tag">操作级</span></td><td>运营</td><td>2</td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>menu.counselor.workbench</td><td>咨询师工作台菜单</td><td><span class="tag tag-sage">菜单级</span></td><td>咨询师</td><td>2</td><td><button class="wbtn sm">编辑</button></td></tr></table>
+  <div class="notice" style="margin-top:12px">🔒 权限码全局唯一（A3-04）；被角色引用的权限点不可删（A3-05）。权限点是最小授权单位，分菜单级与操作级两类（A3-01）。</div>
+</div>
+<div class="wcard"><h3>新增权限点</h3>
+  <div class="grid2">
+    <div><div class="small" style="margin-bottom:6px">权限码（全局唯一）</div><input placeholder="如：content.publish" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px"></div>
+    <div><div class="small" style="margin-bottom:6px">权限名称</div><input placeholder="如：内容发布" style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><div class="small" style="margin-right:8px">级别：</div><span class="tag tag-sage">菜单级</span> <span class="tag">操作级</span><div class="small" style="margin-left:16px;margin-right:8px">所属系统：</div><span class="tag">运营</span> <span class="tag">咨询师</span></div>
+  <button class="wbtn sage sm" style="margin-top:12px">保存权限点</button>
+</div>`},
+
+"o-menu":{frame:"web",nav:"菜单管理",desc:"运营端 / 咨询师端菜单树 · 按角色渲染",menu:OMENU,html:`
+<div class="crumb">运营系统 / 权限中心 / <b>菜单管理</b></div>
+<div class="wcard"><h3>菜单树 <span class="tiny muted">按系统切换</span></h3>
+  <div class="row" style="margin-bottom:12px"><span class="tag tag-sage" data-th>运营端</span> <span class="tag" data-th>咨询师端</span></div>
+  <table><tr><th>菜单名称</th><th>路径</th><th>图标</th><th>排序</th><th>绑定权限点</th><th>显隐</th><th>操作</th></tr>
+  <tr><td>数据看板</td><td>/dashboard</td><td>◫</td><td>1</td><td>menu.dashboard</td><td><span class="tag tag-sage">显示</span></td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>咨询师审核</td><td>/audit-therapist</td><td>🆔</td><td>2</td><td>menu.audit</td><td><span class="tag tag-sage">显示</span></td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>权限中心</td><td>/perm</td><td>🔐</td><td>3</td><td>menu.perm</td><td><span class="tag tag-sage">显示</span></td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>分账配置</td><td>/settlement</td><td>💰</td><td>4</td><td>menu.settlement</td><td><span class="tag tag-alert">隐藏</span></td><td><button class="wbtn sm">编辑</button></td></tr></table>
+  <div class="notice" style="margin-top:12px">🔒 菜单须绑定菜单级权限点，未绑定的不对任何角色可见（A4-02）；登录时按角色权限点动态渲染（A4-03）；直接访问未授权路径拒绝并留痕（A4-04）。</div>
+</div>
+<div class="wcard"><h3>咨询师端菜单预览 <span class="tiny muted">切换上方可查看配置</span></h3>
+  <div class="small" style="line-height:2">工作台　来访者管理　测评与报告　排班　收入提现　服务上架　咨询沟通</div>
+  <div class="tiny muted" style="margin-top:8px">咨询师端菜单的变化同样在此配置，登录后按角色渲染。C 端小程序不受此配置影响（32.2）。</div>
+</div>`},
+
+"o-resource":{frame:"web",nav:"资源管理",desc:"接口资源登记 · 绑定权限点 · 越权拦截",menu:OMENU,html:`
+<div class="crumb">运营系统 / 权限中心 / <b>资源管理</b></div>
+<div class="kpi-row">
+  <div class="kpi"><div class="k-l">受控接口</div><div class="k-v">42</div><div class="k-d muted">敏感 6</div></div>
+  <div class="kpi"><div class="k-l">已绑权限点</div><div class="k-v">40</div><div class="k-d muted">2 未绑定</div></div>
+  <div class="kpi"><div class="k-l">今日越权拦截</div><div class="k-v">3</div><div class="k-d up">已告警</div></div>
+</div>
+<div class="wcard"><h3>接口资源清单 <button class="wbtn sage sm" style="float:right">+ 登记接口</button></h3>
+  <table><tr><th>资源码</th><th>方法</th><th>接口路径</th><th>所属服务</th><th>风险等级</th><th>绑定权限点</th><th>操作</th></tr>
+  <tr><td>api.order.export</td><td>GET</td><td>/api/order/export</td><td>订单</td><td><span class="tag tag-alert">敏感</span></td><td>order.export</td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>api.cert.view</td><td>GET</td><td>/api/counselor/cert</td><td>审核</td><td><span class="tag tag-alert">敏感</span></td><td>auth.cert.view</td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>api.note.publish</td><td>POST</td><td>/api/xhs/note</td><td>引流</td><td><span class="tag tag-sage">普通</span></td><td>content.publish</td><td><button class="wbtn sm">编辑</button></td></tr>
+  <tr><td>api.dashboard.view</td><td>GET</td><td>/api/dashboard</td><td>数据</td><td><span class="tag tag-sage">普通</span></td><td><span class="tiny" style="color:var(--alert)">未绑定</span></td><td><button class="wbtn sm">绑定</button></td></tr></table>
+  <div class="notice alert" style="margin-top:12px">⚠ 未绑定权限点的接口不得暴露给前端（A5-02）；敏感接口需二次校验或仅管理员可调用（A5-04）；越权调用拒绝并记录审计日志（A5-05）。</div>
+</div>
+<div class="wcard"><h3>越权拦截记录 <span class="tiny muted">A6 审计</span></h3>
+  <table><tr><th>时间</th><th>账号</th><th>接口</th><th>结果</th><th>处置</th></tr>
+  <tr><td>11-20 09:12</td><td>ops01@seeksoul</td><td>/api/counselor/cert</td><td><span class="tag tag-alert">拒绝</span></td><td>已记录并告警</td></tr>
+  <tr><td>11-20 08:47</td><td>ops02@seeksoul</td><td>/api/order/export</td><td><span class="tag tag-alert">拒绝</span></td><td>已记录并告警</td></tr></table>
+</div>`},
+"o-xhs-topic":{frame:"web",nav:"小红书·选题关键词",desc:"X1 关键词库 · 热度标记 · 选题生成",menu:OMENU,html:`
+<div class="crumb">运营系统 / 小红书引流 / <b>选题与关键词</b></div>
+<div class="wcard"><h3>关键词库 <button class="wbtn pri sm" style="float:right">＋ 新增关键词</button></h3>
+  <table><tr><th>关键词</th><th>分类</th><th>热度</th><th>关联笔记数</th><th>操作</th></tr>
+  <tr><td>#失眠怎么办</td><td>睡眠</td><td><span class="tag tag-alert">🔥 高</span></td><td>12</td><td><button class="wbtn sm">生成选题</button></td></tr>
+  <tr><td>#情绪内耗</td><td>情绪</td><td><span class="tag tag-alert">🔥 高</span></td><td>18</td><td><button class="wbtn sm">生成选题</button></td></tr>
+  <tr><td>#亲子沟通</td><td>亲子</td><td><span class="tag">中</span></td><td>7</td><td><button class="wbtn sm">生成选题</button></td></tr>
+  <tr><td>#婚姻疲惫</td><td>婚姻</td><td><span class="tag">中</span></td><td>5</td><td><button class="wbtn sm">生成选题</button></td></tr>
+  <tr><td>#职场焦虑</td><td>情绪</td><td><span class="tag tag-sage">↑ 上升</span></td><td>9</td><td><button class="wbtn sm">生成选题</button></td></tr></table>
+</div>
+<div class="wcard"><h3>本周选题建议 <button class="wbtn sm" style="float:right" data-go="o-xhs-compose">去生产笔记 →</button></h3>
+  <div class="li"><div class="li-ico">💡</div><div class="li-main"><div class="li-t">《总在深夜失眠？可能是情绪在求救》</div><div class="li-d">关联 #失眠怎么办 #情绪内耗 · 预计-search 流量高</div></div></div>
+  <div class="li"><div class="li-ico sage">💡</div><div class="li-main"><div class="li-t">《孩子不听话，也许你该先听听自己》</div><div class="li-d">关联 #亲子沟通 · 契合周末亲子话题</div></div></div>
+</div>`},
+
+"o-xhs-compose":{frame:"web",nav:"小红书·笔记生产",desc:"X2 图文笔记生产 · AI 辅助 + 人工审核",menu:OMENU,html:`
+<div class="crumb">运营系统 / 小红书引流 / <b>笔记生产</b></div>
+<div class="grid2">
+  <div class="wcard"><h3>笔记编辑 <span class="tag">草稿</span></h3>
+    <div class="form-row"><label>标题</label><input value="总在深夜失眠？可能是情绪在求救"></div>
+    <div class="form-row"><label>正文</label><textarea style="min-height:150px">凌晨三点还睡不着，脑子里像放电影一样……如果你也这样，可能不只是睡眠问题。情绪和睡眠会互相影响，试试这三个小方法 🌙（1）睡前一小时放下手机（2）写下今天的三件小事（3）4-7-8 呼吸法。你最近睡得好吗？评论区聊聊～</textarea></div>
+    <div class="form-row"><label>话题标签</label><div><span class="chip">#失眠怎么办</span><span class="chip">#情绪内耗</span><span class="chip chip-sage">#助眠</span></div></div>
+    <div class="notice alert" style="margin-bottom:12px">✓ 合规检查通过：无诊断词、无疗效承诺、无恐慌表述。</div>
+    <button class="wbtn pri" style="width:auto;padding:9px 20px" data-go="o-xhs-matrix">提交审核 →</button>
+  </div>
+  <div class="wcard"><h3>笔记预览 <span class="tiny muted">小红书卡片样式</span></h3>
+    <div style="border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:300px;margin:0 auto">
+      <div style="height:180px;background:linear-gradient(135deg,var(--sage-soft),var(--brand-soft));display:flex;align-items:center;justify-content:center;font-size:40px">🌙</div>
+      <div style="padding:12px"><div style="font-weight:700;font-size:13px;line-height:1.4">总在深夜失眠？可能是情绪在求救</div><div class="tiny muted" style="margin-top:8px;line-height:1.6">凌晨三点还睡不着，脑子里像放电影一样……如果你也这样 #失眠怎么办 #情绪内耗</div><div class="tiny muted" style="margin-top:10px">♡ 拾光心理</div></div>
+    </div>
+  </div>
+</div>`},
+
+"o-xhs-matrix":{frame:"web",nav:"小红书·矩阵排期",desc:"X3 账号矩阵 · 发布排期 · 渠道码",menu:OMENU,html:`
+<div class="crumb">运营系统 / 小红书引流 / <b>账号矩阵与排期</b></div>
+<div class="wcard"><h3>账号矩阵</h3>
+  <table><tr><th>账号</th><th>类型</th><th>粉丝</th><th>状态</th></tr>
+  <tr><td>@拾光心理</td><td>官号</td><td>12.4k</td><td><span class="tag tag-sage">正常</span></td></tr>
+  <tr><td>@知远聊心理</td><td>咨询师 IP 号</td><td>8.6k</td><td><span class="tag tag-sage">正常</span></td></tr>
+  <tr><td>@小满的深夜</td><td>素人号</td><td>2.1k</td><td><span class="tag tag-sage">正常</span></td></tr></table>
+</div>
+<div class="wcard"><h3>发布排期 <span class="tiny muted">本期人工发布</span></h3>
+  <table><tr><th>日期</th><th>账号</th><th>笔记</th><th>渠道码</th><th>状态</th></tr>
+  <tr><td>11-20 周四</td><td>@拾光心理</td><td>《深夜失眠》</td><td>xhs-0921</td><td><span class="tag tag-sage">待发布</span></td></tr>
+  <tr><td>11-21 周五</td><td>@知远聊心理</td><td>《情绪内耗》</td><td>xhs-0923</td><td><span class="tag">排期中</span></td></tr>
+  <tr><td>11-22 周六</td><td>@小满的深夜</td><td>《亲子沟通》</td><td>xhs-0925</td><td><span class="tag">排期中</span></td></tr></table>
+  <div class="notice" style="margin-top:12px">每篇笔记绑定唯一渠道码，用于归因到授权/测评/订单。本期人工发布 + 人工回填数据。</div>
+</div>`},
+
+"o-xhs-script":{frame:"web",nav:"小红书·承接话术",desc:"X4 评论/私信话术库 · 主页钩子",menu:OMENU,html:`
+<div class="crumb">运营系统 / 小红书引流 / <b>承接话术库</b></div>
+<div class="wcard"><h3>评论回复话术</h3>
+  <div class="li"><div class="li-ico">💬</div><div class="li-main"><div class="li-t">用户问「怎么改善睡眠？」</div><div class="li-d">回复：可以先试试睡前一小时放下手机～ 我整理了一份自评表，主页有 👀</div></div><button class="wbtn sm">复制</button></div>
+  <div class="li"><div class="li-ico sage">💬</div><div class="li-main"><div class="li-t">用户说「我好像抑郁了」</div><div class="li-d">回复：抱抱你 🤗 自评不能代替专业判断哦，如果困扰持续，建议找专业人士聊聊。主页有免费自评可以用～</div></div><button class="wbtn sm">复制</button></div>
+</div>
+<div class="wcard"><h3>私信承接话术</h3>
+  <div class="li"><div class="li-ico">✉</div><div class="li-main"><div class="li-t">引导至免费测评</div><div class="li-d">你好呀～ 我们有一份免费的心理自评，3 分钟就能完成，点击这里 👉 [落地页链接]</div></div><button class="wbtn sm">复制</button></div>
+  <div class="notice alert" style="margin-top:12px">⚠ 合规：不得站外违规导流、不得诊断式表述、不得制造恐慌。话术须经审核。</div>
+</div>`},
+
+"o-xhs-roi":{frame:"web",nav:"小红书·ROI看板",desc:"X5 数据回填 · 笔记维度 ROI · 归因缺失标记",menu:OMENU,html:`
+<div class="crumb">运营系统 / 小红书引流 / <b>数据回填与 ROI</b></div>
+<div class="kpi-row">
+  <div class="kpi"><div class="k-l">本周笔记发布</div><div class="k-v">14</div><div class="k-d muted">3 个账号</div></div>
+  <div class="kpi"><div class="k-l">带来授权</div><div class="k-v">386</div><div class="k-d up">↑ 9%</div></div>
+  <div class="kpi"><div class="k-l">带来付费</div><div class="k-v">27</div><div class="k-d muted">付费转化 7.0%</div></div>
+  <div class="kpi"><div class="k-l">单客获取成本</div><div class="k-v">¥8.2</div><div class="k-d down">↓ 12%</div></div>
+</div>
+<div class="wcard"><h3>笔记维度 ROI <button class="wbtn sm" style="float:right" data-go="o-xhs-matrix">＋ 回填数据</button></h3>
+  <table><tr><th>笔记</th><th>账号</th><th>曝光</th><th>阅读</th><th>授权</th><th>测评</th><th>订单</th><th>归因</th></tr>
+  <tr><td>《深夜失眠》</td><td>@拾光心理</td><td>12.4k</td><td>3,210</td><td>186</td><td>120</td><td>14</td><td><span class="tag tag-sage">完整</span></td></tr>
+  <tr><td>《情绪内耗》</td><td>@知远聊心理</td><td>8.1k</td><td>2,140</td><td>98</td><td>62</td><td>8</td><td><span class="tag tag-sage">完整</span></td></tr>
+  <tr><td>《亲子沟通》</td><td>@小满的深夜</td><td>3.6k</td><td>890</td><td>42</td><td>28</td><td>3</td><td><span class="tag tag-alert">归因缺失</span></td></tr></table>
+  <div class="notice" style="margin-top:12px">归因链路：笔记ID → 渠道码 → 授权 → 测评 → 订单。缺失项已标记，不计入正常统计（G-34）。</div>
+</div>`},
+
+"o-approve":{frame:"web",nav:"营销配置审批",desc:"P6 独立审批流 · 创建人与审批人分离",menu:OMENU,html:`
+<div class="crumb">运营系统 / <b>营销配置审批</b></div>
+<div class="notice">🔒 独立审批流：运营提交 → 独立审批人复核 → 通过后生效。创建人与审批人须为不同账号（P6-02）。</div>
+<div class="wcard" style="margin-top:14px"><h3>待审批配置 <span class="tag">2</span></h3>
+  <table><tr><th>配置项</th><th>变更内容</th><th>提交人</th><th>提交时间</th><th>操作</th></tr>
+  <tr><td>报告解读价格</td><td>29.9 → <b>24.9</b>（限时折扣）</td><td>ops01</td><td>11-19 14:20</td><td><button class="wbtn sm sage" data-go="o-approve">通过</button> <button class="wbtn sm">驳回</button> <button class="wbtn sm">看差异</button></td></tr>
+  <tr><td>首单券文案</td><td>"首单优惠" → "仅限今日 5 个名额"</td><td>ops02</td><td>11-19 13:05</td><td><button class="wbtn sm">通过</button> <button class="wbtn sm">驳回</button></td></tr></table>
+  <div class="notice alert" style="margin-top:12px">⚠ 第二条含"仅限今日 5 个名额"，需核实名额真实性（P3-04 禁虚构紧迫感）。建议驳回或要求提供真实名额配置。</div>
+</div>
+<div class="wcard"><h3>审批状态机</h3>
+  <div class="step-flow"><span class="step">草稿</span>→<span class="step">待审批</span>→<span class="step">已通过/已驳回</span>→<span class="step">生效中</span>→<span class="step">已下架</span></div>
+  <div class="tiny muted">全程记录提交人、审批人、时间、结论与变更前后对比，供审计追溯（P6-06）。</div>
+</div>`},
+};
+const PAGES = Object.assign({}, PAGES_C, PAGES_Z, PAGES_O);
+
+const GROUPS = {
+  c:[
+    ["引流与登录",["c-landing","c-login"]],
+    ["首页与发现",["c-home","c-scale-list","c-quiz","c-result-free","c-paywall","c-report","c-crisis","c-therapist","c-book","c-pay","c-pay-success"]],
+    ["学习中心",["c-learn","c-course"]],
+    ["消息沟通",["c-msg-list","c-chat"]],
+    ["我的与账户",["c-me","c-orders","c-archive","c-mall","c-settings"]]
+  ],
+  z:[
+    ["入驻与登录",["z-login","z-apply","z-status"]],
+    ["工作台与来访者",["z-home","z-clients","z-client-detail"]],
+    ["测评与服务",["z-send-scale","z-report","z-service"]],
+    ["排班与收入",["z-schedule","z-income"]],
+    ["沟通",["z-chat"]]
+  ],
+  o:[
+    ["总览与治理",["o-dashboard","o-audit-therapist","o-audit-content","o-orders"]],
+    ["权限中心",["o-users","o-role","o-perm","o-menu","o-resource"]],
+    ["小红书引流",["o-xhs-topic","o-xhs-compose","o-xhs-matrix","o-xhs-script","o-xhs-roi"]],
+    ["营销审批",["o-approve"]]
+  ]
+};
+const SYS_NAME={c:"C 端 · 微信小程序",z:"咨询师入口 · Web 后台",o:"运营系统 · Web 后台"};
+const TABBAR={
+  home:[["⌂","首页","c-home"],["◫","学习","c-learn"],["✉","消息","c-msg-list"],["☺","我的","c-me"]],
+  learn:[["⌂","首页","c-home"],["◫","学习","c-learn"],["✉","消息","c-msg-list"],["☺","我的","c-me"]],
+  msg:[["⌂","首页","c-home"],["◫","学习","c-learn"],["✉","消息","c-msg-list"],["☺","我的","c-me"]],
+  me:[["⌂","首页","c-home"],["◫","学习","c-learn"],["✉","消息","c-msg-list"],["☺","我的","c-me"]]
+};
+
+/* ================= 渲染引擎 ================= */
+let curSys="c", curId="c-home";
+function statusbar(){return '<div class="statusbar"><span>9:41</span><span class="sb-r">▮▮▮ ⌁ ▰</span></div>'}
+function tabbarHTML(active){const t=TABBAR[active]||TABBAR.home;return '<div class="tabbar">'+t.map(x=>'<div class="tab '+(x[2].replace('c-','')===active?'active':'')+'" data-go="'+x[2]+'"><span class="ico">'+x[0]+'</span><span>'+x[1]+'</span></div>').join('')+'</div>'}
+
+function renderNav(){
+  const nav=document.getElementById('navList');
+  let h='';
+  GROUPS[curSys].forEach(g=>{
+    h+='<div class="nav-group">'+g[0]+'</div>';
+    g[1].forEach(id=>{
+      const p=PAGES[id]; if(!p)return;
+      h+='<div class="nav-item '+(id===curId?'active':'')+'" data-go="'+id+'"><span class="dot"></span>'+p.nav+'</div>';
+    });
+  });
+  nav.innerHTML=h;
+  nav.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
+}
+function render(){
+  const p=PAGES[curId]; if(!p)return;
+  renderNav();
+  document.querySelectorAll('.sys-tab').forEach(t=>t.classList.toggle('active',t.dataset.sys===curSys));
+  document.getElementById('stageBadge').textContent=curSys==='c'?'C 端小程序':curSys==='z'?'咨询师端':'运营系统';
+  document.getElementById('stageTitle').textContent=p.nav;
+  document.getElementById('stageDesc').textContent=p.desc||'';
+  const body=p.html;
+  if(p.frame==='web'){
+    const wm=(p.menu||[]).map(m=>'<div class="wm-item '+(m[1]===curId?'active':'')+'" data-go="'+m[1]+'">'+(m[2]||'•')+' '+m[0]+'</div>').join('');
+    document.getElementById('canvas').innerHTML=
+      '<div class="webwin"><div class="web-top"><span class="wdot" style="background:#E8B9A0"></span><span class="wdot" style="background:#E4D3A8"></span><span class="wdot" style="background:#BFD6C6"></span><span class="web-url">seeksoul.cn/'+(curSys==='z'?'counselor':'admin')+'/'+curId+'</span></div>'+
+      '<div class="web-body"><div class="web-menu"><div class="wm-brand">✦ 拾光心理 · '+(curSys==='z'?'咨询师':'运营')+'</div>'+wm+'</div><div class="web-main">'+body+'</div></div></div>';
+  }else{
+    const tb=p.tab?(tabbarHTML(p.tab)+''):'';
+    document.getElementById('canvas').innerHTML=
+      '<div class="phone"><div class="phone-notch"></div><div class="screen">'+statusbar()+
+      '<div class="screen-scroll">'+body+'</div>'+(p.tab?tabbarHTML(p.tab):'')+'<div class="home-ind"></div></div></div>';
+  }
+  bind();
+  document.querySelector('.stage').scrollTop=0;
+  const sc=document.querySelector('.screen-scroll')||document.querySelector('.web-main'); if(sc)sc.scrollTop=0;
+}
+function go(id){ if(!PAGES[id]){toast('该页面原型待补充');return;} curSys=id.split('-')[0]; curId=id; render(); }
+function bind(){
+  document.getElementById('canvas').querySelectorAll('[data-go]').forEach(el=>el.onclick=e=>{e.stopPropagation();go(el.dataset.go)});
+  document.querySelectorAll('.sys-tab').forEach(t=>t.onclick=()=>{
+    curSys=t.dataset.sys; const first=GROUPS[curSys][0][1][0]; curId=first; render();
+  });
+  document.getElementById('canvas').querySelectorAll('[data-close]').forEach(el=>el.onclick=e=>{e.stopPropagation();el.parentElement.style.display='none'});
+  document.getElementById('canvas').querySelectorAll('[data-th]').forEach(el=>el.onclick=()=>{
+    el.parentElement.querySelectorAll('[data-th]').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+  });
+}
+let hintT;function toast(msg){const h=document.getElementById('hint');h.textContent=msg;h.classList.add('show');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('show'),1600)}
+render();
+</script>
+</body>
+</html>

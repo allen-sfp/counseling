@@ -1,0 +1,102 @@
+/**
+ * 配置聚合：所有环境变量在此收敛为强类型结构，业务代码只读取此处的键。
+ * 环境变量清单与默认值见 env.validation.ts（Joi 校验，缺失/非法直接启动失败）。
+ */
+export interface AppConfiguration {
+  env: string;
+  port: number;
+  apiPrefix: string;
+  database: {
+    host: string;
+    port: number;
+    username: string;
+    password: string;
+    database: string;
+    logging: boolean;
+  };
+  redis: {
+    enabled: boolean;
+    host: string;
+    port: number;
+    password: string;
+    db: number;
+    keyPrefix: string;
+  };
+  jwt: {
+    accessSecret: string;
+    accessTtlSeconds: number;
+    refreshSecret: string;
+    refreshTtlSeconds: number;
+  };
+  security: {
+    encryptionKey: string;
+    hashSecret: string;
+  };
+  wx: {
+    appId: string;
+    appSecret: string;
+    mock: boolean;
+  };
+  sms: {
+    mock: boolean;
+    exposeCode: boolean;
+    codeTtlSeconds: number;
+    sendIntervalSeconds: number;
+  };
+  login: {
+    maxFailures: number;
+    lockSeconds: number;
+  };
+}
+
+const toNumber = (value: string | undefined, fallback: number): number => {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+};
+
+export default (): AppConfiguration => ({
+  env: process.env.NODE_ENV ?? 'development',
+  port: toNumber(process.env.PORT, 3100),
+  apiPrefix: process.env.API_PREFIX ?? 'api',
+  database: {
+    host: process.env.DB_HOST ?? '127.0.0.1',
+    port: toNumber(process.env.DB_PORT, 13306),
+    username: process.env.DB_USERNAME ?? 'root',
+    password: process.env.DB_PASSWORD ?? 'seeksoul_dev_root',
+    database: process.env.DB_DATABASE ?? 'seeksoul',
+    logging: process.env.DB_LOGGING === 'true',
+  },
+  redis: {
+    enabled: process.env.REDIS_ENABLED !== 'false',
+    host: process.env.REDIS_HOST ?? '127.0.0.1',
+    port: toNumber(process.env.REDIS_PORT, 6379),
+    password: process.env.REDIS_PASSWORD ?? 'seeksoul_dev_redis',
+    db: toNumber(process.env.REDIS_DB, 0),
+    keyPrefix: process.env.REDIS_PREFIX ?? 'seeksoul:',
+  },
+  jwt: {
+    accessSecret: process.env.JWT_ACCESS_SECRET ?? 'dev_access_secret_change_me',
+    accessTtlSeconds: toNumber(process.env.JWT_ACCESS_TTL, 7200),
+    refreshSecret: process.env.JWT_REFRESH_SECRET ?? 'dev_refresh_secret_change_me',
+    refreshTtlSeconds: toNumber(process.env.JWT_REFRESH_TTL, 2592000),
+  },
+  security: {
+    encryptionKey: process.env.DATA_ENCRYPTION_KEY ?? 'dev-32-bytes-encryption-key-0001',
+    hashSecret: process.env.DATA_HASH_SECRET ?? 'dev_hash_secret_change_me',
+  },
+  wx: {
+    appId: process.env.WX_APP_ID ?? '',
+    appSecret: process.env.WX_APP_SECRET ?? '',
+    mock: process.env.WX_MOCK !== 'false',
+  },
+  sms: {
+    mock: process.env.SMS_MOCK !== 'false',
+    exposeCode: process.env.SMS_EXPOSE_CODE === 'true',
+    codeTtlSeconds: toNumber(process.env.SMS_CODE_TTL, 300),
+    sendIntervalSeconds: toNumber(process.env.SMS_SEND_INTERVAL, 60),
+  },
+  login: {
+    maxFailures: toNumber(process.env.LOGIN_MAX_FAILURES, 5),
+    lockSeconds: toNumber(process.env.LOGIN_LOCK_SECONDS, 900),
+  },
+});

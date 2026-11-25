@@ -1,0 +1,11 @@
+type: Workflow
+version: 1.0.0
+main:
+    id: 7622632876731334698
+    name: G250_xinlijiaoshou
+    desc: 心理学视频叨叨兽【更新日志20260904：更换下线停运模型插件】
+    icon: FileBizType.BIZ_BOT_WORKFLOW/4237988494589307_1774785635549281730_4BpGsyxxuc.jpg
+    version: ""
+    flowMode: 0
+    commitId: ""
+sub: []

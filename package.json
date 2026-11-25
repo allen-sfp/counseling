@@ -1,0 +1,25 @@
+{
+  "name": "seeksoul",
+  "version": "0.1.0",
+  "private": true,
+  "description": "拾光心理 Seeksoul · 在线心理咨询平台（三系统 + 共享底座）",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:server": "pnpm --filter @seeksoul/server dev",
+    "dev:counselor": "pnpm --filter @seeksoul/counselor-web dev",
+    "dev:admin": "pnpm --filter @seeksoul/admin-web dev",
+    "dev:customer": "pnpm --filter @seeksoul/customer dev:h5",
+    "build": "pnpm -r build",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @seeksoul/server test:e2e",
+    "lint": "pnpm -r --if-present lint",
+    "db:migrate": "pnpm --filter @seeksoul/server migration:run",
+    "db:seed": "pnpm --filter @seeksoul/server seed",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  }
+}

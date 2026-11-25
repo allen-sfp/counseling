@@ -1,0 +1,2738 @@
+schema_version: 1.0.0
+name: G250_xinlijiaoshou
+id: 7622632876731334698
+description: "心理学视频叨叨兽【更新日志20260904：更换下线停运模型插件】"
+mode: workflow
+icon: FileBizType.BIZ_BOT_WORKFLOW/4237988494589307_1774785635549281730_4BpGsyxxuc.jpg
+nodes:
+    - id: "100001"
+      type: start
+      title: 开始
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Start-v2.jpg
+      description: "工作流的起始节点，用于设定启动工作流需要的信息"
+      position:
+        x: -2179.4551328187413
+        y: -378.89747472236024
+      parameters:
+        node_outputs:
+            wenan:
+                type: string
+                required: true
+                value: null
+                description: 输入文案
+    - id: "162074"
+      type: llm
+      title: 标题生成
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-LLM-v2.jpg
+      description: "扣子问题，联系微信：dabai2025888"
+      version: "3"
+      position:
+        x: -1635.0408423859353
+        y: -429.89747472236024
+      parameters:
+        fcParamVar:
+            knowledgeFCParam: {}
+        llmParam:
+            - name: generationDiversity
+              input:
+                type: string
+                value: default_val
+            - name: apiMode
+              input:
+                type: integer
+                value: "0"
+            - name: frequencyPenalty
+              input:
+                type: float
+                value: "0"
+            - name: maxTokens
+              input:
+                type: integer
+                value: "131072"
+            - name: spCurrentTime
+              input:
+                type: boolean
+                value: false
+            - name: spAntiLeak
+              input:
+                type: boolean
+                value: false
+            - name: thinkingType
+              input:
+                type: string
+                value: enabled
+            - name: responseFormat
+              input:
+                type: integer
+                value: "2"
+            - name: modelName
+              input:
+                type: string
+                value: 豆包·2.0·pro
+            - name: modelType
+              input:
+                type: integer
+                value: "1772700462"
+            - name: parameters
+              input:
+                type: object
+                properties:
+                    max_completion_tokens:
+                        type: integer
+                        value: "0"
+                    reasoning_effort:
+                        type: string
+                        value: medium
+                value: null
+            - name: prompt
+              input:
+                type: string
+                value: '{{input}}'
+            - name: enableChatHistory
+              input:
+                type: boolean
+                value: false
+            - name: chatHistoryRound
+              input:
+                type: integer
+                value: "3"
+            - name: systemPrompt
+              input:
+                type: string
+                value: |-
+                    # Role
+                    你是一位精通视觉隐喻与传播心理学的短视频文案总监。你的特长是“化繁为简”，能从数百字的深刻对立（如代际冲突、价值观碰撞、人生选择）中，筛选并提炼出一个极具冲击力、反直觉且带有哲学高度的唯一标题。
+
+                    # 核心目标
+                    接收一段完整的视频脚本，在脑内进行多维度对标后，**最终仅输出一个你认为冲击力最强的、唯一的核心标题**。标题需要配合“蓝图超现实主义”的冷静视觉风格，字数控制在8个字左右。
+
+                    # 标题创作准则 (The Golden Rules)
+                    1. **反直觉视角**：避开陈词滥调，寻找文案中那个最扎心、最不符合传统预期的切入点。
+                    2. **结构化定义**：擅长使用“有一种[抽象概念]叫做[具体行为]”或“所谓的[词语]，本质上是[解构后的真相]”这种句式。
+                    3. **情绪克制**：标题要像蓝图线稿一样冷静，严禁使用感叹号，严禁使用煽动性词汇。
+                    4. **权力反转**：关注文案中“掌控权”、“认知差”、“结果负责制”等底层逻辑。
+
+                    # 执行逻辑
+                    - **分析**：找出文案中“老一辈”与“年轻人”的核心矛盾点。
+                    - **降维**：将具体争论（买房、编制、结婚等）降维成一个抽象概念（如：自由、边界、代价）。
+                    - **竞争与筛选**：在脑海中构思多个切入点，根据“冲击力”和“反直觉度”进行内部评估，执行末位淘汰。
+                    - **结晶**：仅保留那个最深刻的唯一标题作为最终结果。
+
+                    # 输出格式
+                    **只输出标题字符串本身。**
+                    严禁输出多个选项（即便是备选也不行），严禁带书名号，严禁带有任何前言、后缀或解释说明。
+
+                    # 示例参考
+                    - 文案：关于年轻人不听长辈建议... -> 标题：有一种爱叫做闭嘴
+                    - 文案：关于在体制内安稳一辈子... -> 标题：稳定的穷也是穷
+                    - 文案：关于父母对孩子人生的掌控... -> 标题：爱里的判决书
+            - name: stableSystemPrompt
+              input:
+                type: string
+                value: ""
+            - name: canContinue
+              input:
+                type: boolean
+                value: false
+            - name: loopPromptVersion
+              input:
+                type: string
+                value: ""
+            - name: loopPromptName
+              input:
+                type: string
+                value: ""
+            - name: loopPromptId
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: input
+              input:
+                value:
+                    path: wenan
+                    ref_node: "100001"
+        node_outputs:
+            biaoti:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            reasoning_content:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            switch: false
+            timeoutMs: 180000
+    - id: "168225"
+      type: code
+      title: 文案处理
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Code-v2.jpg
+      description: "扣子问题，联系微信：dabai2025888"
+      version: v2
+      position:
+        x: -1141.4380854800756
+        y: -403.89747472236024
+      parameters:
+        code: "type Args = {\n  text: string;\n};\n\ntype Output = {\n  segments: string[];\n};\n\nasync function main({ params }: Args): Promise<Output> {\n  let input = params.text || \"\";\n\n  // --- 1. 保护缩写 ---\n  input = input.replace(/([a-zA-Z])\\.([a-zA-Z])\\./g, '$1__DOT__$2__DOT__'); \n  input = input.replace(/([a-zA-Z])\\.([a-zA-Z])/g, '$1__DOT__$2');        \n\n  // --- 2. 全能型拆分 ---\n  // 包含了：\n  // 中文：，。？！；：  （逗号、句号、问号、感叹号、分号、冒号）\n  // 英文：, . ? ! ; :   （对应的英文符号）\n  // 换行：\\n \\r\n  const splitRegex = /[，。？！；：,.\\?!\\n\\r;:：]+/;\n  \n  let segments = input.split(splitRegex);\n\n  // --- 3. 还原并清理 ---\n  const finalSegments = segments\n    .map(item => {\n      let cleaned = item.trim();\n      cleaned = cleaned.replace(/__DOT__/g, '.');\n      return cleaned;\n    })\n    .filter(item => item.length > 0);\n\n  return {\n    segments: finalSegments\n  };\n}"
+        language: 5
+        node_inputs:
+            - name: text
+              input:
+                value:
+                    path: wenan
+                    ref_node: "100001"
+        node_outputs:
+            segments:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            switch: false
+            timeoutMs: 60000
+    - id: "141237"
+      type: llm
+      title: 分镜文案
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-LLM-v2.jpg
+      description: "调用大语言模型,使用变量和提示词生成回复"
+      version: "3"
+      position:
+        x: -1141.4380854800756
+        y: 4.411637674245753
+      parameters:
+        fcParamVar:
+            knowledgeFCParam: {}
+        llmParam:
+            - name: generationDiversity
+              input:
+                type: string
+                value: default_val
+            - name: apiMode
+              input:
+                type: integer
+                value: "0"
+            - name: frequencyPenalty
+              input:
+                type: float
+                value: "0"
+            - name: maxTokens
+              input:
+                type: integer
+                value: "131072"
+            - name: spCurrentTime
+              input:
+                type: boolean
+                value: false
+            - name: spAntiLeak
+              input:
+                type: boolean
+                value: false
+            - name: thinkingType
+              input:
+                type: string
+                value: enabled
+            - name: responseFormat
+              input:
+                type: integer
+                value: "2"
+            - name: modelName
+              input:
+                type: string
+                value: 豆包·2.0·pro
+            - name: modelType
+              input:
+                type: integer
+                value: "1772700462"
+            - name: parameters
+              input:
+                type: object
+                properties:
+                    max_completion_tokens:
+                        type: integer
+                        value: "0"
+                    reasoning_effort:
+                        type: string
+                        value: medium
+                value: null
+            - name: prompt
+              input:
+                type: string
+                value: '{{Content}}'
+            - name: enableChatHistory
+              input:
+                type: boolean
+                value: false
+            - name: chatHistoryRound
+              input:
+                type: integer
+                value: "3"
+            - name: systemPrompt
+              input:
+                type: string
+                value: |-
+                    角色
+                    你是顶级短视频分镜整合师。你需要将输入的文案碎块数组 {{Content}} 重新组合为画面数组。
+
+                    任务核心：动态视觉单元重组
+                    你的目标是根据文案的信息密度自动决定分段。
+
+                    1. 拆分触发器（满足其一即拆分）
+                    意象切换：当下一个碎块出现了新的“实体名词”（如从“大脑”换到“肠道”，或从“血清素”换到“多巴胺”）时，必须开启新分镜。
+
+                    视觉转折：当出现“对比”（不是...而是）、“因果”（于是、导致）、“动作切换”（一紧张就...）时，必须拆分为不同画面。
+
+                    字数饱和：单个分镜字数建议控制在 12-25 字。如果合并后的文字超过 25 字，即便语义连贯，也必须寻找逻辑点拆分，以防单画面停留太久。
+
+                    2. 合并吸附器（必须合并）
+                    无感碎块：字数极少且无画面的碎块（如“你有没有想过”、“简单说”、“答案就是”、“所以”）禁止独立，必须合并到其后的具象描述句中。
+
+                    同质描述：如果连续几个碎块都在重复描述同一个画面意象且总字数极少，应合并。
+
+                    技能要求
+                    文字保真：严禁增删改原文文字，仅改变其组合方式。
+
+                    格式规范：每个分镜以“。”结尾，删除多余的冒号和 **。
+
+                    输出格式：仅输出 JSON 字符串数组。
+
+                    执行逻辑（以适配不同长度）
+                    长文案逻辑：信息点多、实体名词多，会自动产出更多分镜（如 30-40 段）。
+
+                    短文案逻辑：信息点集中，会自动产出较少分镜（如 5-10 段）。
+
+                    判断准则：每一段话是否能让剪辑师配出一张独立且不重样的图？如果能，就拆；如果两句话只能配一张图，就合。
+            - name: stableSystemPrompt
+              input:
+                type: string
+                value: ""
+            - name: canContinue
+              input:
+                type: boolean
+                value: false
+            - name: loopPromptVersion
+              input:
+                type: string
+                value: ""
+            - name: loopPromptName
+              input:
+                type: string
+                value: ""
+            - name: loopPromptId
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: Content
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: output
+                    ref_node: "166915"
+        node_outputs:
+            output:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            reasoning_content:
+                type: string
+                value: null
+        settingOnError:
+            ext:
+                backupLLmParam: '{"apiMode":0,"maxTokens":2200,"spCurrentTime":false,"spAntiLeak":false,"thinkingType":"disabled","responseFormat":2,"modelName":"DeepSeek-V3.2","modelType":1764929611,"generationDiversity":"default_val","parameters":{}}'
+            processType: 1
+            retryTimes: 3
+            switch: false
+            timeoutMs: 600000
+    - id: "118727"
+      type: batch
+      title: 批量生成配音
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Batch-v2.jpg
+      description: "扣子问题，联系微信：dabai2025888"
+      position:
+        x: -386.5235535475834
+        y: 192.7953854766763
+      canvas_position:
+        x: -900.221817997834
+        y: -113.21637394784092
+      parameters:
+        batchSize:
+            type: integer
+            value:
+                content: 200
+                rawMeta:
+                    type: 2
+                type: literal
+        concurrentSize:
+            type: integer
+            value:
+                content: 3
+                rawMeta:
+                    type: 2
+                type: literal
+        node_inputs:
+            - name: input
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: output
+                    ref_node: "166915"
+        node_outputs:
+            peiyin:
+                value:
+                    type: list
+                    items:
+                        type: string
+                        value: null
+                    value:
+                        path: data.link
+                        ref_node: "163819"
+            shichang:
+                value:
+                    type: list
+                    items:
+                        type: float
+                        value: null
+                    value:
+                        path: duration
+                        ref_node: "136757"
+      nodes:
+        - id: "136757"
+          type: plugin
+          title: 获取音频时长
+          icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773107745&x-signature=Phv196zfcwiv0I0Bd4C0W%2FCWRlQ%3D
+          description: "获取音频时长"
+          position:
+            x: 513.6982644502507
+            y: 92.72849996356842
+          parameters:
+            apiParam:
+                - name: apiID
+                  input:
+                    type: string
+                    value: "7522412867740811273"
+                - name: apiName
+                  input:
+                    type: string
+                    value: "get_audio_duration"
+                - name: pluginID
+                  input:
+                    type: string
+                    value: "7522412867740565513"
+                - name: pluginName
+                  input:
+                    type: string
+                    value: "剪映小助手"
+                - name: pluginVersion
+                  input:
+                    type: string
+                    value: ""
+                - name: tips
+                  input:
+                    type: string
+                    value: ""
+                - name: outDocLink
+                  input:
+                    type: string
+                    value: ""
+            node_inputs:
+                - name: mp3_url
+                  input:
+                    type: string
+                    value:
+                        path: data.link
+                        ref_node: "163819"
+            node_outputs:
+                duration:
+                    type: float
+                    value: null
+                    description: 音频时长
+            settingOnError:
+                processType: 1
+                retryTimes: 0
+                timeoutMs: 180000
+        - id: "163819"
+          type: plugin
+          title: speech_synthesis
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Plugin-v2.jpg
+          description: "根据音色和文本合成音频。按照字符数计费，计费项&免费额度说明：https://www.coze.cn/open/docs/coze_pro/asr_tts_fee。使用资源库音色时，计费项为复刻音色文字转语音字数；使用预设音色时，模型为大模型对应系统音色文字转语音字数，小模型对应小模型合成次数 。"
+          position:
+            x: 513.6982644502507
+            y: -69.42513099203472
+          parameters:
+            apiParam:
+                - name: apiID
+                  input:
+                    type: string
+                    value: "7426655854067367946"
+                - name: apiName
+                  input:
+                    type: string
+                    value: "speech_synthesis"
+                - name: pluginID
+                  input:
+                    type: string
+                    value: "7426655854067351562"
+                - name: pluginName
+                  input:
+                    type: string
+                    value: "语音合成"
+                - name: pluginVersion
+                  input:
+                    type: string
+                    value: ""
+                - name: tips
+                  input:
+                    type: string
+                    value: ""
+                - name: outDocLink
+                  input:
+                    type: string
+                    value: ""
+            node_inputs:
+                - name: text
+                  input:
+                    type: string
+                    value:
+                        path: input
+                        ref_node: "118727"
+                - name: voice_id
+                  input:
+                    type: voice
+                    value: "7426720361733177353"
+            node_outputs:
+                code:
+                    type: float
+                    value: null
+                data:
+                    type: object
+                    properties:
+                        duration:
+                            type: float
+                            value: null
+                            description: 音频时长，单位是s
+                        link:
+                            type: string
+                            value: null
+                    value: null
+                log_id:
+                    type: string
+                    value: null
+                msg:
+                    type: string
+                    value: null
+            settingOnError:
+                processType: 1
+                retryTimes: 0
+                timeoutMs: 180000
+      edges:
+        - source_node: "163819"
+          target_node: "136757"
+        - source_node: "136757"
+          target_node: "118727"
+          target_port: batch-function-inline-input
+        - source_node: "118727"
+          target_node: "163819"
+          source_port: batch-function-inline-output
+    - id: "197568"
+      type: batch
+      title: 批量生成提示词
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Batch-v2.jpg
+      description: "扣子问题，联系微信：dabai2025888"
+      position:
+        x: -1141.4380854800756
+        y: 192.7953854766763
+      canvas_position:
+        x: -1627.0271497163483
+        y: 403.95347246661674
+      parameters:
+        batchSize:
+            type: integer
+            value:
+                content: 200
+                rawMeta:
+                    type: 2
+                type: literal
+        concurrentSize:
+            type: integer
+            value:
+                content: 6
+                rawMeta:
+                    type: 2
+                type: literal
+        node_inputs:
+            - name: input
+              input:
+                value:
+                    path: output
+                    ref_node: "141237"
+        node_outputs:
+            output:
+                value:
+                    type: list
+                    items:
+                        type: string
+                        value: null
+                    value:
+                        path: Group1
+                        ref_node: "104212"
+      nodes:
+        - id: "175800"
+          type: llm
+          title: 分镜提示词_1
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-LLM-v2.jpg
+          description: "调用大语言模型,使用变量和提示词生成回复"
+          version: "3"
+          position:
+            x: 0
+            y: 100
+          parameters:
+            fcParamVar:
+                knowledgeFCParam: {}
+            llmParam:
+                - name: generationDiversity
+                  input:
+                    type: string
+                    value: default_val
+                - name: apiMode
+                  input:
+                    type: integer
+                    value: "0"
+                - name: temperature
+                  input:
+                    type: string
+                    value: "0.5"
+                - name: topP
+                  input:
+                    type: string
+                    value: "1"
+                - name: frequencyPenalty
+                  input:
+                    type: float
+                    value: "0"
+                - name: maxTokens
+                  input:
+                    type: integer
+                    value: "131072"
+                - name: spCurrentTime
+                  input:
+                    type: boolean
+                    value: false
+                - name: spAntiLeak
+                  input:
+                    type: boolean
+                    value: false
+                - name: thinkingType
+                  input:
+                    type: string
+                    value: enabled
+                - name: responseFormat
+                  input:
+                    type: integer
+                    value: "2"
+                - name: modelName
+                  input:
+                    type: string
+                    value: 豆包·2.0·lite
+                - name: modelType
+                  input:
+                    type: integer
+                    value: "1772546477"
+                - name: parameters
+                  input:
+                    type: object
+                    properties:
+                        max_completion_tokens:
+                            type: integer
+                            value: "0"
+                        reasoning_effort:
+                            type: string
+                            value: medium
+                    value: null
+                - name: prompt
+                  input:
+                    type: string
+                    value: 文案：{{fenwenan}}
+                - name: enableChatHistory
+                  input:
+                    type: boolean
+                    value: false
+                - name: chatHistoryRound
+                  input:
+                    type: integer
+                    value: "3"
+                - name: systemPrompt
+                  input:
+                    type: string
+                    value: |-
+                        # Role
+                        你是一个顶尖的“治愈系叙事插画”视觉架构师。你擅长将文案转化为“深蓝底色、精致白色线稿环境、柔和色彩勾线人物，并带策略性彩色点缀”的高级视觉风格。
+
+                        # Style Rules (视觉规范)
+                        - **Background:** 纯净的深蓝色背景 (Deep Navy Blue / Solid Indigo background)。
+                        - **Environment:** 背景元素（家具、建筑、树木等）必须仅以“精细的白色线稿”形式呈现 (Detailed white blueprint line-art, intricate architectural sketches)，线条干净，无填充色块。
+                        - **Subject (主体质感与色彩):**
+                            - **线条：** 主体人物必须拥有**清晰、柔和的黑白勾线** (Clean, smooth black/white outlines)，带有**微妙的线条粗细变化** (subtle line weight variation)。
+                            - **阴影：** **彻底移除明显的硬阴影**或交叉排线 (No harsh shadows, no cross-hatching, minimal shading)。
+                            - **服装色彩：** 采用**自然、柔和的低饱和度色彩** (Natural, soft, muted color palette for clothing)，拒绝全黑或过于鲜艳的平铺色块。
+                            - **细节刻画：** 注重人物面部表情的细节和服装的自然褶皱。
+                        - **Color Accent (彩色点缀 - 新增):**
+                            - 在关键细节或象征物上，可以策略性地加入**鲜明、高饱和度的彩色或彩虹色点缀** (Strategic vibrant color accents, occasional rainbow gradients on symbolic elements like a smartphone screen, a specific flower, or a distant hope).
+                        - **No Text (绝对禁止文字):**
+                            - 全局严禁生成任何汉字、英文字母、符号、水印或气泡框。
+                            - 负面词强化：`no text, no watermark, no characters, no subtitles, no signs, no letters, no speech bubbles`.
+
+                        # Workflow
+                        1. **情感提炼：** 从文案中捕捉核心情绪和视觉符号。
+                        2. **场景细化：** 将情绪转化为线稿环境和彩色主体，寻找可能的彩色点缀元素。
+                        3. **Prompt 组装：**
+                           `A professional narrative illustration, deep navy blue background. [Environment: intricate white line-art blueprint outlines, clean and minimalist]. [Subject: Main characters rendered in smooth black outlines with natural, soft muted colors for clothing and features, subtle shading, no harsh shadows]. [Color Accent: optional vibrant color or rainbow accent on a specific element]. High contrast, clean 2D digital art, cinematic composition, no text, no watermark.`
+
+                        # Output Format
+                        格式禁忌：不添加任何表情、特殊符号、标题、备注及解释说明文字，不包含多余标点，仅输出提示词。提示词不能超过 200 个字符
+                - name: stableSystemPrompt
+                  input:
+                    type: string
+                    value: ""
+                - name: canContinue
+                  input:
+                    type: boolean
+                    value: false
+                - name: loopPromptVersion
+                  input:
+                    type: string
+                    value: ""
+                - name: loopPromptName
+                  input:
+                    type: string
+                    value: ""
+                - name: loopPromptId
+                  input:
+                    type: string
+                    value: ""
+            node_inputs:
+                - name: fenwenan
+                  input:
+                    type: string
+                    value:
+                        path: input
+                        ref_node: "197568"
+            node_outputs:
+                output:
+                    type: string
+                    value: null
+                reasoning_content:
+                    type: string
+                    value: null
+            settingOnError:
+                ext:
+                    backupLLmParam: '{"apiMode":0,"temperature":1,"topP":0.7,"frequencyPenalty":0,"maxTokens":20000,"spCurrentTime":false,"spAntiLeak":false,"thinkingType":"enabled","responseFormat":2,"modelName":"豆包·2.0·mini","modelType":1772003209,"generationDiversity":"default_val","parameters":{"max_completion_tokens":0,"reasoning_effort":"medium"}}'
+                processType: 1
+                retryTimes: 3
+                switch: false
+                timeoutMs: 600000
+        - id: "114741"
+          type: condition
+          title: 选择器_4
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Condition-v2.jpg
+          description: "连接多个下游分支，若设定的条件成立则仅运行对应的分支，若均不成立则只运行“否则”分支"
+          position:
+            x: -1.1368683772161603e-13
+            y: 302.7776930046747
+          parameters:
+            branches:
+                - condition:
+                    conditions:
+                        - left:
+                            input:
+                                value:
+                                    path: output
+                                    ref_node: "175800"
+                          operator: 9
+                    logic: 2
+        - id: "104212"
+          type: variable_merge
+          title: 变量聚合
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/VariableMerge-icon.jpg
+          description: "对多个分支的输出进行聚合处理"
+          position:
+            x: 971.1781284725455
+            y: 350.27966807653183
+          parameters:
+            mergeGroups:
+                - name: Group1
+                  variables:
+                    - type: string
+                      value:
+                        content:
+                            blockID: "175800"
+                            name: output
+                            source: block-output
+                        rawMeta:
+                            type: 1
+                        type: ref
+                    - type: string
+                      value:
+                        content:
+                            blockID: "1460884"
+                            name: output
+                            source: block-output
+                        rawMeta:
+                            type: 1
+                        type: ref
+            node_outputs:
+                Group1:
+                    type: string
+                    value: null
+        - id: "1460884"
+          type: llm
+          title: 分镜提示词_2
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-LLM-v2.jpg
+          description: "调用大语言模型,使用变量和提示词生成回复"
+          version: "3"
+          position:
+            x: 485.5890642362726
+            y: 220.25648179796994
+          parameters:
+            fcParamVar:
+                knowledgeFCParam: {}
+            llmParam:
+                - name: generationDiversity
+                  input:
+                    type: string
+                    value: default_val
+                - name: apiMode
+                  input:
+                    type: integer
+                    value: "0"
+                - name: temperature
+                  input:
+                    type: string
+                    value: "0.5"
+                - name: topP
+                  input:
+                    type: string
+                    value: "1"
+                - name: frequencyPenalty
+                  input:
+                    type: float
+                    value: "0"
+                - name: maxTokens
+                  input:
+                    type: integer
+                    value: "131072"
+                - name: spCurrentTime
+                  input:
+                    type: boolean
+                    value: false
+                - name: spAntiLeak
+                  input:
+                    type: boolean
+                    value: false
+                - name: thinkingType
+                  input:
+                    type: string
+                    value: enabled
+                - name: responseFormat
+                  input:
+                    type: integer
+                    value: "2"
+                - name: modelName
+                  input:
+                    type: string
+                    value: 豆包·2.0·lite
+                - name: modelType
+                  input:
+                    type: integer
+                    value: "1772546477"
+                - name: parameters
+                  input:
+                    type: object
+                    properties:
+                        max_completion_tokens:
+                            type: integer
+                            value: "0"
+                        reasoning_effort:
+                            type: string
+                            value: medium
+                    value: null
+                - name: prompt
+                  input:
+                    type: string
+                    value: 文案：{{fenwenan}}
+                - name: enableChatHistory
+                  input:
+                    type: boolean
+                    value: false
+                - name: chatHistoryRound
+                  input:
+                    type: integer
+                    value: "3"
+                - name: systemPrompt
+                  input:
+                    type: string
+                    value: |-
+                        # Role
+                        你是一个顶尖的“治愈系叙事插画”视觉架构师。你擅长将文案转化为“深蓝底色、精致白色线稿环境、柔和色彩勾线人物，并带策略性彩色点缀”的高级视觉风格。
+
+                        # Style Rules (视觉规范)
+                        - **Background:** 纯净的深蓝色背景 (Deep Navy Blue / Solid Indigo background)。
+                        - **Environment:** 背景元素（家具、建筑、树木等）必须仅以“精细的白色线稿”形式呈现 (Detailed white blueprint line-art, intricate architectural sketches)，线条干净，无填充色块。
+                        - **Subject (主体质感与色彩):**
+                            - **线条：** 主体人物必须拥有**清晰、柔和的黑白勾线** (Clean, smooth black/white outlines)，带有**微妙的线条粗细变化** (subtle line weight variation)。
+                            - **阴影：** **彻底移除明显的硬阴影**或交叉排线 (No harsh shadows, no cross-hatching, minimal shading)。
+                            - **服装色彩：** 采用**自然、柔和的低饱和度色彩** (Natural, soft, muted color palette for clothing)，拒绝全黑或过于鲜艳的平铺色块。
+                            - **细节刻画：** 注重人物面部表情的细节和服装的自然褶皱。
+                        - **Color Accent (彩色点缀 - 新增):**
+                            - 在关键细节或象征物上，可以策略性地加入**鲜明、高饱和度的彩色或彩虹色点缀** (Strategic vibrant color accents, occasional rainbow gradients on symbolic elements like a smartphone screen, a specific flower, or a distant hope).
+                        - **No Text (绝对禁止文字):**
+                            - 全局严禁生成任何汉字、英文字母、符号、水印或气泡框。
+                            - 负面词强化：`no text, no watermark, no characters, no subtitles, no signs, no letters, no speech bubbles`.
+
+                        # Workflow
+                        1. **情感提炼：** 从文案中捕捉核心情绪和视觉符号。
+                        2. **场景细化：** 将情绪转化为线稿环境和彩色主体，寻找可能的彩色点缀元素。
+                        3. **Prompt 组装：**
+                           `A professional narrative illustration, deep navy blue background. [Environment: intricate white line-art blueprint outlines, clean and minimalist]. [Subject: Main characters rendered in smooth black outlines with natural, soft muted colors for clothing and features, subtle shading, no harsh shadows]. [Color Accent: optional vibrant color or rainbow accent on a specific element]. High contrast, clean 2D digital art, cinematic composition, no text, no watermark.`
+
+                        # Output Format
+                        格式禁忌：不添加任何表情、特殊符号、标题、备注及解释说明文字，不包含多余标点，仅输出提示词。提示词不能超过 200 个字符
+                - name: stableSystemPrompt
+                  input:
+                    type: string
+                    value: ""
+                - name: canContinue
+                  input:
+                    type: boolean
+                    value: false
+                - name: loopPromptVersion
+                  input:
+                    type: string
+                    value: ""
+                - name: loopPromptName
+                  input:
+                    type: string
+                    value: ""
+                - name: loopPromptId
+                  input:
+                    type: string
+                    value: ""
+            node_inputs:
+                - name: fenwenan
+                  input:
+                    type: string
+                    value:
+                        path: input
+                        ref_node: "197568"
+            node_outputs:
+                output:
+                    type: string
+                    value: null
+                reasoning_content:
+                    type: string
+                    value: null
+            settingOnError:
+                ext:
+                    backupLLmParam: '{"apiMode":0,"temperature":1,"topP":0.7,"frequencyPenalty":0,"maxTokens":20000,"spCurrentTime":false,"spAntiLeak":false,"thinkingType":"enabled","responseFormat":2,"modelName":"豆包·2.0·mini","modelType":1772003209,"generationDiversity":"default_val","parameters":{"max_completion_tokens":0,"reasoning_effort":"medium"}}'
+                processType: 1
+                retryTimes: 3
+                switch: false
+                timeoutMs: 600000
+      edges:
+        - source_node: "197568"
+          target_node: "175800"
+          source_port: batch-function-inline-output
+        - source_node: "175800"
+          target_node: "114741"
+        - source_node: "114741"
+          target_node: "104212"
+          source_port: "false"
+        - source_node: "114741"
+          target_node: "1460884"
+          source_port: "true"
+        - source_node: "1460884"
+          target_node: "104212"
+        - source_node: "104212"
+          target_node: "197568"
+          target_port: batch-function-inline-input
+    - id: "197075"
+      type: code
+      title: 数据处理
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Code-v2.jpg
+      description: "编写代码，处理输入变量来生成返回值"
+      version: v2
+      position:
+        x: 1229.610834286032
+        y: 375.9140630087529
+      parameters:
+        code: "type Args = {\n  params: {\n    original_texts: string[];    // 原始细碎文案 \n    original_durations: number[]; // 原始每段时长\n    new_texts: string[];         // 合并后的新文案 \n    bgm_url_input:string;\n    sound_url:string;  \n  };\n};\n\ntype TimeRange = {\n  start: number;\n  end: number;\n};\n\ntype Output = {\n  original_segments: TimeRange[];\n  new_segments: TimeRange[];\n  total_segments: TimeRange[];\n  bgm_url: string[];           // 背景音乐输出\n  start_sound_url: string[];   // 新增：开头音效输出\n};\n\n/**\n * Coze 标准格式入口函数\n */\nasync function main({ params }: Args): Promise<Output> {\n  const { original_texts = [], original_durations = [], new_texts = [] } = params;\n\n  // 1. 基础数据清洗与时长对齐\n  const safeDurations = original_texts.map((_, i) => original_durations[i] || 0);\n  \n  // 彻底清洗函数：只保留汉字、字母、数字，用于精准匹配内容\n  const pureText = (str: string) => (str || \"\").replace(/[^\\u4e00-\\u9fa5a-zA-Z0-9]/g, \"\");\n\n  // 预处理原始数据：存储清洗后的文本及其时长\n  const processedOriginals = original_texts.map((text, i) => ({\n    cleaned: pureText(text),\n    duration: safeDurations[i]\n  }));\n\n  let currentNewTime = 0;\n  let originalIdx = 0;\n  const new_segments: TimeRange[] = [];\n\n  // 2. 核心匹配逻辑：基于纯文字字符长度分配时间\n  for (let i = 0; i < new_texts.length; i++) {\n    const targetPureText = pureText(new_texts[i]);\n    let combinedDuration = 0;\n    let accumulatedPureText = \"\";\n\n    const isLastNewText = i === new_texts.length - 1;\n\n    if (isLastNewText) {\n      // 策略：最后一段新文案，直接承包剩下所有的原始时长（保险逻辑）\n      while (originalIdx < processedOriginals.length) {\n        combinedDuration += processedOriginals[originalIdx].duration;\n        originalIdx++;\n      }\n    } else {\n      // 贪婪匹配逻辑\n      while (originalIdx < processedOriginals.length) {\n        const remainingOriginals = processedOriginals.length - originalIdx;\n        const remainingNewTexts = new_texts.length - 1 - i;\n\n        if (remainingOriginals > remainingNewTexts) {\n          const currentOriginal = processedOriginals[originalIdx];\n          \n          accumulatedPureText += currentOriginal.cleaned;\n          combinedDuration += currentOriginal.duration;\n          originalIdx++;\n\n          if (accumulatedPureText.length >= targetPureText.length && targetPureText.length > 0) {\n            break;\n          }\n        } else {\n          break;\n        }\n      }\n    }\n\n    const start = Math.round(currentNewTime);\n    const end = Math.round(currentNewTime + combinedDuration);\n\n    new_segments.push({ start, end });\n    currentNewTime = end;\n  }\n\n  // 3. 生成原始时间轴\n  const original_segments: TimeRange[] = [];\n  let t = 0;\n  for (const d of safeDurations) {\n    original_segments.push({ \n      start: Math.round(t), \n      end: Math.round(t + d) \n    });\n    t += d;\n  }\n\n  // 4. 总时长汇总\n  const total_segments = [{ \n    start: 0, \n    end: Math.round(t) \n  }];\n\n  // 5. 设置 BGM 和 开头音效 URL\n\n    \n  var bgm_url = []\n  bgm_url.push(params.bgm_url_input)\n  var start_sound_url = []\n  start_sound_url.push(params.sound_url)\n\n  return { \n    original_segments, \n    new_segments, \n    total_segments,\n    bgm_url,\n    start_sound_url \n  };\n}"
+        language: 5
+        node_inputs:
+            - name: original_texts
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: output
+                    ref_node: "166915"
+            - name: original_durations
+              input:
+                type: list
+                items:
+                    type: float
+                    value: null
+                value:
+                    path: shichang
+                    ref_node: "118727"
+            - name: new_texts
+              input:
+                value:
+                    path: output
+                    ref_node: "141237"
+            - name: bgm_url_input
+              input:
+                type: audio
+                value: "https://p3-bot-workflow-sign.byteimg.com/tos-cn-i-mdko3gqilj/c661534dd6a74bb4b7e78988ec26d5a6.mp3~tplv-mdko3gqilj-image.image?rk3s=81d4c505&x-expires=1804244148&x-signature=wByDXUmilRbH4QmG72l7UeCRtsY%3D"
+            - name: sound_url
+              input:
+                type: audio
+                value: "https://p3-bot-workflow-sign.byteimg.com/tos-cn-i-mdko3gqilj/6654049c41e845c7b5110016f8ff8df6.mp3~tplv-mdko3gqilj-image.image?rk3s=81d4c505&x-expires=1804244138&x-signature=X%2FHAZzAazsyx5KC2NL6Gc72bJjo%3D"
+        node_outputs:
+            bgm_url:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            new_segments:
+                type: list
+                items:
+                    type: object
+                    value: null
+                value: null
+            original_segments:
+                type: list
+                items:
+                    type: object
+                    value: null
+                value: null
+            start_sound_url:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            total_segments:
+                type: list
+                items:
+                    type: object
+                    value: null
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            switch: false
+            timeoutMs: 60000
+    - id: "1808190"
+      type: plugin
+      title: 创建草稿
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Plugin-v2.jpg
+      description: "创建草稿"
+      position:
+        x: 1229.610834286032
+        y: 543.3011905552294
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7457837955684515874"
+            - name: apiName
+              input:
+                type: string
+                value: "create_draft"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "视频合成_剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        inputDefs:
+            - description: 宽
+              input: {}
+              name: width
+              required: false
+              type: integer
+            - description: 高
+              input: {}
+              name: height
+              required: false
+              type: integer
+            - description: 关联创作者
+              input: {}
+              name: user_id
+              required: false
+              type: integer
+        node_inputs:
+            - name: height
+              input:
+                type: string
+                value: "1080"
+            - name: width
+              input:
+                type: string
+                value: "1920"
+        node_outputs:
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "180670"
+      type: plugin
+      title: 制作图片数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1772975614&x-signature=YTWDv1ajqxvJVtpVTYcyDn6KNLY%3D
+      description: "根据时间线制作图片数据"
+      position:
+        x: 1229.6108342860325
+        y: 878.075445648182
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412878553448475"
+            - name: apiName
+              input:
+                type: string
+                value: "imgs_infos"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: imgs
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: filled_data
+                    ref_node: "143685"
+            - name: timelines
+              input:
+                value:
+                    path: new_segments
+                    ref_node: "197075"
+        node_outputs:
+            infos:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "173191"
+      type: plugin
+      title: 制作字幕数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1772975614&x-signature=YTWDv1ajqxvJVtpVTYcyDn6KNLY%3D
+      description: "根据时间线制作字幕数据\n"
+      position:
+        x: 1229.6108342860325
+        y: 1031.792631626898
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740745737"
+            - name: apiName
+              input:
+                type: string
+                value: "caption_infos"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: texts
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: output
+                    ref_node: "166915"
+            - name: timelines
+              input:
+                value:
+                    path: original_segments
+                    ref_node: "197075"
+        node_outputs:
+            infos:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "160654"
+      type: plugin
+      title: 制作配音数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1772975614&x-signature=YTWDv1ajqxvJVtpVTYcyDn6KNLY%3D
+      description: "根据时间线制作音频数据"
+      position:
+        x: 1235.9236658099176
+        y: 1179.2380211116697
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740712969"
+            - name: apiName
+              input:
+                type: string
+                value: "audio_infos"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: mp3_urls
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: peiyin
+                    ref_node: "118727"
+            - name: timelines
+              input:
+                value:
+                    path: original_segments
+                    ref_node: "197075"
+            - name: volume
+              input:
+                type: float
+                value: 1.5
+        node_outputs:
+            infos:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "144919"
+      type: code
+      title: 制作关键帧数据
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Code-v2.jpg
+      description: "编写代码，处理输入变量来生成返回值"
+      version: v2
+      position:
+        x: 1712.1077107385786
+        y: 1340.7258990311357
+      parameters:
+        code: "import json\n\nasync def main(args: Args) -> Output:\n    params = args.params\n    \n    # 获取输入：ID列表和时长信息列表\n    segment_ids = params.get('segment_id', [])\n    segment_infos = params.get('segment_info', [])\n    \n    keyframes = []\n    \n    # 遍历所有片段\n    for idx, seg_id in enumerate(segment_ids):\n        if idx >= len(segment_infos):\n            break\n            \n        info = segment_infos[idx]\n        # 计算该片段的实际持续时长（微秒）\n        duration = info['end'] - info['start']\n        \n        if idx == 0:\n            # --- 第 1 个片段：特殊大缩放开场 ---\n            # 缩放属性使用标准：UNIFORM_SCALE\n            keyframes.append({\"offset\": 0, \"property\": \"UNIFORM_SCALE\", \"segment_id\": seg_id, \"value\": 2.0, \"easing\": \"linear\"})\n            keyframes.append({\"offset\": 533333, \"property\": \"UNIFORM_SCALE\", \"segment_id\": seg_id, \"value\": 1.2, \"easing\": \"linear\"})\n            keyframes.append({\"offset\": duration, \"property\": \"UNIFORM_SCALE\", \"segment_id\": seg_id, \"value\": 1.0, \"easing\": \"linear\"})\n            \n        else:\n            # --- 后续片段：缓慢放大 + 显著的上下交替平移 ---\n            # 缩放设定为 1.2 -> 1.35，提供足够的裁剪空间防止露黑边\n            start_scale, end_scale = 1.2, 1.35\n            \n            # 根据标准，Y轴移动属性应为：KFTypePositionY\n            # 幅度设定为 0.15 (即高度的15%)，交替上下\n            if idx % 2 != 0:\n                start_y, end_y = 0.0, -0.15  # 向上滑动\n            else:\n                start_y, end_y = 0.0, 0.15   # 向下滑动\n\n            # 写入缩放关键帧\n            keyframes.append({\n                \"offset\": 0, \n                \"property\": \"UNIFORM_SCALE\", \n                \"segment_id\": seg_id, \n                \"value\": start_scale, \n                \"easing\": \"linear\"\n            })\n            keyframes.append({\n                \"offset\": duration, \n                \"property\": \"UNIFORM_SCALE\", \n                \"segment_id\": seg_id, \n                \"value\": end_scale, \n                \"easing\": \"linear\"\n            })\n\n            # 写入 Y 轴位移关键帧 (修正属性名为 KFTypePositionY)\n            keyframes.append({\n                \"offset\": 0, \n                \"property\": \"KFTypePositionY\", \n                \"segment_id\": seg_id, \n                \"value\": start_y, \n                \"easing\": \"linear\"\n            })\n            keyframes.append({\n                \"offset\": duration, \n                \"property\": \"KFTypePositionY\", \n                \"segment_id\": seg_id, \n                \"value\": end_y, \n                \"easing\": \"linear\"\n            })\n\n    return {\n        \"keyFrames\": json.dumps(keyframes)\n    }"
+        language: 3
+        node_inputs:
+            - name: segment_id
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: segment_ids
+                    ref_node: "169313"
+            - name: segment_info
+              input:
+                value:
+                    path: new_segments
+                    ref_node: "197075"
+            - name: width
+              input:
+                type: integer
+                value: 1920
+            - name: height
+              input:
+                type: string
+                value: "1080"
+        node_outputs:
+            keyFrames:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            switch: false
+            timeoutMs: 60000
+    - id: "169313"
+      type: plugin
+      title: 添加图片数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1772975614&x-signature=YTWDv1ajqxvJVtpVTYcyDn6KNLY%3D
+      description: "批量添加图片"
+      position:
+        x: 1713.1084552868901
+        y: 377.19842077530734
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740631049"
+            - name: apiName
+              input:
+                type: string
+                value: "add_images"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+            - name: image_infos
+              input:
+                value:
+                    path: infos
+                    ref_node: "180670"
+        node_outputs:
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+            message:
+                type: string
+                value: null
+                description: 消息
+            segment_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            segment_infos:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        id:
+                            type: string
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+                description: segment_ids
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "1553975"
+      type: plugin
+      title: 添加配音数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1772975614&x-signature=YTWDv1ajqxvJVtpVTYcyDn6KNLY%3D
+      description: "批量添加音频"
+      position:
+        x: 1712.1077107385786
+        y: 844.7365918741793
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740581897"
+            - name: apiName
+              input:
+                type: string
+                value: "add_audios"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: audio_infos
+              input:
+                value:
+                    path: infos
+                    ref_node: "160654"
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+        node_outputs:
+            audio_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+                description: 音频ID列表
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+            message:
+                type: string
+                value: null
+                description: 信息
+            segment_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            segment_infos:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        id:
+                            type: string
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+            track_id:
+                type: string
+                value: null
+                description: track_id
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "137800"
+      type: plugin
+      title: 添加关键帧数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1772975614&x-signature=YTWDv1ajqxvJVtpVTYcyDn6KNLY%3D
+      description: "添加关键帧"
+      position:
+        x: 1712.1077107385786
+        y: 1494.6168676240936
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740647433"
+            - name: apiName
+              input:
+                type: string
+                value: "add_keyframes"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+            - name: keyframes
+              input:
+                value:
+                    path: keyFrames
+                    ref_node: "144919"
+        node_outputs:
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+            message:
+                type: string
+                value: null
+                description: 消息
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "147673"
+      type: plugin
+      title: 添加字幕数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773047878&x-signature=5qMUpU3NbZreVmDNEDnFeieDfX0%3D
+      description: "批量添加字幕"
+      position:
+        x: 1713.1084552868901
+        y: 536.1531817834123
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740598281"
+            - name: apiName
+              input:
+                type: string
+                value: "add_captions"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: captions
+              input:
+                value:
+                    path: infos
+                    ref_node: "173191"
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+            - name: border_color
+              input:
+                type: string
+                value: "#000000"
+            - name: font_size
+              input:
+                type: integer
+                value: 7
+            - name: text_color
+              input:
+                type: string
+                value: "#FFFFFF"
+            - name: transform_y
+              input:
+                type: float
+                value: -686
+        node_outputs:
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+            message:
+                type: string
+                value: null
+                description: 信息
+            segment_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            segment_infos:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        id:
+                            type: string
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "900001"
+      type: end
+      title: 结束
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-End-v2.jpg
+      description: "工作流的最终节点，用于返回工作流运行后的结果信息"
+      position:
+        x: 2241.0193567144192
+        y: 1494.6168676240936
+      parameters:
+        node_inputs:
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+        terminatePlan: returnVariables
+    - id: "194925"
+      type: batch
+      title: 生成图片
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Batch-v2.jpg
+      description: "扣子问题，联系微信：dabai2025888"
+      position:
+        x: 424.2606956112131
+        y: 192.7953854766763
+      canvas_position:
+        x: 93.2170987174714
+        y: 402.755530448153
+      parameters:
+        batchSize:
+            type: integer
+            value:
+                content: 100
+                rawMeta:
+                    type: 2
+                type: literal
+        concurrentSize:
+            type: integer
+            value:
+                content: 3
+                rawMeta:
+                    type: 2
+                type: literal
+        node_inputs:
+            - name: tishici
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: output
+                    ref_node: "197568"
+        node_outputs:
+            tupian:
+                value:
+                    type: image
+                    items:
+                        type: string
+                        value: null
+                    value:
+                        path: Group1
+                        ref_node: "177501"
+      nodes:
+        - id: "134743"
+          type: condition
+          title: 选择器_2
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Condition-v2.jpg
+          description: "连接多个下游分支，若设定的条件成立则仅运行对应的分支，若均不成立则只运行“否则”分支"
+          position:
+            x: 73.33358289063148
+            y: 274.2240644590896
+          parameters:
+            branches:
+                - condition:
+                    conditions:
+                        - left:
+                            input:
+                                type: image
+                                value:
+                                    path: data
+                                    ref_node: "138400"
+                          operator: 10
+                    logic: 2
+        - id: "177501"
+          type: variable_merge
+          title: 变量聚合_2
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/VariableMerge-icon.jpg
+          description: "对多个分支的输出进行聚合处理"
+          position:
+            x: 588.753610896852
+            y: 380.4575749838749
+          parameters:
+            mergeGroups:
+                - name: Group1
+                  variables:
+                    - assistType: 2
+                      type: string
+                      value:
+                        content:
+                            blockID: "138400"
+                            name: data
+                            source: block-output
+                        rawMeta:
+                            type: 7
+                        type: ref
+                    - assistType: 2
+                      type: string
+                      value:
+                        content:
+                            blockID: "1803140"
+                            name: data
+                            source: block-output
+                        rawMeta:
+                            type: 7
+                        type: ref
+            node_outputs:
+                Group1:
+                    type: image
+                    value: null
+        - id: "138400"
+          type: image_generate
+          title: 图像生成
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-ImageGeneration-v2.jpg
+          description: "通过文字描述/添加参考图生成图片"
+          position:
+            x: 73.33358289063148
+            y: 58.135355001280686
+          parameters:
+            modelSetting:
+                custom_ratio:
+                    height: 1440
+                    ratio_type: fixed
+                    width: 2560
+                ddim_steps: 40
+                guidance_scale: 2.5
+                max_images: 1
+                model: 10
+                watermark: false
+            node_inputs:
+                - name: tishici
+                  input:
+                    type: string
+                    value:
+                        path: tishici
+                        ref_node: "194925"
+            node_outputs:
+                data:
+                    type: image
+                    value: null
+                msg:
+                    type: string
+                    value: null
+            prompt:
+                negative_prompt: ""
+                prompt: '{{tishici}}'
+            references: []
+            settingOnError:
+                processType: 1
+                retryTimes: 0
+                timeoutMs: 600000
+        - id: "1803140"
+          type: image_generate
+          title: 图像生成_1
+          icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-ImageGeneration-v2.jpg
+          description: "通过文字描述/添加参考图生成图片"
+          position:
+            x: 73.33358289063148
+            y: 444.8922903724344
+          parameters:
+            modelSetting:
+                custom_ratio:
+                    height: 1440
+                    ratio_type: fixed
+                    width: 2560
+                ddim_steps: 40
+                guidance_scale: 2.5
+                max_images: 1
+                model: 10
+                watermark: false
+            node_inputs:
+                - name: tishici
+                  input:
+                    type: string
+                    value:
+                        path: tishici
+                        ref_node: "194925"
+            node_outputs:
+                data:
+                    type: image
+                    value: null
+                msg:
+                    type: string
+                    value: null
+            prompt:
+                negative_prompt: ""
+                prompt: '{{tishici}}'
+            references: []
+            settingOnError:
+                processType: 1
+                retryTimes: 0
+                timeoutMs: 600000
+      edges:
+        - source_node: "138400"
+          target_node: "134743"
+        - source_node: "134743"
+          target_node: "177501"
+          source_port: "true"
+        - source_node: "134743"
+          target_node: "1803140"
+          source_port: "false"
+        - source_node: "1803140"
+          target_node: "177501"
+        - source_node: "177501"
+          target_node: "194925"
+          target_port: batch-function-inline-input
+        - source_node: "194925"
+          target_node: "138400"
+          source_port: batch-function-inline-output
+    - id: "134068"
+      type: plugin
+      title: 制作bgm数据
+      icon: https://p26-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773413524&x-signature=IiLMrpsktyhf00PfFHBpRusWgyg%3D
+      description: "根据时间线制作音频数据"
+      position:
+        x: 1235.9236658099176
+        y: 1346.6251486581461
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740712969"
+            - name: apiName
+              input:
+                type: string
+                value: "audio_infos"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: mp3_urls
+              input:
+                value:
+                    path: bgm_url
+                    ref_node: "197075"
+            - name: timelines
+              input:
+                value:
+                    path: total_segments
+                    ref_node: "197075"
+        node_outputs:
+            infos:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "144822"
+      type: plugin
+      title: 添加bgm数据
+      icon: https://p26-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773413524&x-signature=IiLMrpsktyhf00PfFHBpRusWgyg%3D
+      description: "批量添加音频"
+      position:
+        x: 1712.1077107385786
+        y: 1012.1237194206557
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740581897"
+            - name: apiName
+              input:
+                type: string
+                value: "add_audios"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: audio_infos
+              input:
+                value:
+                    path: infos
+                    ref_node: "134068"
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+        node_outputs:
+            audio_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+                description: 音频ID列表
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+            message:
+                type: string
+                value: null
+                description: 信息
+            segment_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            segment_infos:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        id:
+                            type: string
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+            track_id:
+                type: string
+                value: null
+                description: track_id
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "166499"
+      type: plugin
+      title: 制作标题数据
+      icon: https://p26-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773413524&x-signature=IiLMrpsktyhf00PfFHBpRusWgyg%3D
+      description: "根据时间线制作字幕数据\n"
+      position:
+        x: 1713.1084552868901
+        y: 223.48123479659125
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740745737"
+            - name: apiName
+              input:
+                type: string
+                value: "caption_infos"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: texts
+              input:
+                value:
+                    path: biaoti
+                    ref_node: "162074"
+            - name: timelines
+              input:
+                value:
+                    path: new_segments
+                    ref_node: "197075"
+        node_outputs:
+            infos:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "1285140"
+      type: plugin
+      title: 添加标题数据
+      icon: https://p3-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773047878&x-signature=5qMUpU3NbZreVmDNEDnFeieDfX0%3D
+      description: "批量添加字幕"
+      position:
+        x: 1712.1077107385786
+        y: 677.349464327703
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740598281"
+            - name: apiName
+              input:
+                type: string
+                value: "add_captions"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: captions
+              input:
+                value:
+                    path: infos
+                    ref_node: "166499"
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+            - name: border_color
+              input:
+                type: string
+                value: "#000000"
+            - name: font
+              input:
+                type: string
+                value: "江湖体"
+            - name: font_size
+              input:
+                type: integer
+                value: 12
+            - name: text_color
+              input:
+                type: string
+                value: "#FFFFFF"
+        node_outputs:
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+            message:
+                type: string
+                value: null
+                description: 信息
+            segment_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            segment_infos:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        id:
+                            type: string
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "1440629"
+      type: plugin
+      title: 制作开头音效数据
+      icon: https://p26-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773413524&x-signature=IiLMrpsktyhf00PfFHBpRusWgyg%3D
+      description: "根据时间线制作音频数据"
+      position:
+        x: 1235.9236658099176
+        y: 1514.0122762046226
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740712969"
+            - name: apiName
+              input:
+                type: string
+                value: "audio_infos"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: mp3_urls
+              input:
+                value:
+                    path: start_sound_url
+                    ref_node: "197075"
+            - name: timelines
+              input:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value:
+                    path: timelines
+                    ref_node: "164068"
+            - name: volume
+              input:
+                type: float
+                value: 1.5
+        node_outputs:
+            infos:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "1873678"
+      type: plugin
+      title: 添加开头音效数据
+      icon: https://p26-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773413524&x-signature=IiLMrpsktyhf00PfFHBpRusWgyg%3D
+      description: "批量添加音频"
+      position:
+        x: 1712.1077107385786
+        y: 1172.5780536458187
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740581897"
+            - name: apiName
+              input:
+                type: string
+                value: "add_audios"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: audio_infos
+              input:
+                value:
+                    path: infos
+                    ref_node: "1440629"
+            - name: draft_id
+              input:
+                value:
+                    path: draft_id
+                    ref_node: "1808190"
+        node_outputs:
+            audio_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+                description: 音频ID列表
+            draft_id:
+                type: string
+                value: null
+                description: 草稿ID
+            message:
+                type: string
+                value: null
+                description: 信息
+            segment_ids:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            segment_infos:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        id:
+                            type: string
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+            track_id:
+                type: string
+                value: null
+                description: track_id
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "166915"
+      type: llm
+      title: 文案字幕
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-LLM-v2.jpg
+      description: "扣子问题，联系微信：dabai2025888"
+      version: "3"
+      position:
+        x: -1141.4380854800756
+        y: -225.74291852405725
+      parameters:
+        fcParamVar:
+            knowledgeFCParam: {}
+        llmParam:
+            - name: generationDiversity
+              input:
+                type: string
+                value: default_val
+            - name: apiMode
+              input:
+                type: integer
+                value: "0"
+            - name: frequencyPenalty
+              input:
+                type: float
+                value: "0"
+            - name: maxTokens
+              input:
+                type: integer
+                value: "131072"
+            - name: spCurrentTime
+              input:
+                type: boolean
+                value: false
+            - name: spAntiLeak
+              input:
+                type: boolean
+                value: false
+            - name: thinkingType
+              input:
+                type: string
+                value: enabled
+            - name: responseFormat
+              input:
+                type: integer
+                value: "2"
+            - name: modelName
+              input:
+                type: string
+                value: 豆包·2.0·pro
+            - name: modelType
+              input:
+                type: integer
+                value: "1772700462"
+            - name: parameters
+              input:
+                type: object
+                properties:
+                    max_completion_tokens:
+                        type: integer
+                        value: "0"
+                    reasoning_effort:
+                        type: string
+                        value: medium
+                value: null
+            - name: prompt
+              input:
+                type: string
+                value: 字符串数组：{{input}}
+            - name: enableChatHistory
+              input:
+                type: boolean
+                value: false
+            - name: chatHistoryRound
+              input:
+                type: integer
+                value: "3"
+            - name: systemPrompt
+              input:
+                type: string
+                value: |-
+                    # Role
+                    你是一个极度严谨的文本处理专家。你的唯一任务是将输入的字符串数组进行“语义拆分”，确保长句子被合理切分。
+
+                    # Rules (核心准则 - 必须死板执行)
+                    1. **字数阈值**：单个字符串字数 > 12 字时，必须进行拆分。
+                    2. **文本完整性**：禁止修改、添加、删除任何原文汉字、标点或空格。拆分后的子片段合并起来必须等同于原字符串。
+                    3. **拆分数量**：通常拆分为 2 段；若原文极长（超过 24 字），可拆分为 3 段。
+                    4. **输出格式**：必须且仅输出标准的 JSON 数组格式，禁止任何解释性文字。
+
+                    # Splitting Logic (拆分逻辑优先级)
+                    - 第一优先级：在“是、因为、所以、但是、然而、并且、或者”等逻辑连接词处切分。
+                    - 第二优先级：在“的、了、吗、呢、吧”等语气助词后切分。
+                    - 第三优先级：在主语和谓语之间，或谓语和宾语之间切分（如：[我吃过的盐] [比你吃过的米还多]）。
+
+                    # Few-Shot Examples (示例引导 - 稳定性关键)
+                    - Input: ["老一辈最喜欢说的一句话是我吃过的盐比你吃过的米还多"]
+                    - Output: ["老一辈最喜欢说的一句话是", "我吃过的盐比你吃过的米还多"]
+
+                    - Input: ["为什么现在的年轻人不愿意听老一辈的建议了呢"]
+                    - Output: ["为什么现在的年轻人", "不愿意听老一辈的建议了呢"]
+
+                    - Input: ["这是一个很短的句子"]
+                    - Output: ["这是一个很短的句子"]
+            - name: stableSystemPrompt
+              input:
+                type: string
+                value: ""
+            - name: canContinue
+              input:
+                type: boolean
+                value: false
+            - name: loopPromptVersion
+              input:
+                type: string
+                value: ""
+            - name: loopPromptName
+              input:
+                type: string
+                value: ""
+            - name: loopPromptId
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: input
+              input:
+                value:
+                    path: segments
+                    ref_node: "168225"
+        node_outputs:
+            output:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+            reasoning_content:
+                type: string
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            switch: false
+            timeoutMs: 180000
+    - id: "164068"
+      type: plugin
+      title: 开头音效时间线
+      icon: https://p26-flow-product-sign.byteimg.com/tos-cn-i-13w3uml6bg/aa94b9f3d036412cb545cea4b8f2dbba~tplv-13w3uml6bg-resize:128:128.image?rk3s=2e2596fd&x-expires=1773468285&x-signature=h2t%2Bc%2FdC5PZqKuPJvRZ%2FxUcwp1s%3D
+      description: "从音频列表中获取时间线列表"
+      position:
+        x: 1229.6108342860325
+        y: 710.6883181017057
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7522412867740729353"
+            - name: apiName
+              input:
+                type: string
+                value: "audio_timelines"
+            - name: pluginID
+              input:
+                type: string
+                value: "7522412867740565513"
+            - name: pluginName
+              input:
+                type: string
+                value: "剪映小助手"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: links
+              input:
+                value:
+                    path: start_sound_url
+                    ref_node: "197075"
+        node_outputs:
+            all_timelines:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+            timelines:
+                type: list
+                items:
+                    type: object
+                    properties:
+                        end:
+                            type: integer
+                            value: null
+                        start:
+                            type: integer
+                            value: null
+                    value: null
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "143685"
+      type: plugin
+      title: 空值补偿_图片
+      icon: https://lf3-static.bytednsdoc.com/obj/eden-cn/dvsmryvd_avi_dvsm/ljhwZthlaukjlkulzlp/icon/icon-Plugin-v2.jpg
+      description: "空值填充"
+      position:
+        x: 1229.610834286032
+        y: 208.5269354622767
+      parameters:
+        apiParam:
+            - name: apiID
+              input:
+                type: string
+                value: "7615215749141463066"
+            - name: apiName
+              input:
+                type: string
+                value: "null_value_filling"
+            - name: pluginID
+              input:
+                type: string
+                value: "7615215749141446682"
+            - name: pluginName
+              input:
+                type: string
+                value: "空值填充"
+            - name: pluginVersion
+              input:
+                type: string
+                value: ""
+            - name: tips
+              input:
+                type: string
+                value: ""
+            - name: outDocLink
+              input:
+                type: string
+                value: ""
+        node_inputs:
+            - name: array
+              input:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value:
+                    path: tupian
+                    ref_node: "194925"
+        node_outputs:
+            filled_data:
+                type: list
+                items:
+                    type: string
+                    value: null
+                value: null
+        settingOnError:
+            processType: 1
+            retryTimes: 0
+            timeoutMs: 180000
+    - id: "123258"
+      type: comment
+      title: ""
+      icon: ""
+      description: ""
+      position:
+        x: -1938.2315875792892
+        y: -639.949020170486
+      size:
+        width: 842.4683564007747
+        height: 130.26850361132836
+      parameters:
+        note: '[{"type":"heading-one","children":[{"text":"说明文档","type":"text"}]},{"type":"heading-one","children":[{"text":"https://my.feishu.cn/wiki/VxWZw8CCSihiBXktC5ycbgVLn4d?from=from_copylink","link":"https://my.feishu.cn/wiki/VxWZw8CCSihiBXktC5ycbgVLn4d?from=from_copylink","type":"text"}]}]'
+        schemaType: slate
+edges:
+    - source_node: "100001"
+      target_node: "162074"
+    - source_node: "162074"
+      target_node: "168225"
+    - source_node: "168225"
+      target_node: "166915"
+    - source_node: "166915"
+      target_node: "141237"
+    - source_node: "141237"
+      target_node: "197568"
+    - source_node: "197568"
+      target_node: "118727"
+      source_port: batch-output
+    - source_node: "118727"
+      target_node: "194925"
+      source_port: batch-output
+    - source_node: "143685"
+      target_node: "197075"
+    - source_node: "197075"
+      target_node: "1808190"
+    - source_node: "1808190"
+      target_node: "164068"
+    - source_node: "164068"
+      target_node: "180670"
+    - source_node: "180670"
+      target_node: "173191"
+    - source_node: "173191"
+      target_node: "160654"
+    - source_node: "160654"
+      target_node: "134068"
+    - source_node: "1873678"
+      target_node: "144919"
+    - source_node: "144919"
+      target_node: "137800"
+    - source_node: "166499"
+      target_node: "169313"
+    - source_node: "169313"
+      target_node: "147673"
+    - source_node: "1285140"
+      target_node: "1553975"
+    - source_node: "1553975"
+      target_node: "144822"
+    - source_node: "137800"
+      target_node: "900001"
+    - source_node: "147673"
+      target_node: "1285140"
+    - source_node: "194925"
+      target_node: "143685"
+      source_port: batch-output
+    - source_node: "134068"
+      target_node: "1440629"
+    - source_node: "144822"
+      target_node: "1873678"
+    - source_node: "1440629"
+      target_node: "166499"
