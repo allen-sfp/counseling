@@ -39,6 +39,14 @@ import { SysTenant } from './entities/sys-tenant.entity';
 import { SysUserIdentity } from './entities/sys-user-identity.entity';
 import { SysUserRole } from './entities/sys-user-role.entity';
 import { SysUser } from './entities/sys-user.entity';
+import {
+  BizQuiz,
+  BizQuizQuestion,
+  BizQuizSession,
+  BizQuizResult,
+  BizQuota,
+  BizRiskEvent,
+} from './entities/miniapp-quiz.entities';
 
 // CLI（typeorm-ts-node-commonjs）与 seed 脚本共用此 DataSource
 loadEnv({ path: resolve(process.cwd(), '.env') });
@@ -94,6 +102,12 @@ export default new DataSource({
     BizXhsAccount,
     BizXhsNote,
     BizXhsScript,
+    BizQuiz,
+    BizQuizQuestion,
+    BizQuizSession,
+    BizQuizResult,
+    BizQuota,
+    BizRiskEvent,
   ],
   migrations: [resolve(__dirname, 'migrations/*{.ts,.js}')],
   synchronize: false,

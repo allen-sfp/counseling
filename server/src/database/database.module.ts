@@ -38,6 +38,14 @@ import { SysTenant } from './entities/sys-tenant.entity';
 import { SysUserIdentity } from './entities/sys-user-identity.entity';
 import { SysUserRole } from './entities/sys-user-role.entity';
 import { SysUser } from './entities/sys-user.entity';
+import {
+  BizQuiz,
+  BizQuizQuestion,
+  BizQuizSession,
+  BizQuizResult,
+  BizQuota,
+  BizRiskEvent,
+} from './entities/miniapp-quiz.entities';
 
 export const ENTITIES = [
   SysUser,
@@ -83,6 +91,12 @@ export const ENTITIES = [
   BizXhsAccount,
   BizXhsNote,
   BizXhsScript,
+  BizQuiz,
+  BizQuizQuestion,
+  BizQuizSession,
+  BizQuizResult,
+  BizQuota,
+  BizRiskEvent,
 ];
 
 /**
