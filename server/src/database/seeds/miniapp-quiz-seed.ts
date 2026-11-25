@@ -1,0 +1,143 @@
+import { DataSource } from 'typeorm';
+import { IdPrefix, generateId } from '../../common/utils/id.util';
+import {
+  BizScale,
+  BizScaleQuestion,
+} from '../entities/business-assessment.entities';
+import { BizQuiz, BizQuizQuestion } from '../entities/miniapp-quiz.entities';
+import {
+  SCALE_SEED_ROWS,
+  QUIZ_PACK_SEED_ROWS,
+  IMAGE_QUESTION_SEED_ROWS,
+} from './data/generated/quiz-seed-data';
+
+/**
+ * 测试小程序题库种子（v1.4 / T-37 / T-70）。
+ * - 量表：21 个全部入库，按 code 幂等；已存在则补齐版权闸门与引导三段字段（不覆盖运营侧修改的题目）。
+ * - 图片题：3 个趣味合辑 + 52 道图片题全集（quiz_id=IMAGE_ALL），图片路径先为本地相对路径，上线时由运营传 COS 替换。
+ * - 版权：launch_status != 'ready' 的量表标记为不可上线，服务端按此闸门过滤，不下发给前端。
+ *
+ * 用法：pnpm --filter @seeksoul/server seed（由 run-seed 调用）
+ */
+export async function seedMiniappQuiz(dataSource: DataSource): Promise<void> {
+  const scales = dataSource.getRepository(BizScale);
+  const questions = dataSource.getRepository(BizScaleQuestion);
+  const quizzes = dataSource.getRepository(BizQuiz);
+  const quizQuestions = dataSource.getRepository(BizQuizQuestion);
+
+  // ---------- 量表（21 个，按 code 幂等）----------
+  for (const row of SCALE_SEED_ROWS) {
+    let scale = await scales.findOne({ where: { code: row.code } });
+    if (!scale) {
+      scale = scales.create({
+        scaleId: generateId(IdPrefix.scale),
+        code: row.code,
+        name: row.name,
+        category: row.category,
+        description: row.description,
+        questionCount: row.questionCount,
+        durationMin: row.durationMin,
+        scoringRule: row.scoringRule as BizScale['scoringRule'],
+        priceCent: 0,
+        isPaid: false,
+        status: row.launchStatus === 'ready' ? 'published' : 'draft',
+        sort: 100,
+        commercialUse: row.commercialUse,
+        launchStatus: row.launchStatus,
+        copyright: row.copyright,
+        source: row.source,
+        timeframe: row.timeframe,
+        guideIntro: row.guideIntro,
+        guideTheory: row.guideTheory,
+        guideNotice: row.guideNotice,
+      });
+      scale = await scales.save(scale);
+    } else {
+      // 已存在（如旧 seed 的 PHQ9/GAD7）：补齐新字段，不动已有题目与运营修改。
+      // 注意：迁移给这些列填了默认值（非空），故用"值等于迁移默认值"判断是否需要用 v2 授权数据覆盖。
+      // 运营若手动改成其它值则不会被覆盖。
+      const patch: Partial<BizScale> = {};
+      if (!scale.commercialUse || scale.commercialUse === 'pending_verification') patch.commercialUse = row.commercialUse;
+      if (!scale.launchStatus || scale.launchStatus === 'blocked_pending_verification') patch.launchStatus = row.launchStatus;
+      if (!scale.copyright) patch.copyright = row.copyright;
+      if (!scale.source) patch.source = row.source;
+      if (!scale.timeframe) patch.timeframe = row.timeframe;
+      if (!scale.guideIntro) patch.guideIntro = row.guideIntro;
+      if (!scale.guideTheory) patch.guideTheory = row.guideTheory;
+      if (!scale.guideNotice) patch.guideNotice = row.guideNotice;
+      if (Object.keys(patch).length > 0) {
+        await scales.update({ id: scale.id }, patch);
+      }
+    }
+
+    // 补齐题目：仅当该量表题目数为 0 时写入（避免覆盖旧 seed 或运营修改）
+    const existingCount = await questions.count({ where: { scaleId: scale.scaleId } });
+    if (existingCount === 0) {
+      const optionValues = (row.options ?? []) as { label: string; score: number }[];
+      const rows = row.questions.map((q: { no: number; text: string; reverse: boolean }, index: number) =>
+        questions.create({
+          questionId: generateId(IdPrefix.question),
+          scaleId: scale.scaleId,
+          seq: q.no ?? index + 1,
+          title: q.text,
+          type: 'single',
+          options: optionValues.map((o) => ({
+            label: o.label,
+            value: String(o.score),
+            score: o.score,
+          })),
+          dimension: null,
+          reverse: q.reverse ?? false,
+          required: true,
+        }),
+      );
+      await questions.save(rows);
+    }
+  }
+
+  // ---------- 趣味图片合辑（3 个）----------
+  for (const pack of QUIZ_PACK_SEED_ROWS) {
+    const existing = await quizzes.findOne({
+      where: { tenantId: 'platform', quizId: pack.quizId },
+    });
+    if (existing) continue;
+    await quizzes.save(
+      quizzes.create({
+        tenantId: 'platform',
+        quizId: pack.quizId,
+        name: pack.name,
+        category: 'brain',
+        kind: 'fun_image',
+        questionCount: pack.questionCount,
+        estimatedMinutes: pack.estimatedMinutes,
+        status: 'online',
+        sort: 10,
+      }),
+    );
+  }
+
+  // ---------- 图片题全集（52 题，quiz_id = IMAGE_ALL）----------
+  const imageAllCount = await quizQuestions.count({
+    where: { tenantId: 'platform', quizId: 'IMAGE_ALL' },
+  });
+  if (imageAllCount === 0) {
+    const rows = IMAGE_QUESTION_SEED_ROWS.map((q) =>
+      quizQuestions.create({
+        tenantId: 'platform',
+        quizId: 'IMAGE_ALL',
+        no: q.no,
+        type: 'image',
+        stemImage: q.stemImage,
+        optionImages: q.optionImages as unknown as string[],
+        correct: q.correct,
+        dimension: q.dimension,
+        explanation: q.explanation,
+      }),
+    );
+    await quizQuestions.save(rows);
+  }
+
+  console.log(
+    `  题库种子：量表 ${SCALE_SEED_ROWS.length} 个、图片合辑 ${QUIZ_PACK_SEED_ROWS.length} 个、图片题 ${IMAGE_QUESTION_SEED_ROWS.length} 道（版权闸门按 launch_status 生效）`,
+  );
+}

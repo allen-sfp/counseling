@@ -1,7 +1,15 @@
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
+/** 引导页三段文案（T-67/T-68）：介绍 / 理论 / 须知 */
+export interface ScaleGuideSection {
+  title: string;
+  paragraphs: string[];
+}
+
 /** 计分规则：维度累加 + 分档，前端只读展示，服务端唯一事实来源 */
 export interface ScaleScoringRule {
+  /** 计分方法（v2 题库）：sum / sum_with_reverse / dimension_sum_times_2 等 */
+  method?: string;
   /** 选项分值映射：key=选项 value，value=得分 */
   optionScores?: Record<string, number>;
   /** 维度归集：dimension -> 计入总分(true/false) */
@@ -57,6 +65,31 @@ export class BizScale {
   @Column({ name: 'sort', type: 'int', default: 0 })
   sort: number;
 
+  // ---- 测试小程序 v1.4 新增：引导页三段 + 版权闸门（T-37/T-67/T-68/T-70）----
+  @Column({ name: 'guide_intro', type: 'json', nullable: true })
+  guideIntro: ScaleGuideSection | null;
+
+  @Column({ name: 'guide_theory', type: 'json', nullable: true })
+  guideTheory: ScaleGuideSection | null;
+
+  @Column({ name: 'guide_notice', type: 'json', nullable: true })
+  guideNotice: ScaleGuideSection | null;
+
+  @Column({ name: 'commercial_use', type: 'varchar', length: 32, default: 'pending_verification' })
+  commercialUse: string;
+
+  @Column({ name: 'launch_status', type: 'varchar', length: 32, default: 'blocked_pending_verification' })
+  launchStatus: string;
+
+  @Column({ type: 'varchar', length: 64, nullable: true })
+  copyright: string | null;
+
+  @Column({ type: 'varchar', length: 256, nullable: true })
+  source: string | null;
+
+  @Column({ type: 'varchar', length: 64, nullable: true })
+  timeframe: string | null;
+
   @CreateDateColumn({ name: 'created_at', type: 'datetime' })
   createdAt: Date;
 
@@ -96,6 +129,10 @@ export class BizScaleQuestion {
 
   @Column({ name: 'required', type: 'tinyint', default: 1 })
   required: boolean;
+
+  /** 题干图（图片题呈现，T-11） */
+  @Column({ name: 'stem_image', type: 'varchar', length: 512, nullable: true })
+  stemImage: string | null;
 }
 
 export type AssessmentStatus = 'draft' | 'submitted' | 'scored' | 'interrupted';
@@ -258,6 +295,10 @@ export class BizReport {
 
   @Column({ name: 'unlocked', type: 'tinyint', default: 0 })
   unlocked: boolean;
+
+  /** 解锁方式（T-50/T-59）：basic / quota / paid，与小程序结果表对齐 */
+  @Column({ name: 'unlock_status', type: 'varchar', length: 16, default: 'basic' })
+  unlockStatus: 'basic' | 'quota' | 'paid';
 
   @CreateDateColumn({ name: 'created_at', type: 'datetime' })
   createdAt: Date;

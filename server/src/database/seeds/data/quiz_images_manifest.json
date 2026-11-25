@@ -1,0 +1,1066 @@
+{
+  "brand": "拾光心理 Seeksoul",
+  "name": "图片形式趣味智力测评题库",
+  "version": "1.0",
+  "generated": "2026-11-23",
+  "answer_scheme": "选项 A/B/C/D 对应 option_images[0..3]，correct 为正确字母",
+  "scoring": {
+    "per_correct": 1,
+    "wrong": 0,
+    "dimension_score": "同维度答对题数",
+    "total": "答对题数",
+    "levels": [
+      {
+        "min": 0,
+        "max": 0.4,
+        "label": "需要练习"
+      },
+      {
+        "min": 0.4,
+        "max": 0.7,
+        "label": "良好"
+      },
+      {
+        "min": 0.7,
+        "max": 1.01,
+        "label": "优秀"
+      }
+    ]
+  },
+  "dimensions": {
+    "sequence": "逻辑推理",
+    "matrix": "图形推理",
+    "analogy": "类比思维",
+    "odd": "观察力",
+    "counting": "专注力",
+    "schulte": "数字观察"
+  },
+  "packs": [
+    {
+      "id": "brain_quick",
+      "name": "趣味脑力速测",
+      "desc": "引流传播用，混合题型",
+      "count": 20,
+      "types": [
+        "sequence",
+        "matrix",
+        "analogy",
+        "odd",
+        "counting"
+      ]
+    },
+    {
+      "id": "logic_pro",
+      "name": "图形推理进阶",
+      "desc": "偏逻辑，含 ARC 开放题",
+      "count": 16,
+      "types": [
+        "sequence",
+        "matrix",
+        "analogy",
+        "odd"
+      ]
+    },
+    {
+      "id": "focus_mini",
+      "name": "专注观察小测",
+      "desc": "轻快，适合日常打卡",
+      "count": 12,
+      "types": [
+        "odd",
+        "counting",
+        "schulte"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "SEQ-001",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-001_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-001_A.png",
+        "图片测评题库/01_图形序列/SEQ-001_B.png",
+        "图片测评题库/01_图形序列/SEQ-001_C.png",
+        "图片测评题库/01_图形序列/SEQ-001_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-001_card.png",
+      "correct": "D",
+      "explanation": "面积逐级递增，下一个比当前更大。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-002",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-002_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-002_A.png",
+        "图片测评题库/01_图形序列/SEQ-002_B.png",
+        "图片测评题库/01_图形序列/SEQ-002_C.png",
+        "图片测评题库/01_图形序列/SEQ-002_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-002_card.png",
+      "correct": "D",
+      "explanation": "内部点数依次 1、2、3、4，下一个为 5。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-003",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-003_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-003_A.png",
+        "图片测评题库/01_图形序列/SEQ-003_B.png",
+        "图片测评题库/01_图形序列/SEQ-003_C.png",
+        "图片测评题库/01_图形序列/SEQ-003_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-003_card.png",
+      "correct": "D",
+      "explanation": "每次顺时针旋转 45°，第 5 个为 180°。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-004",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-004_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-004_A.png",
+        "图片测评题库/01_图形序列/SEQ-004_B.png",
+        "图片测评题库/01_图形序列/SEQ-004_C.png",
+        "图片测评题库/01_图形序列/SEQ-004_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-004_card.png",
+      "correct": "C",
+      "explanation": "内部点数依次 1、2、3、4，下一个为 5。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-005",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-005_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-005_A.png",
+        "图片测评题库/01_图形序列/SEQ-005_B.png",
+        "图片测评题库/01_图形序列/SEQ-005_C.png",
+        "图片测评题库/01_图形序列/SEQ-005_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-005_card.png",
+      "correct": "D",
+      "explanation": "面积逐级递增，下一个比当前更大。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-006",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-006_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-006_A.png",
+        "图片测评题库/01_图形序列/SEQ-006_B.png",
+        "图片测评题库/01_图形序列/SEQ-006_C.png",
+        "图片测评题库/01_图形序列/SEQ-006_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-006_card.png",
+      "correct": "B",
+      "explanation": "内部点数依次 1、2、3、4，下一个为 5。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-007",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-007_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-007_A.png",
+        "图片测评题库/01_图形序列/SEQ-007_B.png",
+        "图片测评题库/01_图形序列/SEQ-007_C.png",
+        "图片测评题库/01_图形序列/SEQ-007_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-007_card.png",
+      "correct": "C",
+      "explanation": "面积逐级递增，下一个比当前更大。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-008",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-008_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-008_A.png",
+        "图片测评题库/01_图形序列/SEQ-008_B.png",
+        "图片测评题库/01_图形序列/SEQ-008_C.png",
+        "图片测评题库/01_图形序列/SEQ-008_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-008_card.png",
+      "correct": "A",
+      "explanation": "内部点数依次 1、2、3、4，下一个为 5。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-009",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-009_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-009_A.png",
+        "图片测评题库/01_图形序列/SEQ-009_B.png",
+        "图片测评题库/01_图形序列/SEQ-009_C.png",
+        "图片测评题库/01_图形序列/SEQ-009_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-009_card.png",
+      "correct": "B",
+      "explanation": "颜色三种一循环，第 5 个与第 2 个同色。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SEQ-010",
+      "folder": "01_图形序列",
+      "type": "sequence",
+      "type_cn": "图形序列",
+      "dimension": "逻辑推理",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/01_图形序列/SEQ-010_stem.png",
+      "option_images": [
+        "图片测评题库/01_图形序列/SEQ-010_A.png",
+        "图片测评题库/01_图形序列/SEQ-010_B.png",
+        "图片测评题库/01_图形序列/SEQ-010_C.png",
+        "图片测评题库/01_图形序列/SEQ-010_D.png"
+      ],
+      "card_image": "图片测评题库/01_图形序列/SEQ-010_card.png",
+      "correct": "C",
+      "explanation": "颜色三种一循环，第 5 个与第 2 个同色。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-001",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-001_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-001_A.png",
+        "图片测评题库/02_矩阵推理/MAT-001_B.png",
+        "图片测评题库/02_矩阵推理/MAT-001_C.png",
+        "图片测评题库/02_矩阵推理/MAT-001_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-001_card.png",
+      "correct": "B",
+      "explanation": "点数从左到右、从上到下依次 +1，空格为 9 个点（图示取 4 个代表）。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-002",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-002_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-002_A.png",
+        "图片测评题库/02_矩阵推理/MAT-002_B.png",
+        "图片测评题库/02_矩阵推理/MAT-002_C.png",
+        "图片测评题库/02_矩阵推理/MAT-002_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-002_card.png",
+      "correct": "C",
+      "explanation": "同一行形状相同、同一列颜色相同，空格应为第 3 行形状 + 第 3 列颜色。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-003",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-003_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-003_A.png",
+        "图片测评题库/02_矩阵推理/MAT-003_B.png",
+        "图片测评题库/02_矩阵推理/MAT-003_C.png",
+        "图片测评题库/02_矩阵推理/MAT-003_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-003_card.png",
+      "correct": "A",
+      "explanation": "实心空心呈棋盘式交替，空格应为实心。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-004",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-004_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-004_A.png",
+        "图片测评题库/02_矩阵推理/MAT-004_B.png",
+        "图片测评题库/02_矩阵推理/MAT-004_C.png",
+        "图片测评题库/02_矩阵推理/MAT-004_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-004_card.png",
+      "correct": "A",
+      "explanation": "点数从左到右、从上到下依次 +1，空格为 9 个点（图示取 4 个代表）。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-005",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-005_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-005_A.png",
+        "图片测评题库/02_矩阵推理/MAT-005_B.png",
+        "图片测评题库/02_矩阵推理/MAT-005_C.png",
+        "图片测评题库/02_矩阵推理/MAT-005_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-005_card.png",
+      "correct": "D",
+      "explanation": "同一行颜色相同、同一列形状相同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-006",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-006_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-006_A.png",
+        "图片测评题库/02_矩阵推理/MAT-006_B.png",
+        "图片测评题库/02_矩阵推理/MAT-006_C.png",
+        "图片测评题库/02_矩阵推理/MAT-006_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-006_card.png",
+      "correct": "B",
+      "explanation": "同一行形状相同、同一列颜色相同，空格应为第 3 行形状 + 第 3 列颜色。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-007",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-007_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-007_A.png",
+        "图片测评题库/02_矩阵推理/MAT-007_B.png",
+        "图片测评题库/02_矩阵推理/MAT-007_C.png",
+        "图片测评题库/02_矩阵推理/MAT-007_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-007_card.png",
+      "correct": "B",
+      "explanation": "同一行颜色相同、同一列形状相同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-008",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-008_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-008_A.png",
+        "图片测评题库/02_矩阵推理/MAT-008_B.png",
+        "图片测评题库/02_矩阵推理/MAT-008_C.png",
+        "图片测评题库/02_矩阵推理/MAT-008_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-008_card.png",
+      "correct": "C",
+      "explanation": "同一行形状相同、同一列颜色相同，空格应为第 3 行形状 + 第 3 列颜色。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-009",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-009_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-009_A.png",
+        "图片测评题库/02_矩阵推理/MAT-009_B.png",
+        "图片测评题库/02_矩阵推理/MAT-009_C.png",
+        "图片测评题库/02_矩阵推理/MAT-009_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-009_card.png",
+      "correct": "A",
+      "explanation": "同一行颜色相同、同一列形状相同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "MAT-010",
+      "folder": "02_矩阵推理",
+      "type": "matrix",
+      "type_cn": "矩阵推理",
+      "dimension": "图形推理",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/02_矩阵推理/MAT-010_stem.png",
+      "option_images": [
+        "图片测评题库/02_矩阵推理/MAT-010_A.png",
+        "图片测评题库/02_矩阵推理/MAT-010_B.png",
+        "图片测评题库/02_矩阵推理/MAT-010_C.png",
+        "图片测评题库/02_矩阵推理/MAT-010_D.png"
+      ],
+      "card_image": "图片测评题库/02_矩阵推理/MAT-010_card.png",
+      "correct": "A",
+      "explanation": "点数从左到右、从上到下依次 +1，空格为 9 个点（图示取 4 个代表）。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-001",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/03_图形类比/ANA-001_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-001_A.png",
+        "图片测评题库/03_图形类比/ANA-001_B.png",
+        "图片测评题库/03_图形类比/ANA-001_C.png",
+        "图片测评题库/03_图形类比/ANA-001_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-001_card.png",
+      "correct": "C",
+      "explanation": "规律是「换形状」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-002",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/03_图形类比/ANA-002_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-002_A.png",
+        "图片测评题库/03_图形类比/ANA-002_B.png",
+        "图片测评题库/03_图形类比/ANA-002_C.png",
+        "图片测评题库/03_图形类比/ANA-002_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-002_card.png",
+      "correct": "A",
+      "explanation": "规律是「换形状」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-003",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/03_图形类比/ANA-003_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-003_A.png",
+        "图片测评题库/03_图形类比/ANA-003_B.png",
+        "图片测评题库/03_图形类比/ANA-003_C.png",
+        "图片测评题库/03_图形类比/ANA-003_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-003_card.png",
+      "correct": "A",
+      "explanation": "规律是「换形状」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-004",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/03_图形类比/ANA-004_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-004_A.png",
+        "图片测评题库/03_图形类比/ANA-004_B.png",
+        "图片测评题库/03_图形类比/ANA-004_C.png",
+        "图片测评题库/03_图形类比/ANA-004_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-004_card.png",
+      "correct": "C",
+      "explanation": "规律是「换色」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-005",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/03_图形类比/ANA-005_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-005_A.png",
+        "图片测评题库/03_图形类比/ANA-005_B.png",
+        "图片测评题库/03_图形类比/ANA-005_C.png",
+        "图片测评题库/03_图形类比/ANA-005_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-005_card.png",
+      "correct": "D",
+      "explanation": "规律是「加一个点」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-006",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/03_图形类比/ANA-006_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-006_A.png",
+        "图片测评题库/03_图形类比/ANA-006_B.png",
+        "图片测评题库/03_图形类比/ANA-006_C.png",
+        "图片测评题库/03_图形类比/ANA-006_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-006_card.png",
+      "correct": "A",
+      "explanation": "规律是「旋转90°」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-007",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/03_图形类比/ANA-007_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-007_A.png",
+        "图片测评题库/03_图形类比/ANA-007_B.png",
+        "图片测评题库/03_图形类比/ANA-007_C.png",
+        "图片测评题库/03_图形类比/ANA-007_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-007_card.png",
+      "correct": "D",
+      "explanation": "规律是「旋转90°」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-008",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/03_图形类比/ANA-008_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-008_A.png",
+        "图片测评题库/03_图形类比/ANA-008_B.png",
+        "图片测评题库/03_图形类比/ANA-008_C.png",
+        "图片测评题库/03_图形类比/ANA-008_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-008_card.png",
+      "correct": "A",
+      "explanation": "规律是「换色」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-009",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/03_图形类比/ANA-009_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-009_A.png",
+        "图片测评题库/03_图形类比/ANA-009_B.png",
+        "图片测评题库/03_图形类比/ANA-009_C.png",
+        "图片测评题库/03_图形类比/ANA-009_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-009_card.png",
+      "correct": "A",
+      "explanation": "规律是「换色」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ANA-010",
+      "folder": "03_图形类比",
+      "type": "analogy",
+      "type_cn": "图形类比",
+      "dimension": "类比思维",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/03_图形类比/ANA-010_stem.png",
+      "option_images": [
+        "图片测评题库/03_图形类比/ANA-010_A.png",
+        "图片测评题库/03_图形类比/ANA-010_B.png",
+        "图片测评题库/03_图形类比/ANA-010_C.png",
+        "图片测评题库/03_图形类比/ANA-010_D.png"
+      ],
+      "card_image": "图片测评题库/03_图形类比/ANA-010_card.png",
+      "correct": "D",
+      "explanation": "规律是「加一个点」，对第三幅图做同样变化。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-001",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/04_找不同/ODD-001_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-001_A.png",
+        "图片测评题库/04_找不同/ODD-001_B.png",
+        "图片测评题库/04_找不同/ODD-001_C.png",
+        "图片测评题库/04_找不同/ODD-001_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-001_card.png",
+      "correct": "C",
+      "explanation": "其中三个完全相同，只有一个在颜色上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-002",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/04_找不同/ODD-002_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-002_A.png",
+        "图片测评题库/04_找不同/ODD-002_B.png",
+        "图片测评题库/04_找不同/ODD-002_C.png",
+        "图片测评题库/04_找不同/ODD-002_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-002_card.png",
+      "correct": "B",
+      "explanation": "其中三个完全相同，只有一个在点数上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-003",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/04_找不同/ODD-003_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-003_A.png",
+        "图片测评题库/04_找不同/ODD-003_B.png",
+        "图片测评题库/04_找不同/ODD-003_C.png",
+        "图片测评题库/04_找不同/ODD-003_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-003_card.png",
+      "correct": "D",
+      "explanation": "其中三个完全相同，只有一个在实心空心上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-004",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/04_找不同/ODD-004_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-004_A.png",
+        "图片测评题库/04_找不同/ODD-004_B.png",
+        "图片测评题库/04_找不同/ODD-004_C.png",
+        "图片测评题库/04_找不同/ODD-004_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-004_card.png",
+      "correct": "A",
+      "explanation": "其中三个完全相同，只有一个在颜色上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-005",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/04_找不同/ODD-005_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-005_A.png",
+        "图片测评题库/04_找不同/ODD-005_B.png",
+        "图片测评题库/04_找不同/ODD-005_C.png",
+        "图片测评题库/04_找不同/ODD-005_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-005_card.png",
+      "correct": "A",
+      "explanation": "其中三个完全相同，只有一个在颜色上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-006",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/04_找不同/ODD-006_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-006_A.png",
+        "图片测评题库/04_找不同/ODD-006_B.png",
+        "图片测评题库/04_找不同/ODD-006_C.png",
+        "图片测评题库/04_找不同/ODD-006_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-006_card.png",
+      "correct": "B",
+      "explanation": "其中三个完全相同，只有一个在点数上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-007",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/04_找不同/ODD-007_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-007_A.png",
+        "图片测评题库/04_找不同/ODD-007_B.png",
+        "图片测评题库/04_找不同/ODD-007_C.png",
+        "图片测评题库/04_找不同/ODD-007_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-007_card.png",
+      "correct": "B",
+      "explanation": "其中三个完全相同，只有一个在形状上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-008",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/04_找不同/ODD-008_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-008_A.png",
+        "图片测评题库/04_找不同/ODD-008_B.png",
+        "图片测评题库/04_找不同/ODD-008_C.png",
+        "图片测评题库/04_找不同/ODD-008_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-008_card.png",
+      "correct": "A",
+      "explanation": "其中三个完全相同，只有一个在形状上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-009",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/04_找不同/ODD-009_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-009_A.png",
+        "图片测评题库/04_找不同/ODD-009_B.png",
+        "图片测评题库/04_找不同/ODD-009_C.png",
+        "图片测评题库/04_找不同/ODD-009_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-009_card.png",
+      "correct": "A",
+      "explanation": "其中三个完全相同，只有一个在颜色上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "ODD-010",
+      "folder": "04_找不同",
+      "type": "odd",
+      "type_cn": "找不同",
+      "dimension": "观察力",
+      "difficulty": 3,
+      "stem_image": "图片测评题库/04_找不同/ODD-010_stem.png",
+      "option_images": [
+        "图片测评题库/04_找不同/ODD-010_A.png",
+        "图片测评题库/04_找不同/ODD-010_B.png",
+        "图片测评题库/04_找不同/ODD-010_C.png",
+        "图片测评题库/04_找不同/ODD-010_D.png"
+      ],
+      "card_image": "图片测评题库/04_找不同/ODD-010_card.png",
+      "correct": "A",
+      "explanation": "其中三个完全相同，只有一个在实心空心上不同。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "COU-001",
+      "folder": "05_图形计数",
+      "type": "counting",
+      "type_cn": "图形计数",
+      "dimension": "专注力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/05_图形计数/COU-001_stem.png",
+      "option_images": [
+        "图片测评题库/05_图形计数/COU-001_A.png",
+        "图片测评题库/05_图形计数/COU-001_B.png",
+        "图片测评题库/05_图形计数/COU-001_C.png",
+        "图片测评题库/05_图形计数/COU-001_D.png"
+      ],
+      "card_image": "图片测评题库/05_图形计数/COU-001_card.png",
+      "correct": "B",
+      "explanation": "图中「square」共 6 个。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "COU-002",
+      "folder": "05_图形计数",
+      "type": "counting",
+      "type_cn": "图形计数",
+      "dimension": "专注力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/05_图形计数/COU-002_stem.png",
+      "option_images": [
+        "图片测评题库/05_图形计数/COU-002_A.png",
+        "图片测评题库/05_图形计数/COU-002_B.png",
+        "图片测评题库/05_图形计数/COU-002_C.png",
+        "图片测评题库/05_图形计数/COU-002_D.png"
+      ],
+      "card_image": "图片测评题库/05_图形计数/COU-002_card.png",
+      "correct": "B",
+      "explanation": "图中「square」共 4 个。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "COU-003",
+      "folder": "05_图形计数",
+      "type": "counting",
+      "type_cn": "图形计数",
+      "dimension": "专注力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/05_图形计数/COU-003_stem.png",
+      "option_images": [
+        "图片测评题库/05_图形计数/COU-003_A.png",
+        "图片测评题库/05_图形计数/COU-003_B.png",
+        "图片测评题库/05_图形计数/COU-003_C.png",
+        "图片测评题库/05_图形计数/COU-003_D.png"
+      ],
+      "card_image": "图片测评题库/05_图形计数/COU-003_card.png",
+      "correct": "D",
+      "explanation": "图中「diamond」共 6 个。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "COU-004",
+      "folder": "05_图形计数",
+      "type": "counting",
+      "type_cn": "图形计数",
+      "dimension": "专注力",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/05_图形计数/COU-004_stem.png",
+      "option_images": [
+        "图片测评题库/05_图形计数/COU-004_A.png",
+        "图片测评题库/05_图形计数/COU-004_B.png",
+        "图片测评题库/05_图形计数/COU-004_C.png",
+        "图片测评题库/05_图形计数/COU-004_D.png"
+      ],
+      "card_image": "图片测评题库/05_图形计数/COU-004_card.png",
+      "correct": "C",
+      "explanation": "图中「triangle」共 4 个。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "COU-005",
+      "folder": "05_图形计数",
+      "type": "counting",
+      "type_cn": "图形计数",
+      "dimension": "专注力",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/05_图形计数/COU-005_stem.png",
+      "option_images": [
+        "图片测评题库/05_图形计数/COU-005_A.png",
+        "图片测评题库/05_图形计数/COU-005_B.png",
+        "图片测评题库/05_图形计数/COU-005_C.png",
+        "图片测评题库/05_图形计数/COU-005_D.png"
+      ],
+      "card_image": "图片测评题库/05_图形计数/COU-005_card.png",
+      "correct": "B",
+      "explanation": "图中「circle」共 5 个。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "COU-006",
+      "folder": "05_图形计数",
+      "type": "counting",
+      "type_cn": "图形计数",
+      "dimension": "专注力",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/05_图形计数/COU-006_stem.png",
+      "option_images": [
+        "图片测评题库/05_图形计数/COU-006_A.png",
+        "图片测评题库/05_图形计数/COU-006_B.png",
+        "图片测评题库/05_图形计数/COU-006_C.png",
+        "图片测评题库/05_图形计数/COU-006_D.png"
+      ],
+      "card_image": "图片测评题库/05_图形计数/COU-006_card.png",
+      "correct": "D",
+      "explanation": "图中「square」共 4 个。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SCH-001",
+      "folder": "06_数字观察",
+      "type": "schulte",
+      "type_cn": "数字观察",
+      "dimension": "数字观察",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/06_数字观察/SCH-001_stem.png",
+      "option_images": [
+        "图片测评题库/06_数字观察/SCH-001_A.png",
+        "图片测评题库/06_数字观察/SCH-001_B.png",
+        "图片测评题库/06_数字观察/SCH-001_C.png",
+        "图片测评题库/06_数字观察/SCH-001_D.png"
+      ],
+      "card_image": "图片测评题库/06_数字观察/SCH-001_card.png",
+      "correct": "C",
+      "explanation": "1 到 16 每个数字各出现一次，缺少的是 12。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SCH-002",
+      "folder": "06_数字观察",
+      "type": "schulte",
+      "type_cn": "数字观察",
+      "dimension": "数字观察",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/06_数字观察/SCH-002_stem.png",
+      "option_images": [
+        "图片测评题库/06_数字观察/SCH-002_A.png",
+        "图片测评题库/06_数字观察/SCH-002_B.png",
+        "图片测评题库/06_数字观察/SCH-002_C.png",
+        "图片测评题库/06_数字观察/SCH-002_D.png"
+      ],
+      "card_image": "图片测评题库/06_数字观察/SCH-002_card.png",
+      "correct": "A",
+      "explanation": "1 到 16 每个数字各出现一次，缺少的是 13。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SCH-003",
+      "folder": "06_数字观察",
+      "type": "schulte",
+      "type_cn": "数字观察",
+      "dimension": "数字观察",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/06_数字观察/SCH-003_stem.png",
+      "option_images": [
+        "图片测评题库/06_数字观察/SCH-003_A.png",
+        "图片测评题库/06_数字观察/SCH-003_B.png",
+        "图片测评题库/06_数字观察/SCH-003_C.png",
+        "图片测评题库/06_数字观察/SCH-003_D.png"
+      ],
+      "card_image": "图片测评题库/06_数字观察/SCH-003_card.png",
+      "correct": "B",
+      "explanation": "1 到 16 每个数字各出现一次，缺少的是 8。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SCH-004",
+      "folder": "06_数字观察",
+      "type": "schulte",
+      "type_cn": "数字观察",
+      "dimension": "数字观察",
+      "difficulty": 1,
+      "stem_image": "图片测评题库/06_数字观察/SCH-004_stem.png",
+      "option_images": [
+        "图片测评题库/06_数字观察/SCH-004_A.png",
+        "图片测评题库/06_数字观察/SCH-004_B.png",
+        "图片测评题库/06_数字观察/SCH-004_C.png",
+        "图片测评题库/06_数字观察/SCH-004_D.png"
+      ],
+      "card_image": "图片测评题库/06_数字观察/SCH-004_card.png",
+      "correct": "B",
+      "explanation": "1 到 16 每个数字各出现一次，缺少的是 13。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SCH-005",
+      "folder": "06_数字观察",
+      "type": "schulte",
+      "type_cn": "数字观察",
+      "dimension": "数字观察",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/06_数字观察/SCH-005_stem.png",
+      "option_images": [
+        "图片测评题库/06_数字观察/SCH-005_A.png",
+        "图片测评题库/06_数字观察/SCH-005_B.png",
+        "图片测评题库/06_数字观察/SCH-005_C.png",
+        "图片测评题库/06_数字观察/SCH-005_D.png"
+      ],
+      "card_image": "图片测评题库/06_数字观察/SCH-005_card.png",
+      "correct": "A",
+      "explanation": "1 到 16 每个数字各出现一次，缺少的是 5。",
+      "source": "自生成（版权自有，可商用）"
+    },
+    {
+      "id": "SCH-006",
+      "folder": "06_数字观察",
+      "type": "schulte",
+      "type_cn": "数字观察",
+      "dimension": "数字观察",
+      "difficulty": 2,
+      "stem_image": "图片测评题库/06_数字观察/SCH-006_stem.png",
+      "option_images": [
+        "图片测评题库/06_数字观察/SCH-006_A.png",
+        "图片测评题库/06_数字观察/SCH-006_B.png",
+        "图片测评题库/06_数字观察/SCH-006_C.png",
+        "图片测评题库/06_数字观察/SCH-006_D.png"
+      ],
+      "card_image": "图片测评题库/06_数字观察/SCH-006_card.png",
+      "correct": "A",
+      "explanation": "1 到 16 每个数字各出现一次，缺少的是 8。",
+      "source": "自生成（版权自有，可商用）"
+    }
+  ]
+}

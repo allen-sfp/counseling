@@ -8,6 +8,7 @@ import { SysUserIdentity } from '../entities/sys-user-identity.entity';
 import { SysUserRole } from '../entities/sys-user-role.entity';
 import { SysUser } from '../entities/sys-user.entity';
 import { seedScales } from './scale-seed';
+import { seedMiniappQuiz } from './miniapp-quiz-seed';
 import { seedSkus } from './sku-seed';
 import { DEMO_COUNSELOR_ID, seedDemoData } from './demo-seed';
 
@@ -95,6 +96,8 @@ async function main(): Promise<void> {
 
     // 量表种子（C1/P1）：按 code 幂等
     await seedScales(dataSource);
+    // 测试小程序题库（v1.4）：21 量表（含版权闸门/引导三段）+ 3 图片合辑 + 52 图片题
+    await seedMiniappQuiz(dataSource);
     await seedSkus(dataSource);
     // 演示业务数据：上架咨询师、服务、班级与内容（C 端联调用）
     await seedDemoData(dataSource, {
