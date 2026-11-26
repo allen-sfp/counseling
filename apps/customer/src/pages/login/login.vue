@@ -41,7 +41,8 @@ function goAfterLogin() {
     uni.reLaunch({ url: redirect.value });
     return;
   }
-  uni.switchTab({ url: '/pages/index/index' });
+  // 原生 tabBar 已移除，测试小程序首页为 T01
+  uni.reLaunch({ url: '/pages/quiz/t01' });
 }
 
 onLoad((options) => {

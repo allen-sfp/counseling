@@ -56,6 +56,16 @@ export function clearTokens(): void {
   uni.removeStorageSync(TOKENS_KEY);
 }
 
+/**
+ * 自动登录回调（由 quiz-auth 在启动时注册）。
+ * mock 环境下 token 失效时可静默重新登录并重放请求，避免打断用户流程。
+ * 用回调注入而非直接 import，规避 http <-> quiz-auth 循环依赖。
+ */
+let autoLogin: (() => Promise<boolean>) | null = null;
+export function setAutoLogin(fn: () => Promise<boolean>): void {
+  autoLogin = fn;
+}
+
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
 export interface RequestOptions {
@@ -73,7 +83,11 @@ interface RawResult<T> {
   body: ApiEnvelope<T> | null;
 }
 
-function send<T>(options: RequestOptions): Promise<RawResult<T>> {
+async function send<T>(options: RequestOptions): Promise<RawResult<T>> {
+  // 需要鉴权的请求：若本地无 token，先等待自动登录完成（避免预热未完成时 401）
+  if (options.auth !== false && !loadTokens() && autoLogin) {
+    await autoLogin();
+  }
   const tokens = loadTokens();
   const header: Record<string, string> = {};
   if (options.auth !== false && tokens) {
@@ -120,12 +134,17 @@ export async function request<T>(options: RequestOptions): Promise<T> {
     let result = await send<T>(options);
 
     if (result.statusCode === 401 && options.auth !== false) {
-      const refreshed = await refreshTokens();
-      if (refreshed) {
+      // 401 恢复策略：先刷新令牌；失败则在 mock 环境自动重新登录；都不行才跳登录页
+      let recovered = await refreshTokens();
+      if (!recovered && autoLogin) {
+        clearTokens();
+        recovered = await autoLogin();
+      }
+      if (recovered) {
         result = await send<T>(options);
       } else {
         clearTokens();
-        uni.reLaunch({ url: '/pages/login/login' });
+        uni.reLaunch({ url: '/pages/quiz/t01' });
         throw new ApiError(20001, '登录已过期，请重新登录');
       }
     }

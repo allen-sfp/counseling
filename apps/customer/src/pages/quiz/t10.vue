@@ -27,7 +27,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import { openScale } from '@/utils/quiz-nav';
+import { go, openScale } from '@/utils/quiz-nav';
 import { quizApi, type QuizItem } from '@/api/quiz';
 
 const scales = ref<QuizItem[]>([]);
