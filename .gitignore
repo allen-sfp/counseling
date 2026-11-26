@@ -21,3 +21,10 @@ Thumbs.db
 # 小程序/uni-app 产物
 apps/customer/dist/
 apps/customer/unpackage/
+apps/customer/project.config.json
+apps/customer/project.private.config.json
+
+# 原型解析中间产物（转换脚本 gen_*.py 保留入库）
+.tmp/*.json
+.tmp/*.html
+.tmp/*.css

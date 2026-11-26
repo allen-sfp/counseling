@@ -1,6 +1,246 @@
 {
   "pages": [
     {
+      "path": "pages/quiz/t01",
+      "style": {
+        "navigationBarTitleText": "首页·轻松测",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t02",
+      "style": {
+        "navigationBarTitleText": "分类",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t03",
+      "style": {
+        "navigationBarTitleText": "测试封面",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t04",
+      "style": {
+        "navigationBarTitleText": "答题·文字题",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t05",
+      "style": {
+        "navigationBarTitleText": "答题·图片题",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t06",
+      "style": {
+        "navigationBarTitleText": "趣味结果",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t07",
+      "style": {
+        "navigationBarTitleText": "专业报告",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t08",
+      "style": {
+        "navigationBarTitleText": "分享海报",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t09",
+      "style": {
+        "navigationBarTitleText": "完整报告解锁",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t10",
+      "style": {
+        "navigationBarTitleText": "专业测",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t11",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t12",
+      "style": {
+        "navigationBarTitleText": "咨询师",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t13",
+      "style": {
+        "navigationBarTitleText": "咨询详情",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t14",
+      "style": {
+        "navigationBarTitleText": "预约成功",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t15",
+      "style": {
+        "navigationBarTitleText": "风险提示",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t16",
+      "style": {
+        "navigationBarTitleText": "消息",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t17",
+      "style": {
+        "navigationBarTitleText": "关于与合规",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t18",
+      "style": {
+        "navigationBarTitleText": "搜索",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t19",
+      "style": {
+        "navigationBarTitleText": "看视频解锁",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t20",
+      "style": {
+        "navigationBarTitleText": "免费额度",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t22",
+      "style": {
+        "navigationBarTitleText": "支付说明",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t23",
+      "style": {
+        "navigationBarTitleText": "风险题触发",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t24",
+      "style": {
+        "navigationBarTitleText": "确认订单",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t25",
+      "style": {
+        "navigationBarTitleText": "收银台",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t26",
+      "style": {
+        "navigationBarTitleText": "支付中",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t27",
+      "style": {
+        "navigationBarTitleText": "支付成功",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t28",
+      "style": {
+        "navigationBarTitleText": "完整报告",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t29",
+      "style": {
+        "navigationBarTitleText": "支付失败",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t30",
+      "style": {
+        "navigationBarTitleText": "专业量表引导",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t31",
+      "style": {
+        "navigationBarTitleText": "专业答题",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
       "path": "pages/index/index",
       "style": {
         "navigationBarTitleText": "拾光心理",
@@ -204,22 +444,10 @@
       }
     }
   ],
-  "tabBar": {
-    "color": "#8A9490",
-    "selectedColor": "#34C3A2",
-    "backgroundColor": "#FFFFFF",
-    "borderStyle": "white",
-    "list": [
-      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "static/tabbar/home.png", "selectedIconPath": "static/tabbar/home-active.png" },
-      { "pagePath": "pages/learning/index", "text": "学习中心", "iconPath": "static/tabbar/learn.png", "selectedIconPath": "static/tabbar/learn-active.png" },
-      { "pagePath": "pages/message/index", "text": "消息", "iconPath": "static/tabbar/msg.png", "selectedIconPath": "static/tabbar/msg-active.png" },
-      { "pagePath": "pages/mine/mine", "text": "我的", "iconPath": "static/tabbar/mine.png", "selectedIconPath": "static/tabbar/mine-active.png" }
-    ]
-  },
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "拾光心理",
-    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarBackgroundColor": "#F6F2EC",
     "backgroundColor": "#F6F7F9"
   }
 }

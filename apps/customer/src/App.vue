@@ -1,12 +1,13 @@
-<style src="./styles/quiz.css"></style>
+<style src="./styles/proto.css"></style>
 
 <script setup lang="ts">
 import { onLaunch, onShow } from '@dcloudio/uni-app';
 import { refreshMessageBadge } from './utils/badge';
+import { warmupLogin } from './utils/quiz-auth';
 
 onLaunch(() => {
-  // 启动时可在此恢复会话（C 端以微信登录 + 手机号绑定为主）
-  console.log('[seeksoul-customer] launched');
+  // 启动即预热 mock 登录（WX_MOCK=true，无需真实授权码），确保测评 API 有 token
+  warmupLogin();
 });
 
 onShow(() => {
@@ -17,12 +18,12 @@ onShow(() => {
 
 <style>
 page {
-  background: #f6f7f9;
-  color: #22302c;
+  background: #f6f2ec;
+  color: #3a3531;
   font-family:
     -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-size: 28rpx;
-  line-height: 1.55;
+  font-size: 26rpx;
+  line-height: 1.5;
 }
 
 view,
@@ -31,23 +32,7 @@ button {
   box-sizing: border-box;
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, #48d6b6, #2fb99b);
-  color: #fff;
-  border-radius: 24rpx;
-  font-weight: 600;
-  box-shadow: 0 10rpx 28rpx rgba(52, 195, 162, 0.28);
-}
-
-.btn-primary::after {
+button::after {
   border: none;
-}
-
-.card {
-  background: #fff;
-  border-radius: 24rpx;
-  padding: 30rpx;
-  box-shadow: 0 6rpx 20rpx rgba(31, 76, 66, 0.05);
-  margin-bottom: 24rpx;
 }
 </style>

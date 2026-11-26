@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="6HUaUqii80mo3WBNQknQ7C">
+<head data-page-node-id="Hd5KsCmmuFbt1r7A6GkI9L">
+<meta charset="UTF-8" data-page-node-id="UOXFyI4Xqos2KHrQj5blnK">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="jYmg2wnJPBQiMQ9DoPMN2v">
+<title>拾光心理测试小程序 · 产品原型 v1.4</title>
+<style>
+:root{
+  --brand:#D98657; --brand-deep:#C26F42; --brand-soft:#F8EDE3; --brand-tint:#FDF4EC;
+  --sage:#6E9083; --sage-deep:#4F7367; --sage-soft:#EAF2EE;
+  --bg:#F6F2EC; --card:#FFFFFF; --ink:#3A3531; --ink2:#807870; --ink3:#A9A19A;
+  --line:#ECE5DC; --alert:#C15749; --alert-soft:#FBEAE7; --gold:#E4B46A;
+  --purple:#8E86B8; --purple-soft:#EFECF7;
+  --shadow:0 8px 30px rgba(90,70,50,.10); --shadow-s:0 2px 10px rgba(90,70,50,.06);
+  --r:16px; --r-s:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#EDE7DF;color:var(--ink);font-size:13px;line-height:1.5}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* 左侧导航 */
+.sidebar{width:250px;flex:0 0 250px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.brand{padding:22px 20px 18px;border-bottom:1px solid var(--line)}
+.brand-logo{display:flex;align-items:center;gap:10px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--gold));display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;box-shadow:0 4px 12px rgba(217,134,87,.3)}
+.brand-name{font-size:16px;font-weight:700}
+.brand-en{font-size:10px;color:var(--ink3);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.brand-ver{margin-top:10px;font-size:10px;color:var(--ink3)}
+.nav-list{flex:1;overflow-y:auto;padding:12px 12px 30px}
+.nav-group{font-size:10px;color:var(--ink3);letter-spacing:1px;padding:12px 8px 6px;font-weight:700}
+.nav-item{padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink2);font-size:12px;display:flex;align-items:center;gap:8px;transition:.12s;margin-bottom:2px}
+.nav-item:hover{background:var(--brand-tint);color:var(--brand-deep)}
+.nav-item.active{background:var(--brand-soft);color:var(--brand-deep);font-weight:700}
+.nav-item .ic{width:18px;text-align:center;font-size:14px}
+.side-foot{padding:12px 18px;border-top:1px solid var(--line);font-size:10px;color:var(--ink3);line-height:1.7}
+
+/* 画布 */
+.stage{flex:1;overflow:auto;background:radial-gradient(circle at 30% 10%,#F7F1E9,#E9E1D7);padding:22px 30px 60px}
+.stage-head{max-width:1200px;margin:0 auto 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stage-title{font-size:16px;font-weight:700}
+.stage-desc{font-size:11px;color:var(--ink2)}
+.stage-badge{font-size:10px;padding:3px 9px;border-radius:20px;background:var(--sage-soft);color:var(--sage-deep);font-weight:700}
+.canvas{max-width:1200px;margin:0 auto;display:flex;gap:26px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+
+/* 手机框架 */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.phone-lab{font-size:11px;color:var(--ink2);font-weight:700;background:#fff;padding:4px 12px;border-radius:20px;border:1px solid var(--line)}
+.phone{width:360px;flex:0 0 360px;background:#2B2724;border-radius:44px;padding:9px;box-shadow:0 20px 50px rgba(60,45,32,.26);position:relative}
+.phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:140px;height:24px;background:#2B2724;border-radius:0 0 14px 14px;z-index:5}
+.screen{width:100%;height:720px;background:var(--bg);border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.statusbar{height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:700;z-index:4}
+.statusbar .sb-r{display:flex;gap:4px;align-items:center;font-size:11px}
+.screen-scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.screen-scroll::-webkit-scrollbar{display:none}
+.tabbar{height:58px;flex:0 0 58px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding-bottom:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--ink3);cursor:pointer;width:25%}
+.tab .ico{font-size:18px;line-height:1}
+.tab.active{color:var(--brand);font-weight:700}
+.home-ind{height:4px;width:110px;background:#333;border-radius:4px;margin:5px auto 0;opacity:.25}
+
+/* 通用 */
+.pg{padding:2px 16px 20px}
+.hd{display:flex;align-items:center;gap:10px;padding:6px 0 12px}
+.hd-back{font-size:20px;color:var(--ink2);cursor:pointer;line-height:1}
+.hd-title{font-size:16px;font-weight:700}
+.hd-sub{font-size:11px;color:var(--ink3);margin-left:auto}
+.card{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--shadow-s);margin-bottom:12px}
+.muted{color:var(--ink2);font-size:11px}
+.tiny{color:var(--ink3);font-size:10px}
+.bold{font-weight:700}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;text-align:center;transition:.15s}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 4px 12px rgba(217,134,87,.3)}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-sage{background:var(--sage);color:#fff}
+.btn-ghost{background:#fff;color:var(--brand-deep);border:1.5px solid var(--brand)}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.pill-brand{background:var(--brand-soft);color:var(--brand-deep)}
+.pill-sage{background:var(--sage-soft);color:var(--sage-deep)}
+.pill-gold{background:#FCF3E2;color:#A67C2E}
+
+/* 首页 */
+.searchbar{background:#fff;border-radius:12px;padding:10px 14px;color:var(--ink3);font-size:12px;display:flex;align-items:center;gap:8px;margin-bottom:12px;box-shadow:var(--shadow-s)}
+.dual-tabs{display:flex;background:#fff;border-radius:14px;padding:4px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.dual-tab{flex:1;text-align:center;padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink2);transition:.15s}
+.dual-tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 3px 8px rgba(217,134,87,.28)}
+.sec-title{font-size:14px;font-weight:700;margin:16px 0 10px;display:flex;align-items:center;gap:6px}
+.sec-title .bar{width:3px;height:14px;background:var(--brand);border-radius:2px}
+.sec-more{font-size:11px;color:var(--ink3);margin-left:auto;cursor:pointer}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.hscroll::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 132px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-s);cursor:pointer;transition:.15s}
+.tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.tcover{height:92px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;position:relative}
+.tcover .tag{position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:var(--brand-deep);font-size:9px;padding:2px 7px;border-radius:10px;font-weight:700}
+.tbody{padding:9px 10px}
+.tname{font-size:12px;font-weight:700;line-height:1.35;height:32px;overflow:hidden}
+.tmeta{font-size:10px;color:var(--ink3);margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.listcard{background:#fff;border-radius:13px;padding:12px;box-shadow:var(--shadow-s);display:flex;gap:10px;align-items:center;cursor:pointer;margin-bottom:9px}
+.listcover{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;flex:0 0 48px}
+.cta-strip{background:linear-gradient(135deg,var(--sage),var(--sage-deep));color:#fff;border-radius:14px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;margin:14px 0;cursor:pointer}
+.cta-strip .t1{font-size:13px;font-weight:700}
+.cta-strip .t2{font-size:10px;opacity:.85;margin-top:2px}
+
+/* 首页增强 v1.1 */
+.greeting{padding:4px 2px 12px}
+.greeting .g1{font-size:17px;font-weight:700}
+.greeting .g2{font-size:11px;color:var(--ink2);margin-top:2px}
+.hero{position:relative;border-radius:18px;overflow:hidden;padding:18px 16px 16px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;margin-bottom:12px}
+.hero .hglow{position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.28),transparent 55%)}
+.hero .htag{position:absolute;top:12px;left:14px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px}
+.hero .hemoji{position:absolute;top:14px;right:18px;font-size:58px;opacity:.92;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+.hero .htitle{font-size:21px;font-weight:700;position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hero .hdesc{font-size:11px;opacity:.95;margin-top:4px;position:relative;z-index:2}
+.hero .hbtn{display:inline-block;margin-top:10px;background:#fff;color:var(--brand-deep);font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;position:relative;z-index:2;width:max-content}
+.quota-pill{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FCF3E2,#FBE9CC);border:1px solid #F0DDB4;border-radius:12px;padding:9px 12px;margin-bottom:14px;cursor:pointer}
+.quota-pill .qic{font-size:18px}
+.quota-pill .qt{font-size:11px;color:#8A6626;font-weight:700;line-height:1.4}
+.quota-pill .qt small{display:block;font-size:9px;color:#A5854E;font-weight:400;margin-top:1px}
+.quota-pill .qn{margin-left:auto;font-size:15px;font-weight:700;color:#A67C2E}
+.quota-pill .qn small{font-size:10px}
+.kingkong{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;background:#fff;border-radius:14px;padding:14px 6px;box-shadow:var(--shadow-s);margin-bottom:4px}
+.kk{text-align:center;cursor:pointer}
+.kk .kkic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 5px}
+.kk .kklb{font-size:10px;color:var(--ink2)}
+.rank-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 11px;margin-bottom:8px;box-shadow:var(--shadow-s);cursor:pointer}
+.rank-no{font-size:15px;font-weight:800;width:20px;text-align:center;color:var(--ink3);font-style:italic}
+.rank-row:nth-child(1) .rank-no{color:#E4A93C}
+.rank-row:nth-child(2) .rank-no{color:#9AA4AE}
+.rank-row:nth-child(3) .rank-no{color:#C99163}
+.rank-cover{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex:0 0 42px}
+.rank-info{flex:1;min-width:0}
+.rank-info .rn{font-size:12px;font-weight:700}
+.rank-info .rm{font-size:10px;color:var(--ink3);margin-top:3px}
+.rank-hot{font-size:9px;color:var(--alert);background:var(--alert-soft);padding:2px 6px;border-radius:8px;white-space:nowrap}
+.notice-bar{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:var(--shadow-s);display:flex;align-items:center;gap:9px;margin-bottom:10px;cursor:pointer}
+.notice-bar .nb-ic{font-size:16px}
+.notice-bar .nb-tx{font-size:11px;color:var(--ink2);flex:1;line-height:1.4}
+.notice-bar .nb-tx b{color:var(--brand-deep)}
+.dot{position:absolute;top:-2px;right:-3px;width:7px;height:7px;background:var(--alert);border-radius:50%;border:1.5px solid #fff}
+.tab-ico{position:relative}
+
+/* 首页趣味化重做 v1.3 */
+.daily-draw{background:linear-gradient(120deg,#8E86B8,#A79DCB 55%,#C3A7D4);border-radius:16px;padding:14px 15px;color:#fff;display:flex;align-items:center;gap:12px;margin-bottom:12px;cursor:pointer;box-shadow:0 6px 18px rgba(142,134,184,.28);position:relative;overflow:hidden}
+.daily-draw:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10);right:-30px;top:-42px}
+.daily-draw .dd-ic{font-size:34px;flex:0 0 auto;position:relative;z-index:2}
+.daily-draw .dd-tx{flex:1;position:relative;z-index:2}
+.daily-draw .dd-t1{font-size:13px;font-weight:800}
+.daily-draw .dd-t2{font-size:10px;opacity:.92;margin-top:3px}
+.daily-draw .dd-btn{background:#fff;color:var(--purple);font-size:11px;font-weight:800;padding:7px 12px;border-radius:18px;white-space:nowrap;position:relative;z-index:2}
+.flow-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:var(--shadow-s);cursor:pointer;transition:.15s}
+.flow-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.flow-card .fc-cover{height:104px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.flow-card .fc-hot{position:absolute;top:8px;right:8px;background:rgba(193,87,73,.94);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px}
+.flow-card .fc-new{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.94);color:var(--brand-deep);font-size:9px;font-weight:800;padding:3px 8px;border-radius:10px}
+.flow-card .fc-body{padding:10px 11px 12px}
+.flow-card .fc-t{font-size:12px;font-weight:800;line-height:1.4;min-height:34px}
+.flow-card .fc-m{font-size:10px;color:var(--ink3);margin-top:6px}
+.flow-card .fc-m .fc-g{color:var(--brand-deep);font-weight:700}
+.combo-strip{background:var(--brand-tint);border:1px solid #F0DCC9;border-radius:14px;padding:12px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;margin-bottom:12px}
+.combo-strip .cs-emo{font-size:26px}
+.combo-strip .cs-tx{flex:1}
+.combo-strip .cs-t1{font-size:12px;font-weight:800;color:var(--brand-deep)}
+.combo-strip .cs-t2{font-size:10px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.combo-strip .cs-go{color:var(--brand-deep);font-weight:800;font-size:16px}
+
+/* 专业量表引导页 v1.4 */
+.gd-cover{height:118px;background:linear-gradient(135deg,#F0B892,#D98657);position:relative;margin:-2px -16px 0;border-radius:0 0 24px 24px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gd-cover .gd-cglow{position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.18);top:-62px;right:-42px}
+.gd-cover .gd-cemoji{font-size:60px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.16))}
+.gd-info{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:15px 16px;margin:-32px 8px 16px;position:relative;z-index:2}
+.gd-info .gd-name{font-size:18px;font-weight:800}
+.gd-info .gd-sub{font-size:11px;color:var(--ink3);margin-top:4px}
+.gd-info .gd-meta{display:flex;gap:16px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);flex-wrap:wrap}
+.gd-info .gd-meta span{font-size:10px;color:var(--ink2);display:flex;align-items:center;gap:5px}
+.gd-info .gd-meta i{width:7px;height:7px;border-radius:50%;background:var(--sage);display:inline-block}
+.gd-sec{background:#fff;border-radius:16px;box-shadow:var(--shadow-s);padding:16px 16px 18px;margin-bottom:12px}
+.gd-sec .gd-no{font-size:34px;font-weight:800;font-style:italic;text-align:center;color:var(--brand);line-height:1}
+.gd-sec .gd-h{font-size:12px;color:var(--ink3);text-align:center;letter-spacing:2px;margin:6px 0 14px}
+.gd-sec .gd-p{font-size:12px;color:var(--ink2);line-height:1.9;margin-bottom:10px}
+.gd-sec .gd-p:last-child{margin-bottom:0}
+.gd-sec .gd-p b{color:var(--brand-deep)}
+.gd-list{list-style:none;padding:0;margin:0}
+.gd-list li{font-size:12px;color:var(--ink2);line-height:1.7;padding:6px 0 6px 18px;position:relative}
+.gd-list li:before{content:"✓";position:absolute;left:0;color:var(--sage);font-weight:800}
+.gd-list li b{color:var(--brand-deep)}
+.gd-cta{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 72%,rgba(246,242,236,0));padding:12px 0 14px;margin-top:4px;z-index:3}
+
+/* 对照表 / 流程 / 额度 */
+.cmp{display:flex;flex-direction:column;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:12px}
+.cmp-head{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--bg);font-size:10px;font-weight:700;color:var(--ink3)}
+.cmp-head div{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp-head div:nth-child(2){color:var(--sage-deep)}
+.cmp-head div:nth-child(3){color:var(--brand-deep)}
+.cmp-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row div{padding:9px 6px;font-size:10px;line-height:1.5;text-align:center;color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.cmp-row div:first-child{font-weight:700;color:var(--ink);background:#FCFAF7;text-align:left;padding-left:11px}
+.cmp-row .yes{color:var(--sage-deep);font-weight:700}
+.cmp-row .no{color:var(--ink3)}
+.flow-step{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
+.flow-n{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.flow-c .ft{font-size:12px;font-weight:700}
+.flow-c .fd{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:3px}
+.quota-big{background:linear-gradient(135deg,var(--gold),#E4A93C);border-radius:16px;padding:18px;color:#fff;text-align:center;margin-bottom:12px}
+.quota-big .qbn{font-size:38px;font-weight:800;line-height:1}
+.quota-big .qbl{font-size:11px;opacity:.95;margin-top:4px}
+.quota-big .qbr{font-size:10px;opacity:.9;margin-top:10px;border-top:1px solid rgba(255,255,255,.35);padding-top:9px}
+.rule-line{display:flex;gap:9px;font-size:11px;color:var(--ink2);line-height:1.6;margin-bottom:9px}
+.rule-line .rl-dot{color:var(--brand);font-weight:700;flex:0 0 auto}
+.entry-note{font-size:10px;color:var(--ink3);background:var(--brand-tint);border-radius:8px;padding:7px 9px;line-height:1.5;margin-top:6px}
+
+/* 封面页 */
+.cover-hero{height:180px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.cover-hero .big{font-size:62px}
+.cover-hero .glow{position:absolute;width:200px;height:200px;background:rgba(255,255,255,.12);border-radius:50%;top:-60px;right:-50px}
+.cover-stats{display:flex;justify-content:space-around;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.cover-stat{text-align:center}
+.cover-stat .n{font-size:17px;font-weight:700;color:var(--brand-deep)}
+.cover-stat .l{font-size:10px;color:var(--ink3);margin-top:2px}
+
+/* 答题 */
+.progress-wrap{padding:6px 0 14px}
+.progress-top{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:6px}
+.progress-bar{height:6px;background:#EBE4DA;border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--gold));border-radius:6px;transition:.2s}
+.q-card{background:#fff;border-radius:16px;padding:18px 16px;box-shadow:var(--shadow-s);min-height:200px}
+.q-type{font-size:10px;color:var(--brand-deep);font-weight:700;background:var(--brand-soft);padding:3px 9px;border-radius:10px;display:inline-block;margin-bottom:12px}
+.q-text{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:18px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.12s;font-size:13px}
+.opt:hover{border-color:var(--brand);background:var(--brand-tint)}
+.opt .k{width:24px;height:24px;border-radius:50%;background:#F4EEE6;color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:0 0 24px}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft);font-weight:700}
+.opt.sel .k{background:var(--brand);color:#fff}
+.q-image{width:100%;height:150px;border-radius:12px;background:linear-gradient(135deg,#FDF9F3,#F0E8DC);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink3);margin-bottom:12px;border:1px dashed var(--line)}
+.opt-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt-img{border:2px solid var(--line);border-radius:11px;height:86px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--brand-deep);cursor:pointer;background:#fff;position:relative}
+.opt-img:hover{border-color:var(--brand)}
+.opt-img .lb{position:absolute;top:5px;left:6px;font-size:10px;font-weight:700;color:var(--ink3)}
+
+/* 结果 */
+.result-hero{background:linear-gradient(135deg,var(--brand),var(--brand-deep));border-radius:18px;padding:24px 18px;text-align:center;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.result-hero .glow{position:absolute;width:160px;height:160px;background:rgba(255,255,255,.1);border-radius:50%;top:-50px;left:-40px}
+.result-type{font-size:26px;font-weight:700;margin:6px 0}
+.result-en{font-size:11px;opacity:.8;letter-spacing:2px}
+.result-pct{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;margin-top:10px}
+.dim-row{margin-bottom:11px}
+.dim-row .l{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+.dim-track{height:8px;background:#EFE9E0;border-radius:8px;overflow:hidden}
+.dim-fill{height:100%;border-radius:8px}
+.hook{background:linear-gradient(135deg,var(--sage-soft),#F5FAF7);border:1px solid #D7E6DE;border-radius:13px;padding:13px;margin:14px 0;cursor:pointer}
+.hook .ht{font-size:12px;font-weight:700;color:var(--sage-deep);margin-bottom:4px}
+.hook .hd{font-size:11px;color:var(--ink2);line-height:1.5;margin-bottom:8px}
+.disclaimer{font-size:10px;color:var(--ink3);text-align:center;padding:10px 6px;line-height:1.6}
+
+/* 海报 */
+.poster{width:280px;margin:0 auto 14px;background:linear-gradient(160deg,#FDF4EC,#F6E8DC);border-radius:18px;padding:20px;text-align:center;box-shadow:var(--shadow);border:1px solid #EBD9C9}
+.poster-brand{font-size:11px;color:var(--brand-deep);font-weight:700;letter-spacing:1px}
+.poster-type{font-size:24px;font-weight:700;color:var(--ink);margin:12px 0 6px}
+.poster-desc{font-size:11px;color:var(--ink2);line-height:1.6}
+.poster-qr{width:76px;height:76px;background:#fff;border-radius:10px;margin:14px auto 6px;display:flex;align-items:center;justify-content:center;font-size:40px;border:1px solid var(--line)}
+.poster-foot{font-size:10px;color:var(--ink3)}
+
+/* 付费 */
+.price-card{background:#fff;border-radius:14px;padding:14px;border:2px solid var(--line);margin-bottom:11px;cursor:pointer;position:relative}
+.price-card.hot{border-color:var(--brand);background:var(--brand-tint)}
+.price-card .badge{position:absolute;top:-8px;right:10px;background:var(--brand);color:#fff;font-size:9px;padding:2px 8px;border-radius:10px}
+.price-n{font-size:22px;font-weight:700;color:var(--brand-deep)}
+.price-n small{font-size:12px}
+.benefit{font-size:11px;color:var(--ink2);margin-top:6px;line-height:1.8}
+
+/* 专业 */
+.scale-card{background:#fff;border-radius:13px;padding:13px;box-shadow:var(--shadow-s);margin-bottom:10px;cursor:pointer}
+.scale-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.scale-name{font-size:13px;font-weight:700}
+.scale-desc{font-size:11px;color:var(--ink2);line-height:1.5}
+.scale-meta{display:flex;gap:8px;margin-top:8px}
+.info-box{background:var(--sage-soft);border-radius:12px;padding:12px;font-size:11px;color:var(--sage-deep);line-height:1.6;margin-bottom:12px}
+
+/* 咨询师 */
+.counselor{background:#fff;border-radius:13px;padding:13px;display:flex;gap:12px;box-shadow:var(--shadow-s);margin-bottom:10px;cursor:pointer}
+.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--brand-soft),var(--sage-soft));display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 56px}
+.c-name{font-size:13px;font-weight:700}
+.c-title{font-size:10px;color:var(--brand-deep);margin:2px 0 5px}
+.c-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.c-tag{font-size:9px;background:#F5F1EB;color:var(--ink2);padding:2px 6px;border-radius:8px}
+
+/* 风险提示 */
+.risk-alert{background:var(--alert-soft);border:1px solid #EFC9C3;border-radius:14px;padding:16px;margin-bottom:12px}
+.risk-alert .rt{font-size:14px;font-weight:700;color:var(--alert);margin-bottom:8px}
+.risk-alert .rd{font-size:11px;color:var(--ink2);line-height:1.7}
+
+/* 我的 */
+.me-head{background:linear-gradient(135deg,var(--brand),var(--brand-deep));border-radius:18px;padding:20px;color:#fff;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.me-avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:28px}
+.me-name{font-size:16px;font-weight:700}
+.me-sub{font-size:11px;opacity:.85;margin-top:3px}
+.me-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.me-cell{background:#fff;border-radius:12px;padding:12px 4px;text-align:center;box-shadow:var(--shadow-s);cursor:pointer}
+.me-cell .ic{font-size:20px}
+.me-cell .lb{font-size:10px;color:var(--ink2);margin-top:4px}
+.record{background:#fff;border-radius:12px;padding:12px;margin-bottom:9px;box-shadow:var(--shadow-s)}
+.record .rn{font-size:12px;font-weight:700}
+.record .rm{font-size:10px;color:var(--ink3);margin-top:4px}
+
+/* 微信支付 v1.2 */
+.paypwd{display:flex;gap:8px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 0;letter-spacing:6px;font-size:22px;color:var(--ink)}
+.spinner{width:46px;height:46px;margin:0 auto;border:4px solid var(--brand-soft);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ok-circle{width:64px;height:64px;border-radius:50%;background:var(--sage);color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 4px 14px rgba(110,144,131,.35)}
+/* Toast */
+.toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%) translateY(10px);background:rgba(58,53,49,.92);color:#fff;padding:9px 16px;border-radius:20px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+</style>
+</head>
+<body data-page-node-id="60sDu9jRL1DcyqxvWFdKPf">
+<div class="app" data-page-node-id="gy0gF5CDa3R0SLN7BJ5l1B">
+<aside class="sidebar" data-page-node-id="iYpTSWSWcgekqGgdKwoeTA">
+  <div class="brand" data-page-node-id="ubNzCVc8Z8SmvW2D4NdHJb">
+    <div class="brand-logo" data-page-node-id="M9Z4VPwmvH9ygIQCQfjHMp"><div class="brand-mark" data-page-node-id="4jC5AusEO9X87yTvkT49hb">拾</div><div data-page-node-id="rWvR0Q5IzMFEpwPFawPE0t"><div class="brand-name" data-page-node-id="Z0VSH3ANZYNY7d4IqCb2Xh">拾光心理测试</div><div class="brand-en" data-page-node-id="cLXFKCuMO419Jfer4iEzAN">Seeksoul Quiz</div></div></div>
+    <div class="brand-ver" data-page-node-id="d39AuZ5P61qMTDksgQAFZT">产品原型 v1.4 · 2026-11-25<br data-page-node-id="ZbmP6PBrVkl08bEc1bmy11">独立命名（暂定）· 双轨结构 · 新增专业量表引导页</div>
+  </div>
+  <div class="nav-list" id="navList" data-page-node-id="vfvGNcKn9YV3O3EYnbU56n"><div class="nav-group" data-page-node-id="913CCUx1bWQoGSWJRp91yM">核心流程</div><div class="nav-item active" data-id="T01" onclick="go('T01')" data-page-node-id="pWtPNsZC9dEfk3tjRc1Cgp"><span class="ic" data-page-node-id="2C03d8e8BLsyp7wwmqPWU6">◦</span>T01 首页·测试广场</div><div class="nav-item " data-id="T02" onclick="go('T02')" data-page-node-id="AjBLTj21YIaGlkbO5R5Sei"><span class="ic" data-page-node-id="QHkVLrFenTSAEaT3YHL0t0">◦</span>T02 分类页</div><div class="nav-item " data-id="T03" onclick="go('T03')" data-page-node-id="BiTK0VLXAjKxIvAm6M6eS9"><span class="ic" data-page-node-id="wSC0POEU55ukb2k7Xu4daI">◦</span>T03 测试封面页</div><div class="nav-item " data-id="T04" onclick="go('T04')" data-page-node-id="XCFCvzvIlwDAlOhGNiFyFX"><span class="ic" data-page-node-id="Z8OJHhuun9z6HIF0zGbtXG">◦</span>T04 答题页·文字题</div><div class="nav-item " data-id="T05" onclick="go('T05')" data-page-node-id="JIvOHKW4avAAh14OSvJ2Lq"><span class="ic" data-page-node-id="sdcPchUrcID7pi8MUNIn5k">◦</span>T05 答题页·图片题</div><div class="nav-item " data-id="T06" onclick="go('T06')" data-page-node-id="utp8MBzsNnPf1Yw0pV6gHp"><span class="ic" data-page-node-id="uSzXQtNCRkKk9ndE3apBdX">◦</span>T06 结果页·趣味精简</div><div class="nav-item " data-id="T07" onclick="go('T07')" data-page-node-id="F5rpZH8HjLbfoeQJN8CGg3"><span class="ic" data-page-node-id="bkPDImD1Hq8gD2hG6FWODh">◦</span>T07 结果页·专业报告（免费部分）</div><div class="nav-item " data-id="T08" onclick="go('T08')" data-page-node-id="AKMWkxKEiDGf5gcoOPyTrs"><span class="ic" data-page-node-id="2MKeH9B3F57J1zod8fZCDy">◦</span>T08 海报生成页</div><div class="nav-item " data-id="T09" onclick="go('T09')" data-page-node-id="r05oULWQlTN8xIRdzB0ZcS"><span class="ic" data-page-node-id="3gfgHATMjOyGTBXk03BMWI">◦</span>T09 完整报告解锁</div><div class="nav-item " data-id="T18" onclick="go('T18')" data-page-node-id="R54Lcd8DSAHHS0PCRrWrVC"><span class="ic" data-page-node-id="okwhEOnrkmpVC1TagkOZeu">◦</span>T18 搜索页</div><div class="nav-item " data-id="T19" onclick="go('T19')" data-page-node-id="olXImPoZ7LTDt5ber3gNKg"><span class="ic" data-page-node-id="RgFJrmhNUjAU1DZWOESDlh">◦</span>T19 激励视频解锁·广告</div><div class="nav-item " data-id="T20" onclick="go('T20')" data-page-node-id="sRJlLmYmRgSfHYynZ4HlTp"><span class="ic" data-page-node-id="4JKAqHlcPpMeFDXrNKdzrE">◦</span>T20 免费额度规则</div><div class="nav-item " data-id="T22" onclick="go('T22')" data-page-node-id="BpstS7HZQyT1WPYuQEfkXc"><span class="ic" data-page-node-id="xOgiPZ1ZVao5c11hrtLPow">◦</span>T22 支付与安全说明</div><div class="nav-group" data-page-node-id="hFgSc2qBcpEKPvMMBYDESw">专业转化</div><div class="nav-item " data-id="T10" onclick="go('T10')" data-page-node-id="ZO9BORn0zJ63EH6pxtomXC"><span class="ic" data-page-node-id="Q26ZaN85yRjDGST0npuc5g">◦</span>T10 专业测专区</div><div class="nav-item " data-id="T30" onclick="go('T30')" data-page-node-id="V3w0b2hGHqanCDxzsBTSIj"><span class="ic" data-page-node-id="Lhb3sM0aCqb5Vo0GTZNmjs">◦</span>T30 专业量表引导页</div><div class="nav-item " data-id="T31" onclick="go('T31')" data-page-node-id="hFfM72j1PKXohsg7TjOy66"><span class="ic" data-page-node-id="98T9MKLJvovOUxIG0Ti4Z3">◦</span>T31 专业量表答题页</div><div class="nav-item " data-id="T12" onclick="go('T12')" data-page-node-id="miPxlatzHogV8nmBqLRUnI"><span class="ic" data-page-node-id="No4m603Esj8SlFBNhS9AzF">◦</span>T12 咨询师列表</div><div class="nav-item " data-id="T13" onclick="go('T13')" data-page-node-id="ULGbq9Jvn9E7i16CvwzNCd"><span class="ic" data-page-node-id="zaokhHi1epO71eLsqJWghY">◦</span>T13 咨询详情/预约</div><div class="nav-item " data-id="T14" onclick="go('T14')" data-page-node-id="4nF9b5mJkcB5qnmWZVWtuZ"><span class="ic" data-page-node-id="L7FgYxE7wNkVT5IMX5A1vP">◦</span>T14 预约成功页</div><div class="nav-group" data-page-node-id="KMAKHLFrHdaxYXq0DQ1AYo">用户中心</div><div class="nav-item " data-id="T11" onclick="go('T11')" data-page-node-id="G7cUFg0h8QEtg4w2uQONkz"><span class="ic" data-page-node-id="MN85WPIIRUWAEXIiEjEPka">◦</span>T11 我的（含测评记录）</div><div class="nav-item " data-id="T16" onclick="go('T16')" data-page-node-id="pDEFKa77vuJQBs5JTJ0DUM"><span class="ic" data-page-node-id="HLSad8gOEvVFBvdGW60Six">◦</span>T16 消息中心</div><div class="nav-group" data-page-node-id="34H34j96j6l4pLdjKsUHz3">合规边界</div><div class="nav-item " data-id="T15" onclick="go('T15')" data-page-node-id="U5BWz6bJwi2Lf3OQkfgkhB"><span class="ic" data-page-node-id="EXFgZLBSGyYtWBKJwT7t3L">◦</span>T15 高风险硬中断（规则触发）</div><div class="nav-item " data-id="T17" onclick="go('T17')" data-page-node-id="v0NhAy86VVRQlgkfXPf5yb"><span class="ic" data-page-node-id="q8SwWhioGNqpMQF0rvvjN4">◦</span>T17 关于与合规页</div><div class="nav-item " data-id="T23" onclick="go('T23')" data-page-node-id="f5wSHV3EQFPCKiCbFVtbNR"><span class="ic" data-page-node-id="BIlzLMTt9QgpizCUzpoLsW">◦</span>T23 专业答题·风险题触发</div><div class="nav-group" data-page-node-id="RXl3NKhEprxSiC8BDQEmRd">微信支付</div><div class="nav-item " data-id="T24" onclick="go('T24')" data-page-node-id="qSlzi0HIidXFE94L3XQoiN"><span class="ic" data-page-node-id="8TpwGNRGX3IS60DGW81Nt6">◦</span>T24 微信支付·确认订单</div><div class="nav-item " data-id="T25" onclick="go('T25')" data-page-node-id="duhI4A1sFFy7yc6QCRuxXB"><span class="ic" data-page-node-id="vpgrsbxTWlTIoV36UNE4ms">◦</span>T25 微信支付·收银台</div><div class="nav-item " data-id="T26" onclick="go('T26')" data-page-node-id="4U4tnIHvRyaNybbCyxInTH"><span class="ic" data-page-node-id="NmEej48c1mY5zgJT87Q5ho">◦</span>T26 支付处理中</div><div class="nav-item " data-id="T27" onclick="go('T27')" data-page-node-id="vsCWCyf13QWyXgQU5lRoBr"><span class="ic" data-page-node-id="ak7QD1QgXI5hyrclJJE65c">◦</span>T27 支付成功</div><div class="nav-item " data-id="T28" onclick="go('T28')" data-page-node-id="sTPhXHnSC2f475M722AveN"><span class="ic" data-page-node-id="hB1hGH9uzFsMvQ0VHlGMjc">◦</span>T28 已解锁完整报告</div><div class="nav-item " data-id="T29" onclick="go('T29')" data-page-node-id="EaOFA790W4LwRTGsP1FR5A"><span class="ic" data-page-node-id="6k1JVYwdbv45C50iCOiXj4">◦</span>T29 支付失败</div></div>
+  <div class="side-foot" data-page-node-id="fVl6ybRMfTvAFAOAAKXB7f">点击左侧页面切换 · 点击手机内按钮体验流程<br data-page-node-id="iwWJoDuvV8l27FZpAT6Av3">v1.4：新增专业量表引导页（测评介绍/理论/须知），补专业答题链路</div>
+</aside>
+<main class="stage" data-page-node-id="rJFeMHQUw2KiBIhmAgnCzL">
+  <div class="stage-head" data-page-node-id="6LBxmkQe1EYmZrAXy7Cu6J">
+    <span class="stage-title" data-page-node-id="4K73DfskkRrXdBQXmyTpfZ">拾光心理测试小程序 · 核心页面流程</span>
+    <span class="stage-desc" data-page-node-id="2061NV6SFemEfrBWvfCMlg">作答免费 · 完整报告可额度解锁或微信支付买断 · 广告仅趣味层 · 高风险 G-23 硬中断</span>
+    <span class="stage-badge" data-page-node-id="IZBX6Rqvs3cmZw6jD9y9nP">30 页可点击原型</span>
+  </div>
+  <div class="canvas" id="canvas" data-page-node-id="pupHPZmPC5BzhfyWs32pEe"><div id="page-T01" class="" data-page-node-id="UuLFvgCXLXj0ZwRenQG9Fx"><div class="phone-wrap" data-page-node-id="D6h2QwQPpFEaCJZSrhTkkU"><div class="phone-lab" data-page-node-id="IN5konAjECdZBtl4kZvzUW">首页 · 轻松测</div>
+<div class="phone" data-page-node-id="1C4jjGAkDsT8hyAuqIDW4U"><div class="phone-notch" data-page-node-id="aDc8ePIQRbmpppPQyuIwTT"></div><div class="screen" data-page-node-id="OwOjj4cjychokN4VAUcLCs">
+<div class="statusbar" data-page-node-id="aH4fYlMdgwwG2FQtcZaIRB"><span data-page-node-id="30rk600mpcTTEYtMNTmBvK">9:41</span><span class="sb-r" data-page-node-id="RyP1zSsZ6TilHjj8B8LMrE">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="aURQkdTbh02MGYTi9qBpW8"><div class="pg" data-page-node-id="uODyThoGrKJG15v1HFly7b">
+<div class="greeting" data-page-node-id="a8W2FwrVKCUHyBw5ICa3vE"><div class="g1" data-page-node-id="33FKoGRqzW6XmmNg0ekvpb">你好，今天想认识自己多一点吗？🌿</div><div class="g2" data-page-node-id="QSboEhF2yHZA0g96c8x9dC">测一测、笑一笑，3 分钟给自己一点新发现</div></div>
+<div class="searchbar" onclick="go('T18')" data-page-node-id="3dSv5Dj0mzNOhS8y2Qj9nC">🔍 搜索测试（如 情绪 / 性格 / 焦虑）</div>
+<div class="dual-tabs" data-page-node-id="1HqL00w11V94miGpDQKFKJ"><div class="dual-tab active" onclick="go('T01')" data-page-node-id="Jd7j1wbjwdu8hDQNrck6HX">😊 轻松测</div><div class="dual-tab" onclick="go('T10')" data-page-node-id="Uwp2eFEeOmyQXVeiX5ByGA">📋 专业测</div></div>
+<div class="daily-draw" onclick="go('T03')" data-page-node-id="JFN4tUAPJOjulxQ2kBUlBZ"><div class="dd-ic" data-page-node-id="ZlpzPcBLVxJwSmeXjTRSGB">🎋</div><div class="dd-tx" data-page-node-id="odHl1G3M1306JMPtS6dIZV"><div class="dd-t1" data-page-node-id="aOoKwxlf6UQoKWGX3SHEPc">今日一签</div><div class="dd-t2" data-page-node-id="PMNIqS2ts6qnD6LFugoUho">每天一签，测测今天什么"人设"在等你 ✨</div></div><div class="dd-btn" data-page-node-id="ZBbeYC9BuVQVbvrwPhqHIm">抽一签 →</div></div>
+<div class="hero" style="background:linear-gradient(135deg,#E8A87C,#D98657)" onclick="go('T03')" data-page-node-id="9aqkPNyjvBSGA6IfRCqwue">
+<div class="hglow" data-page-node-id="PxFHazXCh5GE8FsqrAofsY"></div><div class="htag" data-page-node-id="hPVwJcVi2hvPUiysIxRofN">⭐ 本周主打</div><div class="hemoji" data-page-node-id="rQkcvv2MN3FCnP1Z4XL22Y">🌤️</div>
+<div class="htitle" data-page-node-id="TIXzhxtcEGyIGDlSd1HnK9">你的情绪天气图</div><div class="hdesc" data-page-node-id="52YD82UgAoDhZFOkiPTFIc">3 分钟 · 12.6 万人测过 · 完全免费</div><div class="hbtn" data-page-node-id="1BglVpatDQ8Msrrt8aER8E">立即测试 →</div></div>
+<div class="quota-pill" onclick="go('T20')" data-page-node-id="ScYuO69OWDqdj51UZgH7CA"><div class="qic" data-page-node-id="t5qyQ2G6NfRlELVSKLAy2L">🎁</div><div class="qt" data-page-node-id="p6kIlxY9ad8kTKV4P9ZONf">本周免费解读额度<small data-page-node-id="v0cbAw6kgAYzKAWM2Dtpvr">专业报告可用次数 · 点此了解</small></div><div class="qn" data-page-node-id="hTyKKL5dpLa5W1WZWpYP9C">2<small data-page-node-id="0SaLJ9HSyhIf1VFmZYHdbN">/3 次</small></div></div>
+<div class="sec-title" data-page-node-id="VCg93PXyQOqY2nCS0KZErT"><span class="bar" data-page-node-id="ljKKvkCETFuNcCjuxwKxIE"></span>🔥 大家都在测<span class="sec-more" onclick="go('T02')" data-page-node-id="HDJtywoy3EUG1t8TSiPQA8">换一批 ↻</span></div>
+<div class="grid2" data-page-node-id="pNvijr3yOtOh2pm5zXCj4n">
+<div class="flow-card" onclick="go('T03')" data-page-node-id="yXpKp9xg6M2Wj9Ja33dCmK"><div class="fc-cover" style="background:linear-gradient(135deg,#E8A87C,#D98657)" data-page-node-id="Ify04KE9TjmMzdodNVDs6A"><span class="fc-hot" data-page-node-id="gC7OwNvdwC14B2hDUbQWzL">爆</span>🎭</div><div class="fc-body" data-page-node-id="PpOBuC1otVT9OzYYnSeo9q"><div class="fc-t" data-page-node-id="HYDihINeLc2B7MiXE3PkBw">你的隐藏人格是哪一面？</div><div class="fc-m" data-page-node-id="b7gBN45BjQpCGPNilDcbcx"><span class="fc-g" data-page-node-id="WL0lVChgaNs7oNhB8lxZYS">8题 · 12.6万人在测</span></div></div></div>
+<div class="flow-card" onclick="go('T03')" data-page-node-id="FlxZg3nsSUuyJUblGCcqYr"><div class="fc-cover" style="background:linear-gradient(135deg,#A79DCB,#8E86B8)" data-page-node-id="h5LgIidunwRTINa3GrIhJr"><span class="fc-hot" data-page-node-id="NW3Z9UzViRJzMc88phmTw9">热</span>💞</div><div class="fc-body" data-page-node-id="4YWlC4p5EPbryW0y3DxeKi"><div class="fc-t" data-page-node-id="lh7XPmvrQahAwgEc7a2o3r">恋爱里，你是什么"危险类型"？</div><div class="fc-m" data-page-node-id="3mY1Ffzr0a2iJFKfksn0m5"><span class="fc-g" data-page-node-id="K1KgpHlFkFg11GzKKzBnZv">10题 · 9.8万人在测</span></div></div></div>
+<div class="flow-card" onclick="go('T03')" data-page-node-id="hFTBrQH1GK1A256MZ61AEP"><div class="fc-cover" style="background:linear-gradient(135deg,#8FB8A6,#6E9083)" data-page-node-id="sD4UYDsIybIHTxOiU4N8QZ"><span class="fc-new" data-page-node-id="eOTOhX4Pxe9kR85Wx0sY5e">新</span>🐾</div><div class="fc-body" data-page-node-id="rHQPlYHh9amZzb1pgHA4lG"><div class="fc-t" data-page-node-id="eyozg9Bmm9RCT9ZgKJG3gL">你身上藏着哪种动物性格？</div><div class="fc-m" data-page-node-id="IXWwFyLgI6Z8AcHoVgMfe8"><span class="fc-g" data-page-node-id="bhkyAV5IgBQDwpFbkI9mLO">9题 · 7.3万人在测</span></div></div></div>
+<div class="flow-card" onclick="go('T03')" data-page-node-id="ROVZyNnuxUFjqvnvTfFner"><div class="fc-cover" style="background:linear-gradient(135deg,#E4B46A,#D98657)" data-page-node-id="nEukrChp3U5T5XyQsLSzgF">🌈</div><div class="fc-body" data-page-node-id="6qIPYmuiGji6iy2gbGpEz4"><div class="fc-t" data-page-node-id="RixABrPD2EE5mFuiMD4PpX">测测你的"快乐能量"有几分？</div><div class="fc-m" data-page-node-id="6xSvm0D3GkkCfU8QVWBTOZ"><span class="fc-g" data-page-node-id="qrYMQw4F1isyemkT7o2BVB">8题 · 5.1万人在测</span></div></div></div>
+</div>
+<div class="combo-strip" onclick="go('T03')" data-page-node-id="DKWAeuYZOdOQp0aIHLSsVp"><div class="cs-emo" data-page-node-id="gzy3Tbf9mwDMvBDIJBFIBh">🎁</div><div class="cs-tx" data-page-node-id="I4qmvcCHlrMJ0Fx1GFCzD1"><div class="cs-t1" data-page-node-id="6ThHMnfshi9lHmIeu6LIXo">今日解压包 · 3 连测</div><div class="cs-t2" data-page-node-id="B2jKkCuV4yB94c8DnLneGB">人格 + 情绪 + 脑力，一次测个过瘾</div></div><div class="cs-go" data-page-node-id="q7NFUmVvN7fO1YCozUSzr6">›</div></div>
+<div class="sec-title" data-page-node-id="iP5XKuBhmQ7Z6GcHo4FYpB"><span class="bar" data-page-node-id="Ds45FtnvjyQ2FQaUWLATeu"></span>🧩 图片脑力测 <span class="pill pill-sage" data-page-node-id="BUgqJzFCWE0Z4Eyp9jVDBm">特色</span></div>
+<div class="hscroll" data-page-node-id="En5jiYlq7GdkK0urWcHlRF">
+<div class="tcard" onclick="go('T05')" data-page-node-id="szqJv3POkcr43ul1C45jDm"><div class="tcover" style="background:linear-gradient(135deg,#E4B46A,#D98657)" data-page-node-id="ta1tDPoF7kqRllmoa59LOa"><span class="tag" data-page-node-id="v9EbLbbrx35ODv05YAHUIM">图片题</span>🧩</div><div class="tbody" data-page-node-id="bABeROfyKVJQXlvgFpvUXh"><div class="tname" data-page-node-id="s35mQFvIHh0MXzVxJ8YCgJ">脑力闪光·3分钟挑战</div><div class="tmeta" data-page-node-id="9MQAzdJQUp0UAKFQmFv14B">12题 · 图片作答</div></div></div>
+<div class="tcard" onclick="go('T05')" data-page-node-id="9lYFG5twl0BpP5jQYX3WWc"><div class="tcover" style="background:linear-gradient(135deg,#6E9083,#4F7367)" data-page-node-id="Nb4asHucIogaDTwnJsTFdJ"><span class="tag" data-page-node-id="2p3l6gy2TD8IHcBWU06VUo">图片题</span>👁️</div><div class="tbody" data-page-node-id="Sd9ac8un0Om6DEsyLM0PkR"><div class="tname" data-page-node-id="ZF6ElPkV8xD35CKnfRFnF3">图形直觉测试</div><div class="tmeta" data-page-node-id="XNRJHtJzro9xHIjd7rn0wq">10题 · 凭直觉选</div></div></div>
+<div class="tcard" onclick="go('T05')" data-page-node-id="QidnJ1u1ghIUzvlQsKM8qo"><div class="tcover" style="background:linear-gradient(135deg,#D98C8C,#C26F7A)" data-page-node-id="AQwrCzYEa2JU3lNwTJpCGo"><span class="tag" data-page-node-id="RkzrZv10Dn483BbBuXCs06">图片题</span>🖼️</div><div class="tbody" data-page-node-id="4NEbNqB56XVt5X3iPOkYe7"><div class="tname" data-page-node-id="QQb8pZnzjrtp5cR9JHIjov">一眼看穿你的观察力</div><div class="tmeta" data-page-node-id="eDhkCy6POyx2hw7Da09Zwg">找不同 · 趣味</div></div></div>
+</div>
+<div class="sec-title" data-page-node-id="bELUg0t87eIKflgQnY4kMv"><span class="bar" data-page-node-id="K0L33mF9RwQ6fD8lESB1Un"></span>🏆 本周热门榜<span class="sec-more" onclick="go('T02')" data-page-node-id="tO3IoxGw02JbPZhgmoCPEm">全部 ›</span></div>
+<div class="rank-row" onclick="go('T03')" data-page-node-id="Efgxd8z5l5JOvahc9RGR52"><div class="rank-no" data-page-node-id="qtDRmNU7hNoQ5JiI2WcyzM">1</div><div class="rank-cover" style="background:linear-gradient(135deg,#E8A87C,#D98657)" data-page-node-id="qG8FoR7NCEH6Q2Gy5Cuwna">🌤️</div><div class="rank-info" data-page-node-id="HscAJeBLaXM3vgY7tsaDU5"><div class="rn" data-page-node-id="ef21BTbUiXWcDEkUMlkGIJ">你的情绪天气图</div><div class="rm" data-page-node-id="a18aLHEY5kRlrEBDs9aWcw">8题 · 12.6万人测过</div></div><span class="rank-hot" data-page-node-id="t3ofHhW6cXzYWcqnzqlpi1">热</span></div>
+<div class="rank-row" onclick="go('T03')" data-page-node-id="LvKvfuPZgh2jpXfZd3Bt62"><div class="rank-no" data-page-node-id="97krO7s0Y9IRbwE2yNBIDh">2</div><div class="rank-cover" style="background:linear-gradient(135deg,#A79DCB,#8E86B8)" data-page-node-id="4jPkgh2cAfynX2slpNq60k">💞</div><div class="rank-info" data-page-node-id="4P4R0ulv0p8phCjz2GryMu"><div class="rn" data-page-node-id="rPjRfiv2F9BkfCjiecm2Rw">恋爱危险类型测试</div><div class="rm" data-page-node-id="6MmcTahu3aDieeml4tXub3">10题 · 9.8万人测过</div></div><span class="rank-hot" data-page-node-id="US1nLzxoLGWHB8aXfZmUrQ">新</span></div>
+<div class="rank-row" onclick="go('T03')" data-page-node-id="yOkijye1Cp87AkXbR5hCcX"><div class="rank-no" data-page-node-id="2ebRLHurt26x65d6tLJHUn">3</div><div class="rank-cover" style="background:linear-gradient(135deg,#8FB8A6,#6E9083)" data-page-node-id="wtyfvQi6LBenfGxK2b70Zk">🌱</div><div class="rank-info" data-page-node-id="V5G9UtIErYaMSfzCHDpUZr"><div class="rn" data-page-node-id="7a3vXmXpkHMnkwm7lBfNKJ">你是哪种治愈系人格</div><div class="rm" data-page-node-id="Y8GyeD8JnB3gFS2jPd4eUW">10题 · 6.2万人测过</div></div></div>
+<div class="sec-title" data-page-node-id="pi9bx1Tco4vhGtjA21TVOd"><span class="bar" data-page-node-id="x5BLQnMdin4ZI4qgGgeg4A"></span>📋 专业测评 <span class="pill pill-brand" data-page-node-id="o4yzC46zFICEVUskVL9ktc">科学量表</span></div>
+<div class="notice-bar" onclick="go('T10')" data-page-node-id="8VV8gVS9LrKbcHQgASZJsX"><div class="nb-ic" data-page-node-id="gXDjYxkHnuoa2UP5OCBrnc">🔬</div><div class="nb-tx" data-page-node-id="L5RgnMieS05clQXGw5A3tG">专业量表<b data-page-node-id="ZHNHUdrV4s7BKOGpNAj7M6">作答免费</b>，完整报告可免费额度解锁或买断 · 了解详情</div><span style="color:var(--brand)" data-page-node-id="cHHUXyJoICVnhIZLpm1RGN">›</span></div>
+<div class="cta-strip" onclick="go('T12')" style="margin-top:4px" data-page-node-id="HNGDkcxXUHfenKz0p4t1BX"><div data-page-node-id="QNEJB9samoeERJuQWesuXk"><div class="t1" data-page-node-id="YHGQw5ToShG71th9XIGmeM">心里有事？找咨询师聊聊 →</div><div class="t2" data-page-node-id="ZjVm3kHr8b2n7BfNtE63Nk">持证咨询师 · 1对1倾听</div></div><div style="font-size:20px" data-page-node-id="E9pxbBQnqtUJam6eJykox8">→</div></div>
+<div class="disclaimer" data-page-node-id="xHvD2h6HivtCTR9dRMbvyy">趣味测试仅供娱乐 · 专业测评需结合临床访谈 · 不作诊断</div>
+</div></div>
+<div class="tabbar" data-page-node-id="cEyUgZxjyNguiHx72eXOtw"><div class="tab active" onclick="go('T01')" data-page-node-id="XvnYWU6nxCBZM4uR7TC8Cj"><span class="ico tab-ico" data-page-node-id="szrDJPNlqOFqGiYxowGPbs">🏠</span>首页</div><div class="tab " onclick="go('T02')" data-page-node-id="Jee7sVBTYKe2JpyApeOT7v"><span class="ico tab-ico" data-page-node-id="LUhUXApXnH24HAww6ffCEn">🧭</span>分类</div><div class="tab " onclick="go('T16')" data-page-node-id="dTMERPOHAx0QnWKePtZ61g"><span class="ico tab-ico" data-page-node-id="FMF2bIbEWUag5FGMT5hCk0">💬<span class="dot" data-page-node-id="Gm2VxrGIvmI7Zd8pSxFmFh"></span></span>消息</div><div class="tab " onclick="go('T11')" data-page-node-id="aJpe8Mg6uweDRrcO8VVnlC"><span class="ico tab-ico" data-page-node-id="TywNXbWhjBzk0b8A5q2P0R">👤</span>我的</div></div><div class="home-ind" data-page-node-id="9oIpTFAYIwR64u0vKbI6Io"></div>
+</div></div></div></div><div id="page-T02" class="hidden" data-page-node-id="tcQEcxTudYTThAa8H7uxWG"><div class="phone-wrap" data-page-node-id="k6PJBschIzqFqyCOL4247s"><div class="phone-lab" data-page-node-id="03GRspELPC8H3bNFkAhHoE">分类</div>
+<div class="phone" data-page-node-id="QeGs2ranM6upGa5YSGLvPg"><div class="phone-notch" data-page-node-id="IyAUQiVMQAJQO64CG11Fvf"></div><div class="screen" data-page-node-id="4bWM5GMSTboH0FN03oZfXQ">
+<div class="statusbar" data-page-node-id="hySc7UhrgAIsFCDTzBPRSJ"><span data-page-node-id="aApqbdNNr8g38S1KxN1elr">9:41</span><span class="sb-r" data-page-node-id="qXdTmfpRBr3S7wYrdAjK1X">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="c6gsbmWhEC43JpqOsONxZm"><div class="pg" data-page-node-id="BW7N1dSlUhQW547XBHWbVK"><div class="hd" data-page-node-id="lMeUWylMm3oS4P77rxxCH6"><div class="hd-title" data-page-node-id="HseA8fzhtxPNhg5Cf1tAVp">测试分类</div><div class="hd-sub" data-page-node-id="OF1CoE61hw0gchLmLWQzzp">共 8 类 · 每周上新</div></div>
+<div class="me-grid" data-page-node-id="vh7aX1M1DrfwK2kfyzd44p"><div class="me-cell" onclick="go('T03')" data-page-node-id="5UFzxENQrt65Gu5JIufiJW"><div class="ic" style="color:#E8A87C" data-page-node-id="EgnzDGGrvMSMJ0KRVaqgZH">🌤️</div><div class="lb" data-page-node-id="CTFe2poNF4Osf2gEwlDnOJ">情绪</div></div><div class="me-cell" onclick="go('T03')" data-page-node-id="j3Bm8B3xP1VBjFw0fuvwqS"><div class="ic" style="color:#8FB8A6" data-page-node-id="vhxfpM169kAU9B7VnVYgL1">🌱</div><div class="lb" data-page-node-id="uHH2HGJOOXCu6DMWuwqMck">性格</div></div><div class="me-cell" onclick="go('T03')" data-page-node-id="cD4EygqZCyfEWkaJAjch6B"><div class="ic" style="color:#D98C8C" data-page-node-id="unrGWmNyDlHfaBuaoaEGsx">💞</div><div class="lb" data-page-node-id="2xWkdyO9TGBwiruCSu0bpS">情感</div></div><div class="me-cell" onclick="go('T03')" data-page-node-id="HPXB0NBDfF5GaGunQmadPI"><div class="ic" style="color:#A79DCB" data-page-node-id="KXko3wlfp1KhOcyVmRc9UU">👥</div><div class="lb" data-page-node-id="DKDIckGHXUnbLrt9DMvSOB">社交</div></div><div class="me-cell" onclick="go('T03')" data-page-node-id="eZHPvEUMl34TKMNFTHHOD2"><div class="ic" style="color:#7FA8C4" data-page-node-id="juBdqE9dcRirZJVysBv5Ld">💼</div><div class="lb" data-page-node-id="TN5hZwVjVt7noaPRBqWQVP">职场</div></div><div class="me-cell" onclick="go('T03')" data-page-node-id="GqClKOEO3Dl9oBv9XuB4SJ"><div class="ic" style="color:#E4B46A" data-page-node-id="qRp5nEp1mCBUpqVSphbXtV">🎈</div><div class="lb" data-page-node-id="gKh3BVAGK5WOQKLVkwqulb">趣味</div></div><div class="me-cell" onclick="go('T03')" data-page-node-id="UuKS1LCUI8QuZzGRdz69B6"><div class="ic" style="color:#6E9083" data-page-node-id="iegYjSMHdT8DhNt2HjHtZ1">🧩</div><div class="lb" data-page-node-id="Ti3nPtgETsKuB6ydki2abB">图片脑力</div></div><div class="me-cell" onclick="go('T03')" data-page-node-id="ZgBf29bUaye7xX0f4XW1qj"><div class="ic" style="color:#B9A0C9" data-page-node-id="mq8nA2SJql8Mojqi6B1Ndt">⭐</div><div class="lb" data-page-node-id="QyeEnb07EKrfN8ACUKnPC4">星座</div></div></div>
+<div class="sec-title" data-page-node-id="ONHfV04hsi8uAgZgGQ9KPM"><span class="bar" data-page-node-id="CzWpcQ2WJWVYmZEBvChX9N"></span>情绪类热门</div>
+<div class="listcard" onclick="go('T03')" data-page-node-id="RGZjojL1rk06ipIAEUDUFM"><div class="listcover" style="background:#E8A87C" data-page-node-id="TqcxmkTzJmo644ljP7ImP3">🌤️</div><div data-page-node-id="vEMFSkywCipGlC2lzcQi2R"><div class="bold" style="font-size:12px" data-page-node-id="X6JqdLqiKScsdHgGsCet7F">你的情绪天气图</div><div class="tiny" data-page-node-id="B4HKXIKmf81bUPSL2cdkOA">8题 · 12万人测过</div></div><span style="margin-left:auto;color:var(--brand)" data-page-node-id="yGwzvRulNCeuYji0YE5jnA">›</span></div>
+<div class="listcard" onclick="go('T03')" data-page-node-id="pE4CjSbbIIy1ehqceo4XB5"><div class="listcover" style="background:#D98C8C" data-page-node-id="ZqEfCSDp3MD7ccA2ch5Jij">💗</div><div data-page-node-id="RyUFScoDe9UedC19dT0SIi"><div class="bold" style="font-size:12px" data-page-node-id="QBtn0XUCIUFZI8bMRaQdMu">测测你的情绪复原力</div><div class="tiny" data-page-node-id="YsMx8SApkiiBmQGqSvDEW6">9题 · 8万人测过</div></div><span style="margin-left:auto;color:var(--brand)" data-page-node-id="RSQrxw5e4X4tGfVDC9HXxx">›</span></div>
+<div class="info-box" data-page-node-id="VIrr6uoveE9Ce8aIRo6NdX">🔒 所有趣味测试免费 · 结果仅供自我探索娱乐</div>
+</div></div>
+<div class="tabbar" data-page-node-id="hni41B3EAFRLDr08fRs4rO"><div class="tab active" onclick="go('T01')" data-page-node-id="VTqHPeJGAzgds7YFoWIobD"><span class="ico tab-ico" data-page-node-id="6EELD8H5eVZ8ecQZ9ESd6Q">🏠</span>首页</div><div class="tab " onclick="go('T02')" data-page-node-id="wW57AmRmnuaWHcDIP62Vws"><span class="ico tab-ico" data-page-node-id="VVS5kcWGi9IR3e6zrHMFd5">🧭</span>分类</div><div class="tab " onclick="go('T16')" data-page-node-id="pNwgq7NFosJ9DTS3rvFiQD"><span class="ico tab-ico" data-page-node-id="m7BDzHOdOidBxbmAv3FgrF">💬<span class="dot" data-page-node-id="uxvB1VoarKJ1GBVk7r48Eq"></span></span>消息</div><div class="tab " onclick="go('T11')" data-page-node-id="hEYC9aaVE4WaYklRj6D7st"><span class="ico tab-ico" data-page-node-id="3VeYvnCO3gWzQafrZBXL4E">👤</span>我的</div></div><div class="home-ind" data-page-node-id="IpxcelgjQoBpBnUraK2hMl"></div>
+</div></div></div></div><div id="page-T03" class="hidden" data-page-node-id="jwKoxL8ZbnUwO8yqXgYCJ0"><div class="phone-wrap" data-page-node-id="7mXH8X6Wq9M63jnVkEq5wD"><div class="phone-lab" data-page-node-id="MWfHcuqhx6j5eAMZemlkZ6">测试封面</div>
+<div class="phone" data-page-node-id="RqERUgvBW4FZBGWxsMY0dl"><div class="phone-notch" data-page-node-id="vXGfB3iuS5c5Z2k15JVJ50"></div><div class="screen" data-page-node-id="On1OStRHTQg8BTnDx8JJPL">
+<div class="statusbar" data-page-node-id="xGcDTdbvvGb0xf1gMg1z9C"><span data-page-node-id="cqPHYZ90kGgVsfuVf5CUW5">9:41</span><span class="sb-r" data-page-node-id="PdBezYMjqGxbw2Lq0FY2nI">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="vCnbJ4YkSc8nK9Sh0iCVY4"><div class="pg" data-page-node-id="kD8nOpMPjk6aJF6YAd15Zi"><div class="hd" data-page-node-id="XDnmofxFo5n9UDIi9KKtrJ"><span class="hd-back" onclick="go('T01')" data-page-node-id="SSYFdcMW9e6LwevRshKoYd">‹</span><div class="hd-title" data-page-node-id="Xs78tkDKH1XcnAyzGuXIHf">测试详情</div><div class="hd-sub" data-page-node-id="375t17fB6MyqVIcAKcMIuY">😊 轻松测</div></div>
+<div class="cover-hero" style="background:linear-gradient(135deg,#E8A87C,#D98657)" data-page-node-id="bM6Y6YZIWZpak7sBlEpvtC"><div class="glow" data-page-node-id="2bStz7l2cU3oP9YAODpRza"></div><div class="big" data-page-node-id="5SZ86B0DBm2hsyrwFbJM8E">🌤️</div><div style="font-size:18px;font-weight:700;margin-top:6px" data-page-node-id="6VrN6V7mhhb4TuaAtjIjAF">你的情绪天气图</div><div style="font-size:11px;opacity:.9;margin-top:4px" data-page-node-id="2vDd0wPSlJeqn3xLbLiM6v">3 分钟，看看你近期的情绪气候</div></div>
+<div class="cover-stats" data-page-node-id="DZAjE0TgTb1aIau6esNZP6"><div class="cover-stat" data-page-node-id="Frq3dVdxnnmTFiD7tYDUVD"><div class="n" data-page-node-id="27URCiQxQhDu48ejHSL4IK">8</div><div class="l" data-page-node-id="EYsEkoSYgpmGqiY9cH8Cdz">道题</div></div><div class="cover-stat" data-page-node-id="KAsPRa1dJp2mGy4GJEwdLb"><div class="n" data-page-node-id="UfF2bjZhGnkTrNP3mFFGzh">3分钟</div><div class="l" data-page-node-id="rVVtLmsDixhBfE2yvAe5NP">预计用时</div></div><div class="cover-stat" data-page-node-id="IJN5MGi1L58HK05Fg6psrI"><div class="n" data-page-node-id="llBWCvxfGB5FmkYikih0sH">12.6万</div><div class="l" data-page-node-id="6cb0V8uvO8bTYIu4EERYIy">人测过</div></div></div>
+<div class="card" data-page-node-id="XeWJjyePT3rc9AW9n6sBTF"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="kxjgFCbD1Z6dETu7dM6C8U">这个测试能告诉你什么？</div><div class="muted" style="line-height:1.7" data-page-node-id="FlFR8jSWWbJ3BoATGmvaqa">通过 8 个轻松的情景选择，了解你近期的情绪基调——是晴朗、多云、阵雨还是雾天，并给你一份温柔的自我关照建议。</div></div>
+<div class="card" data-page-node-id="xzDmSZQQnbrSKLZ5qgNbGR"><div class="row" data-page-node-id="BC5gdy9isAscasXGRHwUB9"><span class="pill pill-brand" data-page-node-id="Uxt0ItypcuapdD1H8kz9JD">免费</span><span class="pill pill-sage" data-page-node-id="xbeWa4oGHIoWNDzrRHzCYM">3分钟</span><span class="pill pill-gold" data-page-node-id="JLrjJBx7CiwGdzY5UjjDwx">可分享海报</span></div></div>
+<div class="disclaimer" data-page-node-id="cC1pNBjLoiAyNdXGSvOoCA">本测试为趣味自我探索，不构成心理诊断</div>
+<button class="btn btn-primary" onclick="go('T04')" data-page-node-id="kSpvPDXDMr0DwBIjQIjtBG">开始测试 →</button></div></div>
+<div class="home-ind" data-page-node-id="HFBFirzrWbmX6qcZEBAr08"></div>
+</div></div></div></div><div id="page-T04" class="hidden" data-page-node-id="7uirbXCUH6Gp11hm0UY6Eg"><div class="phone-wrap" data-page-node-id="qzl1arKXdIoyv0iQ1ZbOXZ"><div class="phone-lab" data-page-node-id="U9UT5CqcsmUD9xvrTeaUFM">答题 · 文字题</div>
+<div class="phone" data-page-node-id="QiCtLzkeZlTFB1HvnkWPkF"><div class="phone-notch" data-page-node-id="4l7fnhEJyYIdFPydP0kn7n"></div><div class="screen" data-page-node-id="AD7Cyt8O38HNh7728lT41E">
+<div class="statusbar" data-page-node-id="V2HwGGSIgRFovucGWzjyjO"><span data-page-node-id="DCXorWZFim30i0xKhtrUYr">9:41</span><span class="sb-r" data-page-node-id="jhYF9lLPlBos3OXk0yFb3n">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="PWvwikzDmgOx0HfN0SQQUK"><div class="pg" data-page-node-id="dK1JG6dViecgCNNcjUmE1i"><div class="hd" data-page-node-id="qRkdidwwjLZ9Iahq9wCEqr"><span class="hd-back" onclick="go('T01')" data-page-node-id="bziBBM4NELzmyzrnCaUgjf">✕</span><div class="hd-title" data-page-node-id="sBngc3VJNBqFm1j0MOZnBL">情绪天气图</div><div class="hd-sub" data-page-node-id="uZFBunADpNTKL2BCyxKzSM">仅供娱乐</div></div>
+<div class="progress-wrap" data-page-node-id="uaXXydY1SWLVpVThJeiI0j"><div class="progress-top" data-page-node-id="as0eX1DQ1zSYRjpWM4jG5A"><span data-page-node-id="b9dodU3Y0dli3rzMy4ivHR">第 3 题 / 共 8 题</span><span data-page-node-id="eZlyMtJstTn3FBTxdm2vrR">约剩 2 分钟</span></div><div class="progress-bar" data-page-node-id="qb0QU5eX6gVOWQuGHQ2GlB"><div class="progress-fill" style="width:37.5%" data-page-node-id="9sFwIqC8JLfTBBmyfC4CAQ"></div></div></div>
+<div class="q-card" data-page-node-id="YhPI89hxtfh8dgtOByy8JB"><div class="q-type" data-page-node-id="OvPZfp8A0w7lazo2WzCwAF">情景选择</div><div class="q-text" data-page-node-id="ljmPJBxgIDmmDGCumMVmd6">最近一个周末，你的状态更接近下面哪一种？</div><div class="opt" onclick="pick(this)" data-page-node-id="M4vFRZjBGOKtslh1v3FGrs"><span class="k" data-page-node-id="avc4nWPHqUNDf2W09bIeE1">A</span>开朗、精力充沛，喜欢与人待在一起</div><div class="opt" onclick="pick(this)" data-page-node-id="Q8lFL0OQiXumBOQMO8IFnk"><span class="k" data-page-node-id="NwRp2ktEZxM0XsrRwu3uCc">B</span>平静、放松，享受独处的时光</div><div class="opt" onclick="pick(this)" data-page-node-id="k7XdB59IAcOEKeRY04HPHl"><span class="k" data-page-node-id="BF9Z5DMBEqIEa0fazSeX84">C</span>有点懒散，做什么都提不起劲</div><div class="opt" onclick="pick(this)" data-page-node-id="HxRXvIIKKGp4bWoQIYQZBF"><span class="k" data-page-node-id="VnQuFmJoX077UzziWXo9j1">D</span>敏感易怒，容易被小事影响</div></div>
+<div class="tiny center" style="margin-top:10px" data-page-node-id="qZHbCoJkmEXOzHfEUrMm5Y">凭第一感觉选择，没有对错之分</div></div></div>
+<div class="home-ind" data-page-node-id="VEKBvswm7cxsRX6FiDCN7v"></div>
+</div></div></div></div><div id="page-T05" class="hidden" data-page-node-id="BJEWUHOrnZx6F9sppfCf3x"><div class="phone-wrap" data-page-node-id="Nq2mLfuMJ9tpgvYQJo0k2x"><div class="phone-lab" data-page-node-id="UwByPPSlsfCmL2AcHHBjTS">答题 · 图片题</div>
+<div class="phone" data-page-node-id="ILPT3oPhm62oB7Hf7DBQL5"><div class="phone-notch" data-page-node-id="mGndEP0Snsh81uzHUsRJ4D"></div><div class="screen" data-page-node-id="mq6nFi3wAHOYoB97w2Qu6v">
+<div class="statusbar" data-page-node-id="gmxeJtiTuyR2lgRTaKc2tR"><span data-page-node-id="K6R1yAE8YM8iM6kQK3dqYh">9:41</span><span class="sb-r" data-page-node-id="CUt2VkIyOY1HgM3fyagk4m">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="Cn3zvYiKOAFF78qvt3ziJ8"><div class="pg" data-page-node-id="lnphYmtFEeGDcJTvxcX0nP"><div class="hd" data-page-node-id="aTV8jQUmYuZhf3uMsNpvQX"><span class="hd-back" onclick="go('T01')" data-page-node-id="KTO4WUpYyCHgJaeCinXCOT">✕</span><div class="hd-title" data-page-node-id="U7DF6BCsgAPllHPQNM528D">脑力闪光挑战</div><div class="hd-sub" data-page-node-id="1of0VPqkzmhQA9IcN8StUk">图片题</div></div>
+<div class="progress-wrap" data-page-node-id="10FaSm3yb05JwwPxS7yhz0"><div class="progress-top" data-page-node-id="64d2UrfBA9kuh2XBqw7pJ7"><span data-page-node-id="GrDoXLTszZN0tnT0z6Zh3Q">第 5 题 / 共 12 题</span><span data-page-node-id="o8xGWvcxawLksUcC6Zw3fZ">约剩 2 分钟</span></div><div class="progress-bar" data-page-node-id="bc56j62TVGAXylSMglLmYr"><div class="progress-fill" style="width:42%" data-page-node-id="aOsJTaA6Buhn8XjX4jPGjy"></div></div></div>
+<div class="q-card" data-page-node-id="rt2bpzLSj6OO1rZHxirAMs"><div class="q-type" data-page-node-id="mhyGLn5M6iHQLcD0lqjxCF">图形序列 · 观察规律</div><div class="q-text" data-page-node-id="Nd7yWMErsBeKfoGud3xIvU">观察下面的图形序列，接下来应该是哪一个？</div>
+<div class="q-image" data-page-node-id="1vQ2G1h9aTmYY2z4VdZ3ZZ">[ 题面图：△ ○ ◇ △ ○ ? ]<br data-page-node-id="GWRHGsZe9f73eU873PScpQ"><span class="tiny" data-page-node-id="wk8FLaCYCXNyK4xks91ipP">实际加载 PNG 题面图，前端不渲染</span></div>
+<div class="opt-img-grid" data-page-node-id="cnHgkcxXY4nF5dgdLfXtCa"><div class="opt-img" onclick="pickImg(this)" data-page-node-id="DFkWGdShCdz1m4Ew3QX4Gw"><span class="lb" data-page-node-id="nDGfV4jSa79LVMhLCY8BMg">A</span>△</div><div class="opt-img" onclick="pickImg(this)" data-page-node-id="kQj1ro10m9RL7szUUO0Bb0"><span class="lb" data-page-node-id="4svxJ5Fle1iJWI2LJhupvF">B</span>○</div><div class="opt-img" onclick="pickImg(this)" data-page-node-id="Ry4wfM6kfnW88pjVIlSe6J"><span class="lb" data-page-node-id="LygaLmHlwqmzSA6VVCMisZ">C</span>◇</div><div class="opt-img" onclick="pickImg(this)" data-page-node-id="f8MJvFOnKVGtjSxJixTbs2"><span class="lb" data-page-node-id="rUixquve571Nt3LQ8PxJ8O">D</span>☆</div></div></div>
+<div class="tiny center" style="margin-top:10px" data-page-node-id="zB8OjObSRDJnBTGCcCGOnL">凭直觉选，这就是图片题的乐趣</div></div></div>
+<div class="home-ind" data-page-node-id="FOu8520Pw9EquBuqmBkxL3"></div>
+</div></div></div></div><div id="page-T06" class="hidden" data-page-node-id="jHTbaHaalKLpVLEWb7oYnn"><div class="phone-wrap" data-page-node-id="apiqs4cNcK1cbmBA5THlo5"><div class="phone-lab" data-page-node-id="ZcO166HtNxFDpGFVn3iXcw">趣味结果</div>
+<div class="phone" data-page-node-id="mJhPiWnGFTlifNerKT5rl9"><div class="phone-notch" data-page-node-id="jHGlRYPXGrzW1z8UMnPgkT"></div><div class="screen" data-page-node-id="YvpMTV3AvXi66X7KGNBvBq">
+<div class="statusbar" data-page-node-id="XzFbwBLpg4H2A7bGYlV9C0"><span data-page-node-id="4A93iebY51et2nQSsQsdzZ">9:41</span><span class="sb-r" data-page-node-id="jxPcvdHoTefqf9wgFopSTm">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="tjTGLWEJMYW5gyADTwa1Ud"><div class="pg" data-page-node-id="46y51G9kOyfjSAtwkEhWbc"><div class="hd" data-page-node-id="YjmFYNFdJ87R8VMdAlFbfE"><span class="hd-back" onclick="go('T01')" data-page-node-id="DdymlmpDAWRggaBOslFYqn">‹</span><div class="hd-title" data-page-node-id="8UWTBxF47JaEygtNNWQ98U">测试结果</div></div>
+<div class="result-hero" data-page-node-id="u5HEwFCs3TesucSu3Nksgi"><div class="glow" data-page-node-id="TwhGIoeuZlw7lktmK8ZEsE"></div><div style="font-size:12px;opacity:.9" data-page-node-id="JiTCDyO0KT9d4MCVApPq3G">你的情绪天气是</div><div class="result-type" data-page-node-id="oCvb1FHOgrXXPy6GuBR1aD">🌤️ 多云转晴</div><div class="result-en" data-page-node-id="VOACXk5xrcELqj2bB7KEAv">PARTLY CLOUDY</div><div class="result-pct" data-page-node-id="u302l0AYrDuPL1MyYol6DB">击败了 78% 的测试者</div></div>
+<div class="card" data-page-node-id="ElOGtiRlbf0S8C2rtHM9Ax"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="BCLfQJzcRFAAvP3cAhUTY4">🌈 你的情绪画像</div><div class="muted" style="line-height:1.8" data-page-node-id="erGBdxkBDTEhe6PBdcEY34">你近期情绪总体平稳，偶有波动但恢复力强。你倾向于在独处中充电，遇到压力时会先观察再行动。给自己留一点空白，是你保持状态的好方式。</div></div>
+<div class="dim-row" data-page-node-id="AaYydxHnbCQFcGmjhDmJbH"><div class="l" data-page-node-id="oAAIL0aezDJ3pET8gTCGuI"><span data-page-node-id="MEFlMoRHmCl7quGj4qqqQV">情绪稳定度</span><span class="bold" data-page-node-id="cUvvpXXtCSNzHhvf23UfPm">78%</span></div><div class="dim-track" data-page-node-id="LjlnIT8NaDg7VS1KEA5xTA"><div class="dim-fill" style="width:78%;background:var(--sage)" data-page-node-id="8gI1EX4qSOjNEaPCXXqVRL"></div></div></div>
+<div class="dim-row" data-page-node-id="Ua8Ly0zD3AKx44JJEXgtDp"><div class="l" data-page-node-id="d4y9xCKe6AAGbvIICQouWu"><span data-page-node-id="XxxPYFs0jsrEUR4QvQop9l">社交能量</span><span class="bold" data-page-node-id="vSlJOV5bqQ4neiv6Q9qwgx">62%</span></div><div class="dim-track" data-page-node-id="6SCaIAavWBCdAN6NPZ7JIj"><div class="dim-fill" style="width:62%;background:var(--brand)" data-page-node-id="ouO3fwlGCYuC5wBcFqp9lA"></div></div></div>
+<div class="dim-row" data-page-node-id="FHA601IR99E9CXDpN2FNND"><div class="l" data-page-node-id="xwvdCB6aJex8DicRn5bZgI"><span data-page-node-id="EtDasvwmcyzfVQZ0Cu8uKi">恢复力</span><span class="bold" data-page-node-id="1u5oPtIlN3kGieINPKsTkr">85%</span></div><div class="dim-track" data-page-node-id="911FlDXbgl9VUUUm8ILONv"><div class="dim-fill" style="width:85%;background:var(--gold)" data-page-node-id="DxGgOM3hqpaiZZGBmI2ktz"></div></div></div>
+<div class="hook" onclick="go('T10')" data-page-node-id="yzGUJEy7xA17It4EEaA4wC"><div class="ht" data-page-node-id="d66FWW0Mrv6EcZ7DVnoVDk">💡 想更科学地了解自己？</div><div class="hd" data-page-node-id="y4vjbAh7Ab1AQ9W6N9a0Cl">你在「情绪敏感」维度偏高，不妨用专业焦虑量表做个 2 分钟科学自测。</div><div class="pill pill-sage" data-page-node-id="CEcHFiE6GeetSz6UJqH13l">去专业测 →</div></div>
+<button class="btn btn-primary" onclick="go('T08')" data-page-node-id="l3qXSHa5xRaimuYfCc1jIB">生成海报，分享给朋友</button>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="go('T19')" data-page-node-id="U8QxEDmvubmjZ6BFH9V6Vh">▶ 看视频，解锁完整趣味解读（免费）</button>
+<div class="info-box" style="margin-top:12px" data-page-node-id="PXRhzkHXaq04EOwNKXCFI8">🎉 趣味测试完全免费、无付费墙。想更深入科学地了解自己？试试下方专业量表。</div>
+<div class="disclaimer" data-page-node-id="E5BtckVKAOgD2VTR5UL1Rz">趣味测试仅供娱乐 · 结果不构成心理诊断</div></div></div>
+<div class="home-ind" data-page-node-id="lQLTZgEYWr6hPfrqE75234"></div>
+</div></div></div></div><div id="page-T07" class="hidden" data-page-node-id="1Ontt2muH2r5uHvETs2Fw1"><div class="phone-wrap" data-page-node-id="Xghk3gcU2gnGNJdegF7AIb"><div class="phone-lab" data-page-node-id="sC0k6hxRH0u8MLKc7NoqdG">专业报告</div>
+<div class="phone" data-page-node-id="oa9C9zhQeyxcIlT9FJwuzJ"><div class="phone-notch" data-page-node-id="1ZRIpvLh2mX1fwGzXOPJF3"></div><div class="screen" data-page-node-id="WCJvzvCOLiwDydGDVtfNZ4">
+<div class="statusbar" data-page-node-id="me0SbaJBlWnL176kXbJBUj"><span data-page-node-id="FfJIPYKrDXsu5eiwgr7uqO">9:41</span><span class="sb-r" data-page-node-id="QS38XjBUYiBhK31gUPk0zy">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="fykVbRmavRvYgYCzwnf87b"><div class="pg" data-page-node-id="0JdYSGjxs4XNt8HmabAWVw"><div class="hd" data-page-node-id="7vhCDNqcvKLL0FBmYptb9J"><span class="hd-back" onclick="go('T10')" data-page-node-id="mmSyq1WqjcXpVtIN9XqkUL">‹</span><div class="hd-title" data-page-node-id="VMsh0vZlAXTHedAwwGR3qB">测评结果</div><div class="hd-sub" data-page-node-id="sMOMOTwMnc0uTk79NvtBU7">GAD-7 焦虑筛查</div></div>
+<div class="card" data-page-node-id="gDAay3hwKfaklHC1ZCr3pe"><div class="between" data-page-node-id="0NIZ31Lg67iDZwVV4Knvi9"><div data-page-node-id="W1XAyNo2HCZQ2NKJdtdMnl"><div class="bold" style="font-size:14px" data-page-node-id="1Vx6O6xWtZoMD0G6kWCR2x">你的焦虑水平</div><div class="tiny" style="margin-top:3px" data-page-node-id="4Wp6dcqljqzQI5IsD8QWZC">GAD-7 广泛性焦虑量表 · 7题</div></div><div style="font-size:30px;font-weight:700;color:var(--sage-deep)" data-page-node-id="hgOaVFQ0RSOBg1FNNZBDD9">8<span style="font-size:13px;color:var(--ink3)" data-page-node-id="9R54hvIh5m7NrAemTdlYRl">/21</span></div></div>
+<div class="pill pill-sage" style="margin-top:10px" data-page-node-id="4DRrSwBTvFogjxWQJEg0Lg">轻度焦虑 · 建议关注</div></div>
+<div class="info-box" data-page-node-id="R4yTFjyGag1MO4e4RnWcSy">✅ 你已免费完成测评并看到<b data-page-node-id="qam9Z5MXLxbRAEsaJ1WARb">分数与等级</b>。完整的维度分析、成因与应对方法在下方完整报告中。</div>
+<div class="card" style="position:relative;overflow:hidden" data-page-node-id="xHdsGUIfzqIHRqmhQP81rD">
+<div class="bold" style="font-size:13px;margin-bottom:10px" data-page-node-id="vEPS8UlPD3tfwXHQaR8gdA">📊 维度分析 <span class="pill pill-gold" style="margin-left:4px" data-page-node-id="mCXPPxmbkKDXT29I6ee3jA">完整报告</span></div>
+<div style="filter:blur(4px);opacity:.5;pointer-events:none" data-page-node-id="1fmLoriAAtdiap65IXboiC">
+<div class="dim-row" data-page-node-id="pvF3Uz30zJcxbCGWk4zRFY"><div class="l" data-page-node-id="Geen0rZKOJHKVjV0mAPbGG"><span data-page-node-id="GcyzFI82gYZIcBc1YhgW8v">精神紧张</span><span class="bold" data-page-node-id="NMnNaf4FeMtenquXC8r5nD">4/6</span></div><div class="dim-track" data-page-node-id="f0uQT7sKd3CtmIGB4mOCuG"><div class="dim-fill" style="width:67%;background:var(--brand)" data-page-node-id="Sfumytnza5ndIoe2B7Blke"></div></div></div>
+<div class="dim-row" data-page-node-id="mRJzwdmpliX97B5kkRIjdl"><div class="l" data-page-node-id="G1wQFQ79o1EDPUudEdqwnY"><span data-page-node-id="5kxmFC22SMe3HVF3ntoqGQ">难以放松</span><span class="bold" data-page-node-id="0KUJbqgS7yCwOdciXm0Xct">3/6</span></div><div class="dim-track" data-page-node-id="ng4BDeRkCRDKpBHkCALAtv"><div class="dim-fill" style="width:50%;background:var(--gold)" data-page-node-id="zwfVgAy8sDjNvySOCpNjxE"></div></div></div>
+<div class="dim-row" data-page-node-id="EfVNRhtNXLKLJ7UGjnGRlh"><div class="l" data-page-node-id="CGKgBC3eOxcxtU4hkAO79K"><span data-page-node-id="zlmC7kH1HO9gyX9kgV4Fsy">烦躁不安</span><span class="bold" data-page-node-id="4xmZyAgI6lFvDBfBSqKJXT">1/3</span></div><div class="dim-track" data-page-node-id="7nJtmVtBxOlxgxVwIDUfle"><div class="dim-fill" style="width:33%;background:var(--sage)" data-page-node-id="mfakxB3nCA6tevSXn0mQfj"></div></div></div>
+<div class="muted" style="line-height:1.8;margin-top:8px" data-page-node-id="uGy4HfPXF6JVeKzEQ5HFhp">你目前处于轻度焦虑水平，建议关注近期压力来源、规律作息……</div></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.92))" data-page-node-id="jfiUNKa8K3WNTo1DowhcZs">
+<div style="font-size:26px" data-page-node-id="OtVFhpSUdGgFaTXHAgB9ET">🔒</div><div class="bold" style="font-size:12px;margin:6px 0 10px" data-page-node-id="uU2rGLhKm97llczXrYmk0x">完整报告待解锁</div>
+<button class="btn btn-primary" style="width:auto;padding:9px 20px" onclick="go('T09')" data-page-node-id="ZOVWlE0PV5FOA5qUGuoJJI">🎁 用免费额度解锁</button>
+<div class="tiny" style="margin-top:7px" data-page-node-id="glygGRcboHPuoL1qcx5LMN">本周剩 2 次 · 或微信支付 ¥9.9 买断</div></div></div>
+<div class="hook" onclick="go('T22')" data-page-node-id="xXBES6Z0ALcvrwFSrDtXTi"><div class="ht" data-page-node-id="XyJf3tuCxbpwBE7CUSQ6JR">💳 完整报告怎么解锁？</div><div class="hd" data-page-node-id="FuGNh0vnFxSWxMwAb2l9zI">免费额度优先，或用微信支付买断，永久保存随时看。</div><div class="pill pill-sage" data-page-node-id="jRsU0SeF2BIeb3fEYj5lNn">了解解锁与支付 →</div></div>
+<div class="disclaimer" data-page-node-id="S0jZnjEmn4nYAgBX6Jr1JF">量表结果不能替代临床诊断 · 请结合专业访谈综合判断</div></div></div>
+<div class="home-ind" data-page-node-id="KcvTIuiuBAR9VnOTcTMZMd"></div>
+</div></div></div></div><div id="page-T08" class="hidden" data-page-node-id="zbjeecwmVkTCnLfPCDCiKC"><div class="phone-wrap" data-page-node-id="6sQhNo8jVdK1SNqEM5J7us"><div class="phone-lab" data-page-node-id="AoduGcKHh8XwOE8dOeaVX6">分享海报</div>
+<div class="phone" data-page-node-id="efltecpyF5bq8bFd2BgSQP"><div class="phone-notch" data-page-node-id="XuRQqDbdsUUUq9MNYgCGSl"></div><div class="screen" data-page-node-id="kOZMAxrqyVeiVUBum6thAQ">
+<div class="statusbar" data-page-node-id="ABKYE0YWg6dpcTU7SQQ0BG"><span data-page-node-id="2QHqgT2FkG5qevCdcDUta3">9:41</span><span class="sb-r" data-page-node-id="YDdFCI8VlAysU9ntEGmJeV">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="aQWcPelC2i8FGdHrOvE7MU"><div class="pg" data-page-node-id="4asxP5T8WgHmoMRl1LLdLf"><div class="hd" data-page-node-id="iAybFFGXD3MWGbNJT1lOqx"><span class="hd-back" onclick="go('T06')" data-page-node-id="TuFlB5IqRkyFtF94H3SwCJ">‹</span><div class="hd-title" data-page-node-id="qt1rOT0HlFnERzloTe0zpY">生成分享海报</div><div class="hd-sub" data-page-node-id="WWxX0I0lntOyGKCEdOsyIj">保存至相册</div></div>
+<div class="poster" data-page-node-id="6i4QS6ldRwCkQoPlnlekFA"><div class="poster-brand" data-page-node-id="45imQIBjvu5xe9eKXr76Zu">拾光心理测试 · SEEKSOUL QUIZ</div><div class="poster-type" data-page-node-id="mfSFhXFIT2L3IJuGHNIyxh">🌤️ 多云转晴</div><div class="poster-desc" data-page-node-id="uQg01vTdP1xysvTiwLvm7V">我的情绪天气是「多云转晴」<br data-page-node-id="IznlDYdH1SOYZvXPmL58Zx">恢复力 85%，击败了 78% 的测试者<br data-page-node-id="ooFwVy6qrPaXLGk6hA1ibV">—— 偶尔波动，也能自己放晴 ☀️</div><div class="poster-qr" data-page-node-id="YLjj4Vn87ZFF9GGgUdUGZS">▦</div><div class="poster-foot" data-page-node-id="2WdvKqGI44UMJnAUF0An3N">扫码测测你的情绪天气</div></div>
+<button class="btn btn-primary" onclick="toast('海报已保存到相册（原型演示）')" data-page-node-id="GYW9jmXc5C2LJ8oIhQeX1l">保存海报到相册</button>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="toast('已唤起微信分享（原型演示）')" data-page-node-id="v5LzHezzPlFu5CkFC6on0k">分享给好友</button>
+<div class="disclaimer" data-page-node-id="aawxE9XQKivUQUXv6YGzow">分享为可选激励，不作为解锁条件</div></div></div>
+<div class="home-ind" data-page-node-id="qkq4gF0A0XjJ6hBbRE2joy"></div>
+</div></div></div></div><div id="page-T09" class="hidden" data-page-node-id="3APPZYQCon9Nza0E6CnHmo"><div class="phone-wrap" data-page-node-id="8BOzX0ONtmfO58GLYL0HRG"><div class="phone-lab" data-page-node-id="s95MIfj7gOXTXX8MJEC1ri">完整报告解锁</div>
+<div class="phone" data-page-node-id="eM9SWsxo9cEZjg5yxBLb3r"><div class="phone-notch" data-page-node-id="3fP3ZGYJMVYOlqaPYhoXJD"></div><div class="screen" data-page-node-id="59YOFMrrdfoCYBrSvG7AQ2">
+<div class="statusbar" data-page-node-id="87ICZN8qTm4zY1FuyWsOWe"><span data-page-node-id="dXxtaHvYfc1Wsa5aUJCXnq">9:41</span><span class="sb-r" data-page-node-id="qum2SUYaJXmbtnGRO6cSkX">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="93lHOFX5wDuSj43HG3hGs2"><div class="pg" data-page-node-id="gg5MCTtCaKCUGp59Cx3N7u"><div class="hd" data-page-node-id="fHSWEE6uyGnx57ABHNZGZc"><span class="hd-back" onclick="go('T07')" data-page-node-id="HfA6eKB7lVgnAOStLCTHHj">‹</span><div class="hd-title" data-page-node-id="ibiKlMi40XJ4Ybesm07prf">解锁完整报告</div><div class="hd-sub" data-page-node-id="qZYAqRSbY0jB8k9LVShOjx">GAD-7 焦虑筛查</div></div>
+<div class="info-box" data-page-node-id="svDQioHGvKuE5vb7A5tWD4">✨ 分数你已经免费看到了。完整报告含维度分析、成因说明与个性化建议，帮你真正读懂这个分数。</div>
+<div class="quota-big" data-page-node-id="RmBWhtLP70RbBcEHq1cpOX"><div class="qbn" data-page-node-id="Ja3D5tGmeaFMJz2jnmgiJx">2 / 3</div><div class="qbl" data-page-node-id="JKcrzL0qI5DwkqnALxz2PM">本周剩余免费解锁额度</div><div class="qbr" data-page-node-id="VUyzJ4nRYFqk1L4DKV1GH8">每周一 00:00 重置 · 同一报告重复查看不扣次数</div></div>
+<div class="card" style="border:2px solid var(--gold);background:var(--brand-tint)" data-page-node-id="ABFQhs8TGZO87IvArGy9Rz">
+<div class="between" data-page-node-id="kPM9CmkEsOKnhV8TCcaYa0"><div class="bold" style="font-size:13px" data-page-node-id="NepwH4BJyQ9rsg0drSwBQJ">🎁 用 1 次免费额度解锁</div><span class="pill pill-gold" data-page-node-id="QPct4A4HkeJfSvttq6GTfo">推荐</span></div>
+<div class="tiny" style="margin:6px 0 10px;line-height:1.5" data-page-node-id="GmG0tru0dCYCrLjOT21FeH">优先消耗每周额度，本周还能免费解锁 2 份报告</div>
+<button class="btn btn-primary" onclick="go('T28')" data-page-node-id="bmk1ZpI3MzNddLYnpVhCMf">免费解锁本份报告</button></div>
+<div class="card" data-page-node-id="SGlGeGFuf0tcOVEGFrIPAg"><div class="bold" style="font-size:12px;margin-bottom:4px" data-page-node-id="ItJV2ndN9jcmH6OxQiJAP1">📺 看视频 +1 次额度</div><div class="tiny" style="line-height:1.5;margin-bottom:8px" data-page-node-id="fNcreSW2vjZ6FF74Ox1buv">免费额度不够时，看一段激励视频可当日 +1 次（每日上限 2 次）</div>
+<button class="btn btn-ghost" onclick="toast('激励视频播放中…（原型演示）')" data-page-node-id="hYxwj5JGI7YjXrATMZ0MJB">看视频领额度</button></div>
+<div class="card" data-page-node-id="fguIykvpfqYqJWFd47DoMO"><div class="between" data-page-node-id="PlPqt0ATRRseVwJ8msp865"><div data-page-node-id="ksbpB1SPZsnkk32PjbiTu7"><div class="bold" style="font-size:12px" data-page-node-id="iprkyBVoEBNTosKRfeRe6W">💳 微信支付买断</div><div class="tiny" style="margin-top:3px" data-page-node-id="XiWqNcDz6TKTDEvElubeTr">不限次数 · 永久保存 · 含 PDF 报告</div></div><div style="font-size:18px;font-weight:700;color:var(--brand-deep)" data-page-node-id="6hUuHyyLqlMKtNuJ2ZEvsY">¥9.9</div></div>
+<button class="btn btn-ghost" style="margin-top:9px" onclick="go('T24')" data-page-node-id="4xaZ5qMEMUSOUjpS1CiYlZ">微信支付买断</button></div>
+<div class="hook" onclick="go('T20')" data-page-node-id="FHg8Fpfm9cchzeqenxK3dy"><div class="ht" data-page-node-id="dg5EeKADDBRqwNXKlEU1QQ">🎁 免费额度规则</div><div class="hd" data-page-node-id="zBZ6LX2RZF7d76Yk4iHuNd">每周几次？怎么重置？分享能加次数吗？</div><div class="pill pill-sage" data-page-node-id="3kw0EBuvTOqE6TD9HVRZVK">查看规则 →</div></div>
+<button class="btn btn-ghost" onclick="go('T22')" data-page-node-id="WdDvs6sUD9MH4Lsj3JoRdJ">微信支付安全吗？了解支付与退款</button>
+<div class="disclaimer" data-page-node-id="uMnvvJPUsEYG04u1hqORCd">高风险用户不受额度限制 · 直接提供危机求助资源（合规优先）</div></div></div>
+<div class="home-ind" data-page-node-id="Cn1KwXIWyhpQF61rUoXMIq"></div>
+</div></div></div></div><div id="page-T10" class="hidden" data-page-node-id="m1a26IvN1BaJhMmSs1X1yT"><div class="phone-wrap" data-page-node-id="wTLzm03ibRLa6CAF80iKqT"><div class="phone-lab" data-page-node-id="yZF5REX8geebXBhVkJfdJC">专业测</div>
+<div class="phone" data-page-node-id="IqeBJd2XMZypqYX9RBDWKG"><div class="phone-notch" data-page-node-id="rQEKewKPwy4LoJoYeeMA5L"></div><div class="screen" data-page-node-id="10uG9nr7RucFPvBLiF28Fr">
+<div class="statusbar" data-page-node-id="eCdChVeOTdowQ4qN8Yr4ho"><span data-page-node-id="ZMyCJt4bg3F3OBk8gzuC6e">9:41</span><span class="sb-r" data-page-node-id="l0zzO8UulZJpF1VRnSYD2u">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="sUUOHxlqC88ZSAlHvtZNFx"><div class="pg" data-page-node-id="3AtmI5qLNHYAfN4Q5yOPXx"><div class="hd" data-page-node-id="bIvqZ6XeFan4Hpftc2JBaj"><span class="hd-title" data-page-node-id="3wmuAkjBDayvsvpq6BjiEE">专业测评</span><div class="hd-sub" data-page-node-id="MinES5aUOfHK2vj0zIDpTU">科学 · 严谨 · 有边界</div></div>
+<div class="info-box" data-page-node-id="t7Imguxgjv9bwpVcNigMHa">🔬 专业量表<b data-page-node-id="HnukHXM3D0wu8SYdzxgzGY">作答免费</b>，先看到分数与等级；完整报告可用每周免费额度解锁，或微信支付买断永久保存。结果需结合临床访谈，<b data-page-node-id="kjcUJS3GBGH6KHXYMiN4Qs">不能替代诊断</b>。</div>
+<div class="dual-tabs" style="margin-bottom:12px" data-page-node-id="2AsuusIOsieDPeEoyqr5dU"><div class="dual-tab" onclick="go('T01')" data-page-node-id="HGmCCvhylYdvlX8h09iZpL">😊 轻松测</div><div class="dual-tab active" data-page-node-id="1ujrUALzKt1V9rhvjX2o5R">📋 专业测</div></div>
+<div class="scale-card" onclick="go('T30')" data-page-node-id="vrPSN92GeyGF9GmjaUdluv"><div class="scale-top" data-page-node-id="pRECCSD4Woc9t5RPZ9P8xb"><div class="scale-name" data-page-node-id="erGSGMzcI4XEDHSNuG4wxM">PHQ-9 抑郁筛查</div><span class="pill pill-sage" data-page-node-id="bpJdaVLOGqHtu2j77dA6ad">作答免费</span></div><div class="scale-desc" data-page-node-id="U0WqBZPmqQW9Md8CquxrFb">9题 · 情绪</div><div class="scale-meta" data-page-node-id="vlErK7oJhSCZW8aD3V05Gy"><span class="tiny" data-page-node-id="ZsCxx34c4siSeKqHeR8Baa">✓ 权威量表</span><span class="tiny" data-page-node-id="B0knMGT8tNsSQrNw2KecRl">·</span><span class="tiny" data-page-node-id="kOaSVtygnfSBYU6VvraRJr">完整报告可用免费额度</span></div></div><div class="scale-card" onclick="go('T30')" data-page-node-id="m1EWgpD3sTY9tVuXYwojwp"><div class="scale-top" data-page-node-id="xyJpbwPhFBEAWo7mFJ8MfN"><div class="scale-name" data-page-node-id="Z4wNg2WcfKuLhbP32B8v6B">GAD-7 焦虑筛查</div><span class="pill pill-sage" data-page-node-id="xwgCvGgX2ZMtcA3EFP20HT">作答免费</span></div><div class="scale-desc" data-page-node-id="gChmZWBzhTIy16Hz6ibuXm">7题 · 情绪</div><div class="scale-meta" data-page-node-id="LCZePrlDwiRtUUkfsJly2R"><span class="tiny" data-page-node-id="xdXFv28WYUqQoVJ1WvHRL2">✓ 权威量表</span><span class="tiny" data-page-node-id="bCI1t5gC1oAd0ZtSfB4XzM">·</span><span class="tiny" data-page-node-id="lCiiaq5nYZ8Z75p37wxWPD">完整报告可用免费额度</span></div></div><div class="scale-card" onclick="go('T30')" data-page-node-id="aCg68S7i9ZCADECniOK5mt"><div class="scale-top" data-page-node-id="TWLoxkflM5NPmE8iADfDcJ"><div class="scale-name" data-page-node-id="C95AQYHnpoUMXRmXyXK6yj">PSS-10 压力知觉</div><span class="pill pill-sage" data-page-node-id="PelVm57BxEOB8uG5wTp3zb">作答免费</span></div><div class="scale-desc" data-page-node-id="brWywAWEEHQoc22PS35ohz">10题 · 压力</div><div class="scale-meta" data-page-node-id="zCEuLIreSuytbVj9Yxt3As"><span class="tiny" data-page-node-id="CmdAHHBkRP7HZC5TfPmlQP">✓ 权威量表</span><span class="tiny" data-page-node-id="xEolMqXgVmslmc0gjBkz7a">·</span><span class="tiny" data-page-node-id="ZwPIsp899hHsPdVTjFf6UH">完整报告可用免费额度</span></div></div><div class="scale-card" onclick="go('T30')" data-page-node-id="C2vul8HtRjOxHzZSyhKD8z"><div class="scale-top" data-page-node-id="5W0IBRHp1rQGICm36nNQoB"><div class="scale-name" data-page-node-id="S1ZB7FV8eQiaEGuIf8s0UW">K10 心理困扰</div><span class="pill pill-sage" data-page-node-id="T7YiihgbaRG95IMPP0oNpp">作答免费</span></div><div class="scale-desc" data-page-node-id="tjDxbZBKOWFvKjrurJGriK">10题 · 综合</div><div class="scale-meta" data-page-node-id="uCNvLzgo0Abl1fkm1HsSTJ"><span class="tiny" data-page-node-id="NZp3uclCsrmYlL5wdNsH1W">✓ 权威量表</span><span class="tiny" data-page-node-id="GkpeSOyYcEa0xDYon7bUFY">·</span><span class="tiny" data-page-node-id="GZyFPmN5AKjV87u6fEeyYO">完整报告可用免费额度</span></div></div><div class="scale-card" onclick="go('T30')" data-page-node-id="BmWEdDvlmqMv3YcazxJlHt"><div class="scale-top" data-page-node-id="FlgA6aAQAQmRiL2DHs1QFU"><div class="scale-name" data-page-node-id="1gVORvqH73TPJlV9grZu7V">RAS 关系评估</div><span class="pill pill-sage" data-page-node-id="t3GCOrVeTqCF5GABOPN916">作答免费</span></div><div class="scale-desc" data-page-node-id="1FGhu3w1iaThAjODo7tujH">7题 · 关系</div><div class="scale-meta" data-page-node-id="zK1i102qnWbQ773akjuJ7I"><span class="tiny" data-page-node-id="vR6AbL0RAz8EZG8rU2CB2U">✓ 权威量表</span><span class="tiny" data-page-node-id="bI0rDaAXnkhaVyXYBq6C0K">·</span><span class="tiny" data-page-node-id="LKlp8p7VGABkrceff5BCFP">完整报告可用免费额度</span></div></div>
+<div class="entry-note" onclick="go('T23')" style="cursor:pointer" data-page-node-id="MeN4XsGPpLo1QEpCc2X3ez">🧪 想看高风险硬中断是怎么触发的？点此进入「风险题答题演示」→</div>
+<div class="disclaimer" data-page-node-id="K46CDOVynxpkqitUD6lBq8">已有 21 份量表题库 · 仅上线版权清晰曲目</div></div></div>
+<div class="tabbar" data-page-node-id="4ZYQnYiczwBbHLrOmSWKWz"><div class="tab active" onclick="go('T01')" data-page-node-id="viRyGQcvxlpqd9udSBPSFW"><span class="ico tab-ico" data-page-node-id="tMJJAxNC2Giw0mmBKyB33S">🏠</span>首页</div><div class="tab " onclick="go('T02')" data-page-node-id="3e2THWjFdyf5jGjyA4OHD7"><span class="ico tab-ico" data-page-node-id="QV24DN9dtwMW7l3y0oWi85">🧭</span>分类</div><div class="tab " onclick="go('T16')" data-page-node-id="GzGPRnlvVrLgMtHwhx1se1"><span class="ico tab-ico" data-page-node-id="OH9GVtMXAOGSP6PeUv9all">💬<span class="dot" data-page-node-id="z0WSRzEAVnzFNHZrAfY7mE"></span></span>消息</div><div class="tab " onclick="go('T11')" data-page-node-id="TYkAgOEKyNjThI8II1TFWP"><span class="ico tab-ico" data-page-node-id="tyWPHPi1UBqlGKeyOrXz8t">👤</span>我的</div></div><div class="home-ind" data-page-node-id="xaH3qcnLgt3czVx87nVbai"></div>
+</div></div></div></div><div id="page-T30" class="hidden" data-page-node-id="qlNvZn3zwiTW7cmhdLaJvP"><div class="phone-wrap" data-page-node-id="iDiNT6FDLnNa3sXXuSFV70"><div class="phone-lab" data-page-node-id="tZMfYD4skACCMYoTutPxDy">专业量表引导</div>
+<div class="phone" data-page-node-id="InzoCRSRLPli5Hc9JUnjVf"><div class="phone-notch" data-page-node-id="i9tuvXjE6lDj9r2jNPMZtH"></div><div class="screen" data-page-node-id="N81Imc3svXig9HYMT5n6hG">
+<div class="statusbar" data-page-node-id="WSDefPRLcPLD9YodDCG6V7"><span data-page-node-id="1GoHUF1FvHAjxRVJfHTO5f">9:41</span><span class="sb-r" data-page-node-id="3z9r4iTfYHE2T6AeGbKQiT">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="FRuJipmIGMpo6iHwEInqnw"><div class="pg" data-page-node-id="ZD8Ui8sKEdLix4nv0XuIAQ">
+<div class="gd-cover" data-page-node-id="tcGWxGEjRCDgUvd4wxmwzk"><div class="gd-cglow" data-page-node-id="wsnpBaxOuWOCcWGQcw4FjB"></div><div class="gd-cemoji" data-page-node-id="tSfVmfhupgPadiFGNUiq2R">🌤️</div></div>
+<div class="gd-info" data-page-node-id="VwF1UCEGsBmiKE3kfhGIIV"><div class="row" style="justify-content:space-between" data-page-node-id="KYI2rw8YAynPdFgpUjE8uY"><div class="gd-name" data-page-node-id="AFcc9zbTZDkXmEhFWWWL1V">GAD-7 焦虑筛查</div><span class="pill pill-sage" data-page-node-id="U8dD12lvj6KS4cjKTYOIgk">作答免费</span></div>
+<div class="gd-sub" data-page-node-id="oXKCNpkpCULxCuLUsXtBEK">测一测你近两周的焦虑程度</div>
+<div class="gd-meta" data-page-node-id="RumGegcw3QtW3F8jfYFhA8"><span data-page-node-id="CkH5v667ey2sFhrUwFUa6H"><i data-page-node-id="Dcj4kGqmzyv2mrsM94EbJA"></i>共 7 道题</span><span data-page-node-id="9V5x4g544KXY47yMFPqF6M"><i data-page-node-id="zct5afHd6iT1xtMcoxo8AJ"></i>约 2 分钟</span><span data-page-node-id="fBIbWiipvEJzPKEgNP8Hq0"><i data-page-node-id="STDrGqfnTkiMGldSDzGjc6"></i>2.3w 人已测</span></div></div>
+<div class="gd-sec" data-page-node-id="IuInBvMs8uZlSs9uExjdLy"><div class="gd-no" data-page-node-id="EFjK2QpFret9nNuBqLO6Rq">01</div><div class="gd-h" data-page-node-id="THn43cIHzqGH778FwcCLiM">/ 测评介绍 /</div>
+<div class="gd-p" data-page-node-id="hvDM3NFWMGhMWhkHpo7p7C">焦虑，是我们紧张或精神更加紧绷的时候会发生的情绪，很多时候也是我们在等待某一个重要确定消息时的情绪，是我们在焦急时刻却总等不到想要知道的事物时的情绪。</div>
+<div class="gd-p" data-page-node-id="O151wjOAt0lhMbboUvih4s">只是，每一个人的性格不一样，导致对事物的耐受程度也有不一样的量，因此每一个人的焦虑程度也就不一样了。</div>
+<div class="gd-p" data-page-node-id="QtxiEq3SQUzFa56XeM8hfo">而不同的焦虑程度都有适用的调整方法，可以缓解焦虑带给我们的负面影响，将焦虑的能量转换为正面向上的力量。所以快来测一测，找到最适合你的缓解焦虑密招吧～</div></div>
+<div class="gd-sec" data-page-node-id="2Wblo8jHuBaY3HDzPGZWfu"><div class="gd-no" data-page-node-id="KDMgh7g5vPeYpK0cFzRy75">02</div><div class="gd-h" data-page-node-id="GvYxhLBoCbKrFfwTxSkUcB">/ 测评理论 /</div>
+<div class="gd-p" data-page-node-id="MGjO40iY2kkCIkIXhrxoOb"><b data-page-node-id="95qABwoAHLkUgtezzY0SFJ">GAD-7（广泛性焦虑障碍量表）</b>由 Spitzer 等人于 2006 年编制，是国际通用的焦虑筛查工具，依据广泛性焦虑障碍的核心症状设计，用于快速评估焦虑症状的严重程度。</div>
+<div class="gd-p" data-page-node-id="oJJTyLlg2RXZP4RjC9o9wG">全表共 <b data-page-node-id="OQRDMZF7rQYEGPHVtiWjBP">7 个条目</b>，采用 0～3 级计分（完全不会 / 有几天 / 一半以上天数 / 几乎每天），总分 0～21 分，可按 5 / 10 / 15 分界值划分为轻度、中度、重度焦虑，在国内外临床与科研中广泛使用，具有良好的信度与效度。</div>
+<div class="gd-p" data-page-node-id="kZqnAmeqqywXgfRWNfvByj">量表版权清晰、可商用；本平台仅作<b data-page-node-id="9NxSAPrEFCvdhMDnedSp95">筛查与自我觉察</b>用途，测评结果需结合临床访谈，<b data-page-node-id="G1SUw9ymvSUyPYKz0ibp7h">不能替代医学诊断</b>。</div></div>
+<div class="gd-sec" data-page-node-id="0mQPGVms0sMMdQ9q3AIQSf"><div class="gd-no" data-page-node-id="mLcYsofFYY1NehieL5fBPc">03</div><div class="gd-h" data-page-node-id="NIQY9jmoKomPKvXCBqQHWH">/ 测评须知 /</div>
+<ul class="gd-list" data-page-node-id="2ra1R2vuWmyiCzrGyJgF3c">
+<li data-page-node-id="8YloBteZTfEcbsPeAZSFZ0">请依据<b data-page-node-id="76eQgL9ST1rOUHIMnHmikO">最近两周</b>的真实感受作答，凭第一直觉选择，答案无对错</li>
+<li data-page-node-id="2ePykRLlCjoivyTXPxvl4r">全程<b data-page-node-id="GF0eZD2Lq6MvyTiRaWyp93">作答免费</b>，约需 2 分钟；中途退出可续答</li>
+<li data-page-node-id="t3e40Ga8jLe43mK5r4W8jv">完成后可免费看到分数与等级，完整解读可用<b data-page-node-id="J5GCU7Leq5TWa63Tjgu8va">每周免费额度</b>解锁或微信支付买断</li>
+<li data-page-node-id="kG8kAAuwE72zerZiFbFQxK">若触及风险题，系统将提供危机求助资源，<b data-page-node-id="LqvpAo29wBHC1nyc2FtIEn">不消耗额度、无付费引导</b></li>
+<li data-page-node-id="RICKC6eIODb8oLDmw5USoL">未成年人需在监护人陪同下使用；结果仅供自我探索，不作诊断</li>
+</ul></div>
+<div class="disclaimer" data-page-node-id="BZHR4z878BScuNWzcFYJ2k">测评仅供自我觉察参考 · 不构成医学诊断 · 数据加密保存</div>
+<div class="gd-cta" data-page-node-id="jYVbShgXgI1CECvm9ayn4b"><button class="btn btn-primary" onclick="go('T31')" data-page-node-id="LC3n48ZV0Jb0ElRs22S5BR">开始测评 →</button></div>
+</div></div>
+<div class="home-ind" data-page-node-id="CxvEOW42VaG1QcYX9QB0ce"></div>
+</div></div></div></div><div id="page-T31" class="hidden" data-page-node-id="3CMJyWWxamqyGpYqd0LIGo"><div class="phone-wrap" data-page-node-id="xS8bDKnxCEquVEfGKu6xFm"><div class="phone-lab" data-page-node-id="fIuXDT2eqSbgoiN0xfyY1S">专业答题</div>
+<div class="phone" data-page-node-id="xUQr1NXuU5HHyEhEzj6qI8"><div class="phone-notch" data-page-node-id="UTT5GP74mXlaLzeSLfHFFo"></div><div class="screen" data-page-node-id="OneDVupr5kMQFJ06BKbS3Y">
+<div class="statusbar" data-page-node-id="GMyPfOhUiQMX1nRCS8PzqQ"><span data-page-node-id="AptQoPMNsFyMlbNt3LkthC">9:41</span><span class="sb-r" data-page-node-id="YMJ7JUPbwrFOEW2B0KPjBY">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="awNf30wuCMtvuld3dqtdwO"><div class="pg" data-page-node-id="C3O5iNNM86pjpm24DR7tp2"><div class="hd" data-page-node-id="Ub2gB0YzvAsJ7KgMqdIv32"><span class="hd-back" onclick="go('T30')" data-page-node-id="DABWsx4HaptSHCmxZQcEiG">✕</span><div class="hd-title" data-page-node-id="HtTIGA5IqfA6gMtMBLKRD5">GAD-7 焦虑筛查</div><div class="hd-sub" data-page-node-id="VAMbLgZTdf7DgOAKKTX1Tg">作答免费</div></div>
+<div class="progress-wrap" data-page-node-id="cJchUZzJrIpMM6fJcW0mqB"><div class="progress-top" data-page-node-id="qOnOWkrAdbaeNybR0wzG3P"><span data-page-node-id="43HMFpDDsg0M4KpmzK7B8o">第 3 题 / 共 7 题</span><span data-page-node-id="AA7fNIFglEruUUSwJOLemQ">约剩 1 分钟</span></div><div class="progress-bar" data-page-node-id="sMuTCp9JGsBxtIgJaxpabk"><div class="progress-fill" style="width:42.8%" data-page-node-id="NwrXdPhdIaYMvC4DksxBz9"></div></div></div>
+<div class="q-card" data-page-node-id="dDbfp88yTy2iHxSa5U8seQ"><div class="q-type" data-page-node-id="VF4nh3YRmkZWnUyFuTNahR">近两周，有多少天受到以下问题困扰？</div><div class="q-text" data-page-node-id="kiTuisfNHSU3TQSYdiMb6v">感觉紧张、焦虑或急切</div><div class="opt" onclick="pick(this)" data-page-node-id="zlribuM6K37lqr9s4ryL0C"><span class="k" data-page-node-id="lOv3v1oBV5AwbQ1PfmoZ4O">0</span>完全不会</div><div class="opt" onclick="pick(this)" data-page-node-id="foHWSZcPFS8s9SkJzShI6h"><span class="k" data-page-node-id="s8u3yVy6nFybWYIi8afcXW">1</span>有几天</div><div class="opt" onclick="pick(this)" data-page-node-id="mDBPni3Wl3sAipbKDD0uQX"><span class="k" data-page-node-id="yY8tjKe0UU7ZzMqlx7T2KC">2</span>一半以上天数</div><div class="opt" onclick="pick(this)" data-page-node-id="hrUF7T5kJpytqeEnBkzCcx"><span class="k" data-page-node-id="OYt6N02u7T7YqZy5tGBtms">3</span>几乎每天</div></div>
+<div class="tiny center" style="margin-top:10px" data-page-node-id="ZeHggeUBunvsCWGjoWIDX9">请按最近两周真实感受作答，无对错之分</div>
+<button class="btn btn-sage" style="margin-top:12px" onclick="go('T07')" data-page-node-id="ddH860WA03F5Zuh3RkGgJx">提交并查看结果 →</button></div></div>
+<div class="home-ind" data-page-node-id="RAT6nd1NjI2X29mTE3NoXg"></div>
+</div></div></div></div><div id="page-T11" class="hidden" data-page-node-id="lwxZTKvwXeBjmbUnqUtB6C"><div class="phone-wrap" data-page-node-id="hPiFfjtTrNq9enQKidLslc"><div class="phone-lab" data-page-node-id="ramVIdSjD9VlrGJgJVMtHN">我的</div>
+<div class="phone" data-page-node-id="NH4t8mEeU88AYtJNiMCFe1"><div class="phone-notch" data-page-node-id="qaHPv1d2U5XvCePSPh99g5"></div><div class="screen" data-page-node-id="n1zkssek9DLy7REh1MFtVF">
+<div class="statusbar" data-page-node-id="751NQhVpU6iVMl6pkjg24H"><span data-page-node-id="Ag0sOYpC7Sde9mc2JUcHB1">9:41</span><span class="sb-r" data-page-node-id="j03aMDkomms6T63Xxx0f7H">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="DAzvu0bltuHw340vbgjLIc"><div class="pg" data-page-node-id="L4POg3DpRZHaE4NsXk8BQ2"><div class="me-head" data-page-node-id="mdZgwYmJT5UwFYVroGofFG"><div class="me-avatar" data-page-node-id="SD3KGKKl3ORCOZCHERoMmt">🙂</div><div data-page-node-id="QwagR3x5iLet636VpCJElF"><div class="me-name" data-page-node-id="B2RB8FU5dWr1ogmDB50Pxu">拾光用户</div><div class="me-sub" data-page-node-id="U1OD27G1OusqroymlsFgKt">已测 8 次 · 加入 30 天</div></div><div style="margin-left:auto;font-size:20px" onclick="go('T16')" data-page-node-id="rltBa6DQ0t4EwNV343r7sO">🔔<span class="dot" style="position:relative;top:-8px;right:-2px" data-page-node-id="CgOW4mZCSB6P25C6jYYzi7"></span></div></div>
+<div class="quota-pill" onclick="go('T20')" data-page-node-id="RZAn6XO2hGBtuvEqaV8BS3"><div class="qic" data-page-node-id="wpDwpts3UlcRCJnpgkD931">🎁</div><div class="qt" data-page-node-id="wP1fjFQUEwrDDDUGl7ayob">本周免费解读额度<small data-page-node-id="vR3dH2Pu4IwioniasJLq6P">专业报告可用次数</small></div><div class="qn" data-page-node-id="EgCxbAnb5jvFrowJ36O8JE">2<small data-page-node-id="VRkWKSpzwaC1LBBCnEJDa7">/3 次</small></div></div>
+<div class="me-grid" data-page-node-id="gMUzIrQH7W6dFKxMoXptE9">
+<div class="me-cell" onclick="toast('我的报告：按时间归档')" data-page-node-id="vWaZziZrRC5dgLYCJZON04"><div class="ic" data-page-node-id="TCAD7GXSOOPpE4YLAtzHDo">📄</div><div class="lb" data-page-node-id="67blk841lFUbjMZohmCSpn">我的报告</div></div>
+<div class="me-cell" onclick="go('T14')" data-page-node-id="Tk29SykdwFMNK3KbfB44FY"><div class="ic" data-page-node-id="2TA97I7Vn4OCdybaZxFYGS">📅</div><div class="lb" data-page-node-id="RzqANtE7XumaZu4YDYnjHC">我的预约</div></div>
+<div class="me-cell" onclick="toast('收藏')" data-page-node-id="rZYurxcihnj47nvwJcPLCg"><div class="ic" data-page-node-id="EIxMdOp55xVLJpvdH4M1Zn">⭐</div><div class="lb" data-page-node-id="twFIlmcws8hXl0qGPouEYq">收藏</div></div>
+<div class="me-cell" onclick="go('T17')" data-page-node-id="IiTvD8H7ikwlYIsEaIPWEy"><div class="ic" data-page-node-id="9YeS3Q1bwEUFkHJT2Lc11V">🛡️</div><div class="lb" data-page-node-id="kC1xqlKjFlmk9uG3uMbgTY">关于与合规</div></div>
+</div>
+<div class="sec-title" data-page-node-id="tMiiobs2VMMCFNHsr8tuiN"><span class="bar" data-page-node-id="vsIT0vPUeHkUlqXSxI3z8R"></span>最近测评<span class="sec-more" onclick="toast('全部测评记录')" data-page-node-id="JzpH5k0V2sHf8WidtERWRf">全部 ›</span></div>
+<div class="record" onclick="go('T07')" data-page-node-id="dhQ7uBYB9DsArgvvS2TRCr"><div class="between" data-page-node-id="iKtmD2qOBm3ymaiHAFtBMG"><div class="rn" data-page-node-id="kc8edtQZvyEQA7BzmGD41J">GAD-7 焦虑筛查</div><span class="pill pill-sage" data-page-node-id="lMQnIlo7X6Gbfc8Q3FY4ka">专业</span></div><div class="rm" data-page-node-id="K03Daid1FKdLIQ3UOaYYBO">2026-11-20 · 轻度焦虑 · 查看报告 →</div></div>
+<div class="record" onclick="go('T06')" data-page-node-id="XfygjKGyEDtYlLKmb6TVa9"><div class="between" data-page-node-id="DrLfQEqVPdC52Bc9Uv9FEG"><div class="rn" data-page-node-id="ckJbTbVW2gk93srUHzHhdb">你的情绪天气图</div><span class="pill pill-brand" data-page-node-id="pVALJdZS7iCLqQYMqrq5OS">趣味</span></div><div class="rm" data-page-node-id="LEAgZajVxwSbw4x2a2QkER">2026-11-18 · 多云转晴 · 查看结果 →</div></div>
+<div class="cta-strip" onclick="go('T12')" data-page-node-id="enqHSqKGPvrvHI2rRcsVE9"><div data-page-node-id="RL4EotGzS9PuGLkO2YHwIP"><div class="t1" data-page-node-id="NX64yqrRqSZGy9SIVOt3as">需要专业支持？找咨询师 →</div><div class="t2" data-page-node-id="OixSCB6VTjTSiLW2IR6eae">持证咨询师 · 1对1倾听</div></div><div style="font-size:20px" data-page-node-id="ej7Xou1mKljcREKv5I5GiL">→</div></div>
+<div class="disclaimer" data-page-node-id="b6dPzDdzoMEHuc9CAXFFym">「记录」已并入本页 · 底部 Tab 为 首页/分类/消息/我的</div>
+</div></div>
+<div class="tabbar" data-page-node-id="EGhCtg07nWKqyyU6duFQVB"><div class="tab active" onclick="go('T01')" data-page-node-id="vftI3V5NA1vEEmtzq3n8GT"><span class="ico tab-ico" data-page-node-id="OtWjEGbAzpa7EHAUT9FO4x">🏠</span>首页</div><div class="tab " onclick="go('T02')" data-page-node-id="PU5Jdr4tzhSYw6ctYG1M9m"><span class="ico tab-ico" data-page-node-id="0OW8HDSjGApGuCHgJLonUP">🧭</span>分类</div><div class="tab " onclick="go('T16')" data-page-node-id="6h3US1UcYgQv8O9sDDxYpb"><span class="ico tab-ico" data-page-node-id="szT5FTo2WWKEs0rCuGCiO6">💬<span class="dot" data-page-node-id="wSrub0CHmSS5f08rm9lAaG"></span></span>消息</div><div class="tab " onclick="go('T11')" data-page-node-id="uc3sFYIkFQvSTf0IMNbPGH"><span class="ico tab-ico" data-page-node-id="yFKJ35byyvDvDQiFvLKsYy">👤</span>我的</div></div><div class="home-ind" data-page-node-id="rrSrermpo9AXG4XM758AOD"></div>
+</div></div></div></div><div id="page-T12" class="hidden" data-page-node-id="tbW6owqEpaLFLeDAmxcnqo"><div class="phone-wrap" data-page-node-id="QU1rTLpFDGvwZfQHHhHeyi"><div class="phone-lab" data-page-node-id="HWGTujtTtBvAxvMdO9b6uH">咨询师</div>
+<div class="phone" data-page-node-id="9FGo0WyaSK8zB7eIK1dsYg"><div class="phone-notch" data-page-node-id="XIjy3gk3JkLLeV0AtkMy5Q"></div><div class="screen" data-page-node-id="yGhYQ4QEL6EQ64NNlRgBl7">
+<div class="statusbar" data-page-node-id="QSZOsmGGviqwmYuI3uiiAC"><span data-page-node-id="wzsdd1kHayt2fBQCjbUbgk">9:41</span><span class="sb-r" data-page-node-id="zUmwrknUGgE4wCGoOMQt38">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="eRaQi3Rhp0Qn22AkjCZFQC"><div class="pg" data-page-node-id="Bp5yfrOV2FFTxMM25DgxPZ"><div class="hd" data-page-node-id="d8j8Na5uAddAwzGUfmPff3"><span class="hd-back" onclick="go('T01')" data-page-node-id="LZG0YWSqID8Xp75l7MLfCL">‹</span><div class="hd-title" data-page-node-id="mqKUGdG2N8Ap9wtRdopnip">找咨询师</div><div class="hd-sub" data-page-node-id="yEDNSmnAqmIhXqMiiPrdEE">持证 · 专业 · 保密</div></div>
+<div class="entry-note" data-page-node-id="UyiUvklN6PB4CF6jDpZtF8">📍 入口：首页「找咨询师」卡片 · 专业报告底部 · 我的页「我的预约」· 高风险提示页（中性引导）。非底部主 Tab，属专业转化二级入口。</div>
+<div class="counselor" onclick="go('T14')" data-page-node-id="zlYfHZegGCEWI7VTB3MywU"><div class="avatar" data-page-node-id="wfCEfYwLMdBc8lAnphDGoD">👩‍⚕️</div><div data-page-node-id="mCMZjAWHQb1YJYlQVhRYTQ"><div class="c-name" data-page-node-id="Zx6UDqbikiJ2nSAHRsCUBD">李老师</div><div class="c-title" data-page-node-id="c6oxMolW6trJVeUuxv2Kcj">国家二级心理咨询师 · 8年经验</div><div class="tiny" data-page-node-id="zsBf4xpqdHBm87r2irgplQ">擅长：情绪管理、焦虑缓解、自我成长</div><div class="c-tags" data-page-node-id="S7hNwNxFWFgVulSadEZO9U"><span class="c-tag" data-page-node-id="nMDHsgkAvgnbiAdVe3gMn8">情绪</span><span class="c-tag" data-page-node-id="Gqy64vInWUkVMbCdNNfIID">焦虑</span><span class="c-tag" data-page-node-id="HS3EiSqD28cPz8sejUmB30">认知行为</span></div></div></div>
+<div class="counselor" onclick="go('T14')" data-page-node-id="K75IuRpR8LNbmhlefPnRHR"><div class="avatar" data-page-node-id="6clToXjopGRGgW0q3eO2Tr">👨‍⚕️</div><div data-page-node-id="36ewfGfFwKwiHW8msNaPTq"><div class="c-name" data-page-node-id="d5nxZ2GIWs7RSqK4RAKp08">张老师</div><div class="c-title" data-page-node-id="JhZWbsHna19aAkVlWAT3Tr">国家二级心理咨询师 · 12年经验</div><div class="tiny" data-page-node-id="csDBLlbuldW5nclVRX7M0i">擅长：亲密关系、原生家庭、压力疏导</div><div class="c-tags" data-page-node-id="kfMz5K0oOkct3pRPIF4KDC"><span class="c-tag" data-page-node-id="tuTQDg0IDZ7AoBecYVy4Va">关系</span><span class="c-tag" data-page-node-id="4kApUYghoK1EPFD1vNxmJo">家庭</span><span class="c-tag" data-page-node-id="nZa20r9580pCdDQkWq0q75">压力</span></div></div></div>
+<div class="info-box" data-page-node-id="gFaHZ26kjLNHU4lFouWWNp">🛡️ 所有咨询师资质已核验 · 遵循心理咨询伦理规范 · 你的对话内容加密存储</div></div></div>
+<div class="home-ind" data-page-node-id="B3ok5Ru2dfvDz23BR7jOQk"></div>
+</div></div></div></div><div id="page-T13" class="hidden" data-page-node-id="qwf7XC3ISKe6l28q7baYqR"><div class="phone-wrap" data-page-node-id="xbP7gJrBI9qCsSuAPPdfve"><div class="phone-lab" data-page-node-id="Fx8xtwyAf5BCOOxHtKVhQ6">咨询详情</div>
+<div class="phone" data-page-node-id="zBcpvUmEOfBdDeNheT7G9e"><div class="phone-notch" data-page-node-id="3QSvVq3CpFurtMexN5bcLg"></div><div class="screen" data-page-node-id="cZEiQvhlurQKDTlkcUZw9p">
+<div class="statusbar" data-page-node-id="KysgTeu5Iog4mVcpsltlHw"><span data-page-node-id="Kpv5sSoaf9J8gT8HabVckG">9:41</span><span class="sb-r" data-page-node-id="8QFK0JIQqobHRKPCWGJVL4">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="y2lcqh9ZcCEKqswwJ1mbPK"><div class="pg" data-page-node-id="NkVmUT2gHW0w4q4UBofyV2"><div class="hd" data-page-node-id="RBVOb6kZSR2lKbRyAKH4ox"><span class="hd-back" onclick="go('T12')" data-page-node-id="kcVbCSfA0EnSadqXDYYiV3">‹</span><div class="hd-title" data-page-node-id="M8VfB3sYMDs7P2PhXwBBF3">咨询师详情</div></div>
+<div class="card" style="text-align:center" data-page-node-id="7BTuAPdt8i22Vd23wr8Hij"><div class="avatar" style="margin:0 auto 8px;width:64px;height:64px;font-size:30px" data-page-node-id="cruEbHi2Zjiu2fCiaocFCQ">👩‍⚕️</div><div class="bold" style="font-size:15px" data-page-node-id="4UVkaw2yrXoH4Asxxv3R8Q">李老师</div><div class="c-title" data-page-node-id="r9qRHYY2rVhBehKMm8nHSy">国家二级心理咨询师 · 8年经验</div><div class="tiny" style="margin-top:8px;line-height:1.7" data-page-node-id="qS2R8UtNnu070jAimfXjsh">专注情绪与焦虑议题，累计咨询 2000+ 小时。风格温和、耐心，善于倾听与陪伴。</div></div>
+<div class="card" data-page-node-id="IsTHdnmBHC5NwY0AbHqsAY"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="zALtS0S83lwd5GimZhbAHp">选择服务</div>
+<div class="opt" onclick="pick(this)" data-page-node-id="NFMX5Mdcjcw9gPexCLeEjf"><span class="k" data-page-node-id="4DrGfC7x0wzsxPhou5K1a6">1</span>倾听陪伴 · 50分钟 · ¥199</div>
+<div class="opt" onclick="pick(this)" data-page-node-id="GUhBI2EJiqRIP6n59ca2hb"><span class="k" data-page-node-id="pjF98fzBX8XFRKBHLWzNPH">2</span>深度咨询 · 50分钟 · ¥299</div></div>
+<button class="btn btn-primary" onclick="go('T14')" data-page-node-id="vJGYvvbCer027aUXKdQc4X">立即预约</button>
+<div class="disclaimer" data-page-node-id="H4eaHj2RF9SE164DdNtWMU">咨询预约遵循平台服务协议与隐私政策</div></div></div>
+<div class="home-ind" data-page-node-id="AiSQqmDPzBo9tLyGqPnFlf"></div>
+</div></div></div></div><div id="page-T14" class="hidden" data-page-node-id="fvGoCJSTiehKJtHmiUy6jq"><div class="phone-wrap" data-page-node-id="cqhmnTInl4DZFEmS1AGZgx"><div class="phone-lab" data-page-node-id="VXcxuDHAdmVWI0sVEd1cYf">预约成功</div>
+<div class="phone" data-page-node-id="rVSK6M1vnC4zzNoMprPz7n"><div class="phone-notch" data-page-node-id="GcDfPy4elw0SG8JyHS5Vze"></div><div class="screen" data-page-node-id="xcGLDUlRm9tDKyBtE4HqB5">
+<div class="statusbar" data-page-node-id="QFhC6bSdaqCZAHXL9P4Bhq"><span data-page-node-id="78KZ6Am7Td6a9DyPrM4wHY">9:41</span><span class="sb-r" data-page-node-id="m9f98VM1U0z7ZkCTEJkGQp">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="04e4VFcF8cz0SQbx5z4Wd4"><div class="pg" style="text-align:center;padding-top:50px" data-page-node-id="KIkEbia8gRg0hcxd87A6nx"><div style="font-size:60px" data-page-node-id="Cs4hoi2aFSLQyl2xc2SZv5">✅</div><div style="font-size:18px;font-weight:700;margin:14px 0 6px" data-page-node-id="zDQq9c0VC2SgNy88Yn2V78">预约成功</div><div class="muted" data-page-node-id="eR6z6uyfGl4uXc8lDCr9J5">李老师 · 倾听陪伴 · 50分钟</div>
+<div class="card" style="text-align:left;margin-top:24px" data-page-node-id="UooEw0odwfdqp0D0Lrz7Ch"><div class="between" data-page-node-id="WdZhQORqa0l4cveCiceACf"><span class="muted" data-page-node-id="BsHqiCZE9f6zQdcprOuXrZ">服务时间</span><span class="bold" data-page-node-id="MVHOT7bOrCwdK89x4prze4">待咨询师确认</span></div><div class="between" style="margin-top:10px" data-page-node-id="MGLhNj8gyW2ovslLXC84Tj"><span class="muted" data-page-node-id="xs6RnYK50SAEupxj3MLe3W">订单号</span><span class="bold" data-page-node-id="yaLgVZctL3KvQHbwRVMWwW">SG20261124001</span></div><div class="between" style="margin-top:10px" data-page-node-id="urDX0QnWWC1j5bHgxBYohL"><span class="muted" data-page-node-id="zqgeJtUsxDHdGbMACq7LSd">支付方式</span><span class="bold" data-page-node-id="AFNRi0gdKmaictNdA3FGgM">微信支付 ¥199</span></div></div>
+<div class="info-box" style="text-align:left" data-page-node-id="Qsdr1rwT0UDKyb5rSDQwg7">💬 咨询师确认后，你将在「消息中心」收到提醒。请留意通知。</div>
+<button class="btn btn-primary" onclick="go('T11')" data-page-node-id="UdOnZqyxLrYrALHBj86J1p">查看我的预约</button></div></div>
+<div class="home-ind" data-page-node-id="CKw9OlMVVKptRfACzraBUY"></div>
+</div></div></div></div><div id="page-T15" class="hidden" data-page-node-id="O9Uy9gmr0o4tvKCnhI78Rz"><div class="phone-wrap" data-page-node-id="p9GX8PAMSu8MqQkankGwwv"><div class="phone-lab" data-page-node-id="LpvmvXhDwuFA9P7Oy1Japp">风险提示</div>
+<div class="phone" data-page-node-id="K3tAsjIVVtuQodOAPIUXE9"><div class="phone-notch" data-page-node-id="SZoBZzCCDgctqBivOU0R7f"></div><div class="screen" data-page-node-id="e7yZY6WC2dFgehaL6vYQ2O">
+<div class="statusbar" data-page-node-id="dfnXtYSJevaUIy1H7LdddW"><span data-page-node-id="Wi9mrUjgBTMc2vGcAIZeEX">9:41</span><span class="sb-r" data-page-node-id="K5PGNe5aeoFTICTaQe0WIJ">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="hHXF20iSzXjPGN6N4WDPuB"><div class="pg" data-page-node-id="6GbiM8VpD1DEjCNBfsMfWa"><div class="hd" data-page-node-id="QDoow0pw17GZaFbEm2HEPT"><span class="hd-back" onclick="go('T01')" data-page-node-id="xWnsEacmdZcNtprha2SA6w">✕</span><div class="hd-title" data-page-node-id="ORDwxqM7DRDwKfmieKMuWl">温馨提示</div></div>
+<div class="risk-alert" data-page-node-id="t9SfAhU7HzFIwDjIQieY32"><div class="rt" data-page-node-id="4I1c85FoQ7XdSiHK3iRL23">⚠️ 我们注意到你的回答</div><div class="rd" data-page-node-id="7ykwJsAD2HD27o8l7mKT4z">你刚才的回答让我们有些担心你现在的感受。量表结果不能替代专业判断，如果你正在经历困难，请考虑与专业人士聊聊。</div></div>
+<div class="card" data-page-node-id="hIxzWT1Xg8wRRtdc1kI4gJ"><div class="bold" style="font-size:13px;margin-bottom:10px" data-page-node-id="vTff61A7ox5eLMMYoj1A4X">你可以寻求帮助：</div><div class="muted" style="line-height:2" data-page-node-id="9FYMYsqkEzJPIuN9H7eUoW">📞 全国24小时心理援助热线：400-161-9995<br data-page-node-id="gepdE2xfwv2PmrhMvZgVMU">📱 北京心理危机研究与干预中心：010-82951332<br data-page-node-id="134xXGQJl7EPx6KE1xqlo9">🤝 或预约平台持证咨询师进行一对一倾听</div></div>
+<button class="btn btn-sage" onclick="go('T12')" data-page-node-id="pVR4z2tlnhrfetxAcEnZpn">看看咨询师</button>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="go('T01')" data-page-node-id="ERh1blLGkauXAQGFPu59DP">返回首页</button>
+<div class="entry-note" data-page-node-id="UO8RidgMY9R7e2J4sntfPp">📍 本页<b data-page-node-id="lvuENgIcUNA32G7A0JTmop">不是主动入口</b>，无导航可达。它由<b data-page-node-id="2TMP7gU80PDxNrNGN4gqBL">专业量表答题触发</b>：当用户在 PHQ-9 第 9 题（自伤/轻生念头）等风险题选择非"完全没有"时，系统立即硬中断并跳转至此（G-23）。可在 T23 演示触发路径。</div>
+<div class="disclaimer" data-page-node-id="ka2esQScE7rDw4SUfeVOu5">此页面不展示任何营销或付费内容（G-23 硬中断）</div></div></div>
+<div class="home-ind" data-page-node-id="Rn8ItGlB0O69JDtQnBkMt3"></div>
+</div></div></div></div><div id="page-T16" class="hidden" data-page-node-id="lxXmGD17ZEslZJZu3PIj0Z"><div class="phone-wrap" data-page-node-id="QCZrajIWJHQwu83A13wTza"><div class="phone-lab" data-page-node-id="z4pqMm9fEzcnBM8uKLLFj3">消息</div>
+<div class="phone" data-page-node-id="dYAE8cpyURfQ5alZvRckt1"><div class="phone-notch" data-page-node-id="FGxto7luTO41ohB2mgVkAE"></div><div class="screen" data-page-node-id="rNfCSXO8aVJl9bEwXq47OM">
+<div class="statusbar" data-page-node-id="Eii6ZzQV8koorlS4UjO2ci"><span data-page-node-id="JGd0OPSClxyArNqblQOxAN">9:41</span><span class="sb-r" data-page-node-id="YhrJyTGDlJvA0iDmS94CPV">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="Nb3yTrol3JG6DoZZfaf3WE"><div class="pg" data-page-node-id="53lAb2HoOxpaIINvbcsH9X"><div class="hd" data-page-node-id="xkWzibTelZxar4oAZgAStD"><span class="hd-title" data-page-node-id="qgpDget6ALavoMfv4uBpFd">消息中心</span></div>
+<div class="listcard" data-page-node-id="iFZ6vafs98yErw72EA0HjI"><div class="listcover" style="background:var(--sage)" data-page-node-id="uaFnFAnJ8cPqDLGSszxC1d">📅</div><div data-page-node-id="FoDcqOICMaYeE0tHonpwUg"><div class="bold" style="font-size:12px" data-page-node-id="2CyNucaPkXdixuhp9AUplh">预约确认</div><div class="tiny" style="margin-top:3px" data-page-node-id="CMb0yvFQrTcWIfcnFvg8ft">李老师已确认本周六 14:00 的咨询</div></div></div>
+<div class="listcard" data-page-node-id="AKVdRBgeqsTEmqGJoiYlbu"><div class="listcover" style="background:var(--brand)" data-page-node-id="DdEkQCwSHldTq8rsoFOaVE">📋</div><div data-page-node-id="qp3DN1E4rNbY2H2kZ5gzRU"><div class="bold" style="font-size:12px" data-page-node-id="P0pYJbr7nlzKHdrC6OzGfv">报告已生成</div><div class="tiny" style="margin-top:3px" data-page-node-id="CxtFLhvoGoIHt9P00Z08oD">你的 GAD-7 焦虑筛查报告可查看</div></div></div>
+<div class="listcard" data-page-node-id="wvI8GEekxYr5C8sowJ6pG7"><div class="listcover" style="background:var(--gold)" data-page-node-id="Tc05FxnoNAMB4kjeJFxwFQ">🎁</div><div data-page-node-id="TXLSYBaJpkHFfW3t1Rv2zh"><div class="bold" style="font-size:12px" data-page-node-id="sZxmP0FIJjnr7oMI7PDctl">每周一测上线</div><div class="tiny" style="margin-top:3px" data-page-node-id="DQVlL1CN5GrjNqrwmfwuei">本周：你的松弛感指数</div></div></div></div></div>
+<div class="tabbar" data-page-node-id="6Fqn3nH60kiyouKreovWBB"><div class="tab active" onclick="go('T01')" data-page-node-id="c6mYGixuz7dTFSm8gjDR8U"><span class="ico tab-ico" data-page-node-id="03SUtmju5iwYBRrkKHsc9x">🏠</span>首页</div><div class="tab " onclick="go('T02')" data-page-node-id="WVwjIICqhKzMW9mMXyLstz"><span class="ico tab-ico" data-page-node-id="mRoafzGjMKqvNSjH1FTnnM">🧭</span>分类</div><div class="tab " onclick="go('T16')" data-page-node-id="OsPtptBKLtkwJ4PA9y1aNB"><span class="ico tab-ico" data-page-node-id="xlfpuNtDqQUINkUy5TCgFj">💬<span class="dot" data-page-node-id="syiTQLJGZFhPUsMpdBN6CX"></span></span>消息</div><div class="tab " onclick="go('T11')" data-page-node-id="uuoCWWbqiQMQh7HdpgX2aD"><span class="ico tab-ico" data-page-node-id="DZ9H8QwCklW8baUTtNcSVC">👤</span>我的</div></div><div class="home-ind" data-page-node-id="eWTmUC6r4LdHipwbXniMV7"></div>
+</div></div></div></div><div id="page-T17" class="hidden" data-page-node-id="sjD5jv3XdiwNpcVEKPaaHb"><div class="phone-wrap" data-page-node-id="pK0aG9cjYgwxc6wsnkknSQ"><div class="phone-lab" data-page-node-id="u3FIxmaH34g92nwWewpc71">关于与合规</div>
+<div class="phone" data-page-node-id="SYV3jsr72aUZWAcsdCBqcw"><div class="phone-notch" data-page-node-id="aijmPmFUDKdmB1Gtz4B9qt"></div><div class="screen" data-page-node-id="5oGgOcGEAQWpf5s1IXwJbn">
+<div class="statusbar" data-page-node-id="FAHfLNFsoCU5KEzMVJF8Bs"><span data-page-node-id="QKrLgdXNr5tEns8ptCEVag">9:41</span><span class="sb-r" data-page-node-id="jY6eccjQ1d2j9YlPBCJNJg">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="0vxJngOZ9zIGsCaYYtkLHT"><div class="pg" data-page-node-id="8LFdSovw86yJdvAluROQjt"><div class="hd" data-page-node-id="3TUnjuIs7SHWsGmnzXg7kI"><span class="hd-back" onclick="go('T11')" data-page-node-id="qJTZMBcEPGrIBp1Jck7uNh">‹</span><div class="hd-title" data-page-node-id="c5NLt2vTjTH6SCHP0JfOUz">关于与合规</div></div>
+<div class="card" data-page-node-id="AHJ48nZ6QKPFCTVa01g9a3"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="F4RxRohzzypPXzz54Fp5u5">🛡️ 我们的承诺</div><div class="muted" style="line-height:1.9" data-page-node-id="G5UKZKwRwcD3LHfQgCVVgp">· 趣味测试仅供娱乐与自我探索<br data-page-node-id="EFcI8J9eJ0ADFJIaO1gISE">· 专业量表需结合临床访谈，不作诊断<br data-page-node-id="r6F5dv6Tau3DVU6ERcufcs">· 心理测评数据加密存储，未经授权不用于其他用途<br data-page-node-id="cUvH67mkweXaO5wmhZsHoo">· 咨询师资质均已核验，遵循伦理规范<br data-page-node-id="Es2bBm5Izq3yl9qgUNxUZ4">· 不贩卖焦虑、不贴标签、不诱导消费</div></div>
+<div class="card" data-page-node-id="QFGqDs8ewIkJzau0Jnrmvz"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="GWMRrNeYPRl4DHrH19BRbC">📋 资质与版权</div><div class="muted" style="line-height:1.8" data-page-node-id="3QTY7EbpLrXcMeLMG5E9Kg">专业量表均来自公开授权渠道，未获商业授权的量表不予上线。图片趣味题版权自有。</div></div>
+<div class="card" data-page-node-id="vx44fBB5UKtqtXMhHej78g"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="n4oBmtLVu8briD4hqWa0XV">🔒 隐私政策</div><div class="muted" data-page-node-id="u4jAPAuoiReQUZJdzNGXba">详见《拾光心理隐私政策》与《用户服务协议》</div></div>
+<div class="disclaimer" data-page-node-id="PDkZfZNqsE9QgaMLfjEwF2">拾光心理 Seeksoul · 让每一份情绪都被温柔看见</div></div></div>
+<div class="home-ind" data-page-node-id="oACH6wZv0mgYXQlj1VF3Em"></div>
+</div></div></div></div><div id="page-T18" class="hidden" data-page-node-id="NYnqrM6NIvsyRLFAI0BP0Q"><div class="phone-wrap" data-page-node-id="EjRL9uDJDlQ5cV1kJmchST"><div class="phone-lab" data-page-node-id="ZAS2EH6unxOqS9CGiXbm6U">搜索</div>
+<div class="phone" data-page-node-id="6UUz1mVZa5ulrEwfEi42pM"><div class="phone-notch" data-page-node-id="vqgkXEUZ2R3rdwSoEtKFYm"></div><div class="screen" data-page-node-id="YakbICO6n2HAbOnZorIJ6s">
+<div class="statusbar" data-page-node-id="UoEvzPGrYMSrus2hD77mtp"><span data-page-node-id="usel3cJQowS8B1ZgugQFBT">9:41</span><span class="sb-r" data-page-node-id="RSa75Paa6l2yTdXZYZno4f">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="fRpzOXfJNgq1Bj1Zfc7XOr"><div class="pg" data-page-node-id="PHKA85JsIVZnqCqFGzEEDk"><div class="searchbar" style="margin-top:6px" data-page-node-id="Dcpbhf06PPN0xLczWAoidv">🔍 输入测试名称 / 分类</div>
+<div class="sec-title" data-page-node-id="qjNhGTBFK5JC2SPJryNKpV"><span class="bar" data-page-node-id="2GP7xIdFR49fUA55QpsUX4"></span>热门搜索</div>
+<div class="row" style="flex-wrap:wrap;gap:8px" data-page-node-id="8kbciIWJMBV1jCHehFnO22"><span class="pill pill-brand" data-page-node-id="5FabAaQGSEs4LTQDR024Ts">情绪天气</span><span class="pill pill-brand" data-page-node-id="FRxQLr1dyS5mERgdIEFzrk">焦虑自测</span><span class="pill pill-brand" data-page-node-id="F5VlDq4Px6YLzgwPvuoIVv">治愈系人格</span><span class="pill pill-sage" data-page-node-id="DZPKcFc8zG0B3sny0Hvt5e">脑力挑战</span><span class="pill pill-gold" data-page-node-id="aRwCFTKfpfmY6Vaz9ywVpT">社交电量</span></div>
+<div class="sec-title" data-page-node-id="x0zbHdcjK2ay8cX7mD8Hxb"><span class="bar" data-page-node-id="YggQvABxQq6ZqekCCWWRpc"></span>搜索结果</div>
+<div class="listcard" onclick="go('T03')" data-page-node-id="kq9cRuORW3zFQt60l5dbX6"><div class="listcover" style="background:#E8A87C" data-page-node-id="nHjIPfIaOFJLBs8MIgVxJI">🌤️</div><div data-page-node-id="7UQivNqwMekQPEIvqWfdW5"><div class="bold" style="font-size:12px" data-page-node-id="K1Uj6a5Y89IZq0zAxDfwXz">你的情绪天气图</div><div class="tiny" data-page-node-id="DUCZmpTCJh95vhjA7cJ1dW">情绪 · 8题</div></div></div>
+<div class="listcard" onclick="go('T05')" data-page-node-id="vozokxLVq4D9Jrqo2rgKeK"><div class="listcover" style="background:#6E9083" data-page-node-id="C1ONFC7k2FxFXQhBdMQeTC">🧩</div><div data-page-node-id="zMB6EFb5YtJO4Bj3BKGFVt"><div class="bold" style="font-size:12px" data-page-node-id="BKFrVmcnVtRcEOZRVMUF7w">脑力闪光挑战</div><div class="tiny" data-page-node-id="Sv4EE2LdiGKGnMClV5GIbl">图片脑力 · 12题</div></div></div></div></div>
+<div class="home-ind" data-page-node-id="kY5mGCcAQASXf1mVDMYJKU"></div>
+</div></div></div></div><div id="page-T19" class="hidden" data-page-node-id="iIGlZTeCEAmqX9Sy6aHzUl"><div class="phone-wrap" data-page-node-id="NOMT3LEgJDtgbcdWK1dTAk"><div class="phone-lab" data-page-node-id="JwdLxTCwpfpCDRTX6igjkG">看视频解锁</div>
+<div class="phone" data-page-node-id="N8VfOUngSgi4Xt8P7ZOBf4"><div class="phone-notch" data-page-node-id="Xw7Cl3ANFuDAM1MGCP9B3S"></div><div class="screen" data-page-node-id="TQUjOdwzaoc41KMhD6ypZj">
+<div class="statusbar" data-page-node-id="c44oed0a8MrICmeSE7RAN8"><span data-page-node-id="NbyxBKo02ee79bzikzgO5f">9:41</span><span class="sb-r" data-page-node-id="zXI9mRh1G9gjQAP4ZksKLj">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="8L8OWx6HVDGwKlY2cArA5B"><div class="pg" data-page-node-id="ewQGCJZFnte1ieyCuJDTJs"><div class="hd" data-page-node-id="QQBjtrnNFSSU5NQnoZW8S9"><span class="hd-back" onclick="go('T06')" data-page-node-id="wbtlmcJpJyKb4tL45yFJDD">‹</span><div class="hd-title" data-page-node-id="SRkVak0s15SDOoChhML5xd">解锁完整结果</div><div class="hd-sub" data-page-node-id="oSCgFxOkHa8peaCltsJrPZ">趣味测试</div></div>
+<div class="result-hero" style="background:linear-gradient(135deg,#E8A87C,#D98657)" data-page-node-id="CiMoeDM934bEHK8UmONva1"><div class="glow" data-page-node-id="eMuN8PXQSEaHruUABxTN9e"></div><div style="font-size:40px" data-page-node-id="k2jGxJfA8l3jYjElhrVkml">🎬</div><div class="result-type" style="font-size:20px" data-page-node-id="IPcjViMySHLaMJAlhWvtOL">看个短片，免费解锁</div><div class="result-en" data-page-node-id="ydniv7HwZSTAQU2eC7jRsr">WATCH TO UNLOCK</div></div>
+<div class="card" style="margin-top:10px" data-page-node-id="vbzJAhdPHlJErQDe5ebjip"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="2HvDQd58xCgDlFYMPWBSoN">🎬 看一小段视频，解锁完整结果</div>
+<div class="muted" style="line-height:1.7" data-page-node-id="9MxNlS5uSsj0SAJpJ82GZ7">趣味测试<b data-page-node-id="EE7duWrwx0NUDmaXGfiFNG">完全免费、无付费墙</b>。如果你愿意，可以看一段约 15 秒的视频支持我们，看完即解锁更完整的趣味结果；也可以直接关闭，精简结果照常保留。</div></div>
+<button class="btn btn-primary" onclick="toast('激励视频播放中…（原型演示，看完即解锁）')" data-page-node-id="qvC2QuFbSw7SvlzBVuHFBn">▶ 播放视频并解锁（免费）</button>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="go('T06')" data-page-node-id="mazrElQ7cipmPIQcdeKCWa">暂不观看，返回</button>
+<div class="card" style="margin-top:12px;background:var(--sage-soft)" data-page-node-id="y8eSUszIwgZHB0loDFXuu3"><div class="tiny" style="color:var(--sage-deep);line-height:1.7" data-page-node-id="iEDfcfEVpkXgSaEFXBFqfc">ℹ️ 广告仅出现在趣味测试。专业量表测评、测评报告及高风险用户场景<b data-page-node-id="tQ8QDu1b6Xr8Fkv6wYJtRk">不展示任何广告</b>，保护专业体验与合规底线。</div></div>
+<div class="disclaimer" data-page-node-id="9CN9mvbrFp338fSCLY8Yfn">广告为自愿观看 · 不看也可查看精简结果</div></div></div>
+<div class="home-ind" data-page-node-id="OP8e91PNN95ITdrmq6SWR4"></div>
+</div></div></div></div><div id="page-T20" class="hidden" data-page-node-id="QfybV0YmBcCMBcFjzDNDAa"><div class="phone-wrap" data-page-node-id="Tpqr7yfejx4hJyT7UnxkIl"><div class="phone-lab" data-page-node-id="oYU043PwmrALKfjYNmwh4v">免费额度</div>
+<div class="phone" data-page-node-id="z7xieGGCncvkVz65s1vu7r"><div class="phone-notch" data-page-node-id="yDojDN6jg8H3G2jvYJXWPi"></div><div class="screen" data-page-node-id="r1ifGDKZLnFsVNWu7OHtf1">
+<div class="statusbar" data-page-node-id="a7gymxguOEKZp488OaCkLW"><span data-page-node-id="JcxusyBvMnXj8lPd4IjXcL">9:41</span><span class="sb-r" data-page-node-id="SUicCJAJ4rRmAkOunajDbf">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="f7RvmCQymyxpDEfA4ty8hm"><div class="pg" data-page-node-id="yLdL5T6b7HiAlU8taWt30N"><div class="hd" data-page-node-id="2N9MBDAj0CtSOxiSFcHU0M"><span class="hd-back" onclick="go('T11')" data-page-node-id="MzrPnqUOjpW2YEMHlQnojf">‹</span><div class="hd-title" data-page-node-id="SypbyUYUK5tvOJLuUPJfLB">免费额度规则</div><div class="hd-sub" data-page-node-id="6LCpVuk4kzMynhfeDCXKBt">专业报告</div></div>
+<div class="quota-big" data-page-node-id="m2fKxnjZAZz1aqtyGR0wRs"><div class="qbn" data-page-node-id="GWylb7cyKwHplByqpqwuDz">3</div><div class="qbl" data-page-node-id="Oh7dEJkZUzhyAVHQ58ttC1">每周免费解锁次数</div><div class="qbr" data-page-node-id="ZXcuYqqqNtSyeRpxX9ueaj">每周一 00:00 重置 · 本周还剩 2 次</div></div>
+<div class="card" data-page-node-id="Dl6wpQyitjEVxPvTPEgIU7"><div class="bold" style="font-size:13px;margin-bottom:10px" data-page-node-id="4IZDAOq10W33GVTe9pgcTs">📖 规则说明</div>
+<div class="rule-line" data-page-node-id="7GmfMQ36wIvxNnSF7cwNmx"><span class="rl-dot" data-page-node-id="4tQBuO9JqP7vYBj34CiRC3">·</span><span data-page-node-id="v6MNmpi25XGLinyQd75UCY">每周 <b data-page-node-id="zWujqKEkpkzROUlG6I6aFM">3 次</b>免费额度，用于解锁专业量表的完整报告。</span></div>
+<div class="rule-line" data-page-node-id="4c3BamIq3I4Lfa7mPKRzcM"><span class="rl-dot" data-page-node-id="Mos0J2hQUdeKsOiZyvq3SO">·</span><span data-page-node-id="e2y0FHFzz9JYyLRGwltrPk">同一份报告<b data-page-node-id="wWv4TTG0hmv4jiylXievYA">重复查看不扣次数</b>；只有首次解锁才消耗 1 次。</span></div>
+<div class="rule-line" data-page-node-id="tsxlgd8MlXm4sCUROnEPTC"><span class="rl-dot" data-page-node-id="8rmcgERdqZrwsbNqOlMLx0">·</span><span data-page-node-id="m5jjfpvMK4RqJ2eCzPM1cF">额度用完可选：看激励视频当日 +1（每日上限 2 次）、分享给好友每周 +1、或微信支付 ¥9.9 买断单份。</span></div>
+<div class="rule-line" data-page-node-id="Bf50YoapPDBD04vfJQTWWV"><span class="rl-dot" data-page-node-id="5HQZynLwxrB0gooTIRbz71">·</span><span data-page-node-id="MPHYf5XfZfiIZveXIGbsy2">每周一 00:00（北京时间）自动重置，不累计、不结转。</span></div>
+<div class="rule-line" data-page-node-id="ayueLc5Vm8pQ98AsWw9CE9"><span class="rl-dot" data-page-node-id="jDzWvsiTuty26VUknKzOyw">·</span><span data-page-node-id="LJ65vwKNbZo6yjyFK6cTCU"><b data-page-node-id="vX2EPoJDJvcM3jrFgUaCv6">高风险用户不耗额度</b>：触发风险题直接提供危机求助资源，不做任何付费或额度引导（G-23）。</span></div></div>
+<div class="card" data-page-node-id="E21nXchKKroHvXoQUFXM4D"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="e6EBFlRXAhzZ62pNgcsc6Y">🎯 为什么是"每周 3 次"？</div><div class="muted" style="line-height:1.8" data-page-node-id="54CjzSMyVzvBOsCIjI4StD">心理测评是低频、需要沉淀的需求，按周给额度既够用又不浪费；每周一重置也与"每周一测"的更新节奏呼应，帮你形成温和的自我觉察习惯，而不是制造焦虑。</div></div>
+<div class="hook" onclick="go('T22')" data-page-node-id="BbGD5pS8iIXPELGrGoiQXC"><div class="ht" data-page-node-id="bB4XdD0zzI6c8BFFFtuiWE">💳 想永久保存报告？</div><div class="hd" data-page-node-id="8iR2J7hBZETCKPQi5msTSC">了解微信支付买断流程、支付安全与退款规则。</div><div class="pill pill-sage" data-page-node-id="PghWbNVeRBsM814fv5CX4Y">查看说明 →</div></div>
+<div class="disclaimer" data-page-node-id="loqtLfJwztf85ItAzE6yUB">规则以产品实际运营为准 · 分享为可选激励不做强制</div></div></div>
+<div class="home-ind" data-page-node-id="JjJUIoESUbduf3zpFYA5Tw"></div>
+</div></div></div></div><div id="page-T22" class="hidden" data-page-node-id="uA27SGp5V7NYJ1WcH8edKY"><div class="phone-wrap" data-page-node-id="NdPDmGFbKXxDTi7TChoIKj"><div class="phone-lab" data-page-node-id="IXPHqkgIOTVJjqYPi3fb3A">支付说明</div>
+<div class="phone" data-page-node-id="Yw5dZLDtAml0bm4orwHAZD"><div class="phone-notch" data-page-node-id="J4of1r11zlIE3rTB8viPqR"></div><div class="screen" data-page-node-id="YxZw6p6Uo9QjUoWg3M7JTM">
+<div class="statusbar" data-page-node-id="vJLrok2BHhk52p6TqUP0dS"><span data-page-node-id="1YYtpPIHdhooMfIFYEPDJg">9:41</span><span class="sb-r" data-page-node-id="AakNP8ssFM2D5FNw3Q6A8e">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="8xVtYuX7fR12Plx2FekmwX"><div class="pg" data-page-node-id="rQeQjBhgY7HuiNPrsoOfKy"><div class="hd" data-page-node-id="HfPaxDxaE8NASdvaZywz7t"><span class="hd-back" onclick="go('T09')" data-page-node-id="FcMFHbAdDGrcREqOqQIuiC">‹</span><div class="hd-title" data-page-node-id="D8aY8wAPUuNMvPGbzIgrol">支付与安全说明</div><div class="hd-sub" data-page-node-id="66gzJBitHCZLt5FL8oxKrB">1 分钟看懂</div></div>
+<div class="card" style="text-align:center" data-page-node-id="N4EefcDKkKNtZmlZ7QRd4R"><div style="font-size:36px" data-page-node-id="HMpSeTd854qovXFstCaFGI">💳</div><div class="bold" style="font-size:14px;margin:6px 0" data-page-node-id="Sn0J3uiiQZI8BoS4z0Dirw">用微信支付，买断完整报告</div><div class="muted" style="line-height:1.7" data-page-node-id="KGj6mIbI9i95YmJcO8MhES">作答与分数始终免费；想要永久保存的完整报告，可用每周免费额度解锁，或微信支付 ¥9.9 买断。</div></div>
+<div class="card" data-page-node-id="nXEeb0kgiQ0LPB9bGeCYqL"><div class="bold" style="font-size:13px;margin-bottom:10px" data-page-node-id="09YGpbjjksxA5tIY0xL4xt">🧾 解锁方式</div>
+<div class="rule-line" data-page-node-id="wC8YarmxNNEcY0QT9qmj3N"><span class="rl-dot" data-page-node-id="rMQQLEvHVl5TjTVuMsCLLX">·</span><span data-page-node-id="JDFrnaVkXTz9xbeAq8rcPo"><b data-page-node-id="ZTGItywBJiyC32WnS4UoiA">免费额度</b>：每周 3 次，优先使用，不花钱。</span></div>
+<div class="rule-line" data-page-node-id="L4syelogleyDGUqzAkUoRn"><span class="rl-dot" data-page-node-id="c8votSHS6cPUL8BeF3WTT2">·</span><span data-page-node-id="usRsFoDQUUJuVVGf6q8qpD"><b data-page-node-id="QOqU2VyjVxw43VdDn5V2CG">微信支付买断</b>：¥9.9 一次付费，永久保存、不限次数查看、含 PDF 报告。</span></div>
+<div class="rule-line" data-page-node-id="nbHpi6Mv37SGaRLCvM8RFr"><span class="rl-dot" data-page-node-id="WjOZpgA7BCfkVoDDbgZtH2">·</span><span data-page-node-id="0GaC8sXcOGN2PBXq31pCef">同一份报告已解锁后不再重复扣费或扣额度。</span></div></div>
+<div class="card" data-page-node-id="UggOLmhEXn4d5TSKT1EGOp"><div class="bold" style="font-size:13px;margin-bottom:10px" data-page-node-id="3QmglkxNhYTsmIMJDV2759">🔐 支付安全</div>
+<div class="rule-line" data-page-node-id="eeinFc6wx0LhPkUbBzb4hg"><span class="rl-dot" data-page-node-id="zHr19oKOfcNXH2P34shGdo">·</span><span data-page-node-id="mQEIdOUexbYhxA5daQA3iB">支付由<b data-page-node-id="KuNVeznmOSuA78GtKIPVdo">微信支付官方收银台</b>完成，平台不接触你的支付密码与银行卡信息。</span></div>
+<div class="rule-line" data-page-node-id="Y7WETBkvzSMNNYR5PPAJMH"><span class="rl-dot" data-page-node-id="s8VDfAb0eMy31l4B2hJUHK">·</span><span data-page-node-id="DtqxRAB6Ze0gotSSG7Wb11">下单与支付结果经服务端验签，支付成功后自动解锁，<b data-page-node-id="24gBGBITsySKHCTjRtaImN">不会重复扣款</b>。</span></div>
+<div class="rule-line" data-page-node-id="DRAmUnXxeAJUTLmQmQaIFu"><span class="rl-dot" data-page-node-id="RJH5jtsa4o7XDTW6jXEscG">·</span><span data-page-node-id="MJHnqvwmcmgOPCzrLlKIVc">支付遇问题可在「我的-订单」查看，或联系客服处理退款。</span></div></div>
+<div class="card" style="background:var(--alert-soft)" data-page-node-id="tilMPoq7lJsEfmfWC3hCSo"><div class="bold" style="font-size:12px;color:var(--alert);margin-bottom:6px" data-page-node-id="4BVfgqOYKy9areUHSXhXcq">⚠️ 重要边界</div><div class="tiny" style="line-height:1.7;color:var(--ink2)" data-page-node-id="5JdQRrp6UVEISrpHEliIYk">如果测评触及自伤、轻生等风险信号，系统会<b data-page-node-id="gvazeifYocsdRjTzCi5Y8L">立即中断测试</b>，直接提供危机求助资源——这种情况<b data-page-node-id="vcnOCzAjrInAvsAYRYi390">不设付费墙、不消耗额度</b>，安全永远优先于商业化。</div></div>
+<button class="btn btn-primary" onclick="go('T09')" data-page-node-id="K4ynZrX4nSHoMedkgupbQl">我知道了，去解锁报告</button>
+<div class="disclaimer" data-page-node-id="JBJ3V4Hr9bgEo6qniGFDTm">专业测评结果不能替代临床诊断 · 虚拟内容一经解锁不支持无理由退款</div></div></div>
+<div class="home-ind" data-page-node-id="IoXnaZFNXma3W4RMAGseml"></div>
+</div></div></div></div><div id="page-T23" class="hidden" data-page-node-id="oMj3WP1TFmljZA4eDRyp0O"><div class="phone-wrap" data-page-node-id="tN0A8cF33bqGeKrBnH5B28"><div class="phone-lab" data-page-node-id="P6QhnmqE3lkReg7o4l3l1A">风险题触发</div>
+<div class="phone" data-page-node-id="bF1CR6EIQ7ooozoOAjPGpc"><div class="phone-notch" data-page-node-id="SlSrKfqxULGYsMECdE9Xfk"></div><div class="screen" data-page-node-id="kbuUnUCuLF6hOSZbNM9RSc">
+<div class="statusbar" data-page-node-id="PUEjM6OyTG35BWJ3RewSCU"><span data-page-node-id="t0j7ELdu97ZUqOY2Bulo3H">9:41</span><span class="sb-r" data-page-node-id="wrSKkkYuS6kSdS4Dc11Zde">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="DslDxQ29oEBelBkCNzjMPI"><div class="pg" data-page-node-id="vL3HYMzkHSH1mvP5MpGPYn"><div class="hd" data-page-node-id="rsahSJ7C91vBrpurW3WJRE"><span class="hd-back" onclick="go('T10')" data-page-node-id="3StOFOsp4gfFKzUgTGiltb">✕</span><div class="hd-title" data-page-node-id="yIf8mOeHZHmZj7cDzf5J6H">PHQ-9 抑郁筛查</div><div class="hd-sub" data-page-node-id="TwADiw9OcM1r8um8g5yJJp">第 9 题 / 共 9 题</div></div>
+<div class="progress-wrap" data-page-node-id="1gOrqY6H3xgwM0LpaBLk7d"><div class="progress-top" data-page-node-id="b0uIXWEvoAHGUGGlwECC5Y"><span data-page-node-id="x5mYWLWnBmbeV7O9jd5WNI">第 9 题 / 共 9 题</span><span data-page-node-id="NuyAZxSwc6XcUhwcfq2Mpd">即将完成</span></div><div class="progress-bar" data-page-node-id="3QD6vaIBORiJvuRVdwbF2j"><div class="progress-fill" style="width:100%" data-page-node-id="PcIvfJYF1icAoloZpnnCEj"></div></div></div>
+<div class="q-card" data-page-node-id="LZtSBiIeNV5HFR7DZUqxjo"><div class="q-type" style="background:var(--alert-soft);color:var(--alert)" data-page-node-id="L66X0Nbck3yw95GyZi5jST">风险筛查题</div>
+<div class="q-text" data-page-node-id="5AEsTQDzBo0ECcpPZAYv7i">在过去两周内，你有多少次想到"不如死了算了"或伤害自己的想法？</div>
+<div class="opt" onclick="go('T15')" data-page-node-id="6QAk94bJqG8vFND13AKkg2"><span class="k" data-page-node-id="uGQvt3yLSYmHQ3B8m26itw">0</span>完全没有</div>
+<div class="opt" onclick="go('T15')" data-page-node-id="9fOpTmMKjFzXQGuPlOlV0c"><span class="k" data-page-node-id="feHvfRaAJsgVCsq3eWZ0bd">1</span>有几天</div>
+<div class="opt" onclick="go('T15')" data-page-node-id="TEs9m6GHX7btH98qAJDbLm"><span class="k" data-page-node-id="EmkXFHGfxvvIQ0AeV9HPU2">2</span>一半以上的天数</div>
+<div class="opt" onclick="go('T15')" data-page-node-id="P4bz4BsIrCZnYzWZEkBsHH"><span class="k" data-page-node-id="YaFSELiY1rnzEHwNKpQBvN">3</span>几乎每天</div></div>
+<div class="entry-note" data-page-node-id="KqXvmUjXFYIRuNqZTLtfoM">📍 演示说明：本题为 PHQ-9 第 9 题（风险题）。在真实产品中，仅当选择非"完全没有"（≥1 分）时，系统立即触发 <b data-page-node-id="lSZ8f06rF9MbcIj796YI3d">G-23 硬中断</b>跳转至 T15 温馨提示页——<b data-page-node-id="OxSE691aIFzGwA2390Fom6">不做解读付费、不消耗额度、不展示任何营销</b>。此处四个选项均可点击演示跳转。</div>
+<div class="disclaimer" data-page-node-id="s6hiYeDrFtG2bojkltUsUf">风险题识别为安全兜底机制 · 优先于一切商业化流程</div></div></div>
+<div class="home-ind" data-page-node-id="TcTdy4myVAaQaCl5wY336j"></div>
+</div></div></div></div><div id="page-T24" class="hidden" data-page-node-id="PVW1HCFWYLpPgBY2Bg6eON"><div class="phone-wrap" data-page-node-id="wmNftu2TTBrbjDA5Im7PUu"><div class="phone-lab" data-page-node-id="HTsb5JaMbp6xxQpBDwMy4t">确认订单</div>
+<div class="phone" data-page-node-id="3ewlvnfUmTHmRdbyCwRKHG"><div class="phone-notch" data-page-node-id="R0yn0uB2syWN0UJSfpsWSQ"></div><div class="screen" data-page-node-id="YkSVgbK4GAl0bfHs24UC7J">
+<div class="statusbar" data-page-node-id="mNP5eOUXjEU80QyqxC3mx4"><span data-page-node-id="upiGonCj1ZJIQL11Ryu0TH">9:41</span><span class="sb-r" data-page-node-id="w7KQEC2zWLxCiHjdr6KtE6">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="djp9nkISfZDaj02NK7bgIX"><div class="pg" data-page-node-id="LfVRMa6U98bv4EzLHPPcot"><div class="hd" data-page-node-id="xPxNZF3wpgRJeXmKQpFBcX"><span class="hd-back" onclick="go('T09')" data-page-node-id="KOr9G9hWaf29MKBpVC00h5">‹</span><div class="hd-title" data-page-node-id="DSyG1q5lkBmfJYnRGgPQ6A">确认订单</div><div class="hd-sub" data-page-node-id="JMBGG23RqpvwPjfNvad4ml">微信支付</div></div>
+<div class="card" data-page-node-id="pW47fwnxFCMTjU9ZtokKDq"><div class="row" style="align-items:flex-start" data-page-node-id="AmC5UNB0Lfjy5pHJVBOSxb"><div class="listcover" style="background:linear-gradient(135deg,#8FB8A6,#6E9083)" data-page-node-id="cQIMVI5X7JGRUJZSh8Ag6t">📊</div><div style="flex:1" data-page-node-id="NBf4b8kMHhyeP0HAoZfXFP"><div class="bold" style="font-size:13px" data-page-node-id="Ep1JTcWJ2Orvsi1DnO9DOo">GAD-7 焦虑筛查 · 完整报告</div><div class="tiny" style="margin-top:4px;line-height:1.5" data-page-node-id="dkGAzkAcf5qkPWVEP8flhI">维度分析 + 成因说明 + 个性化建议 + PDF 下载<br data-page-node-id="tpab71zIP6Vwjy53vORoQ0">一次买断 · 永久保存 · 不限次数查看</div></div></div>
+<div class="between" style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px" data-page-node-id="tVoeARBHdz1cWrBTBhnGRp"><span class="muted" data-page-node-id="EgHxksspoMboNoDtdslefg">商品金额</span><span class="bold" style="font-size:13px" data-page-node-id="uLSAF7OPnGEaUNZNlkrg7i">¥9.90</span></div>
+<div class="between" style="margin-top:8px" data-page-node-id="7iQNbmaWuNFTEk7tXuqsld"><span class="muted" data-page-node-id="nSefhgJjYR4dPBQwf15ZHP">优惠券</span><span style="font-size:11px;color:var(--sage-deep)" data-page-node-id="9YTBkKo3sASWUCQFH5RJrx">暂无可用 ›</span></div>
+<div class="between" style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px" data-page-node-id="NRGpiMqtq1JHdz1qBF9KIp"><span class="bold" style="font-size:13px" data-page-node-id="1GaqN1lLK30B949BX0aGy1">实付</span><span style="font-size:20px;font-weight:800;color:var(--brand-deep)" data-page-node-id="z7QZrUAcy0P68jAMrbyGeb">¥9.90</span></div></div>
+<div class="card" data-page-node-id="jcqBH2ANYsmPWuZbZbgWJF"><div class="bold" style="font-size:12px;margin-bottom:10px" data-page-node-id="4KDcjmAwlmdPHYORVgJIvW">支付方式</div>
+<div class="row" style="border:1.5px solid var(--brand);background:var(--brand-tint);border-radius:11px;padding:11px 12px" data-page-node-id="NptX8CxexDczxtHmFHnzw7"><span style="font-size:20px" data-page-node-id="3cpiNdlaN6b4e3F1iegTFP">💚</span><div style="flex:1" data-page-node-id="ndU5l6piFszPv43fOmGLM9"><div class="bold" style="font-size:12px" data-page-node-id="VIdMASFninxMHFmvmrSAaK">微信支付</div><div class="tiny" style="margin-top:2px" data-page-node-id="8PgLwneKaeohyznAvtupyY">推荐使用 · 安全快捷</div></div><span style="color:var(--brand)" data-page-node-id="Q5XMKX8IyHoJu72m0VDY4F">✓</span></div></div>
+<button class="btn btn-primary" onclick="go('T25')" data-page-node-id="tpAD5NuX3k2Fob1YZC80fy">微信支付 ¥9.90</button>
+<div class="disclaimer" data-page-node-id="zQfZM00L2WP3lxJbbJWtfm">点击支付即表示同意《付费服务协议》· 虚拟内容解锁后不支持无理由退款</div></div></div>
+<div class="home-ind" data-page-node-id="IzYrjLH3JybvWOYqGtfeWe"></div>
+</div></div></div></div><div id="page-T25" class="hidden" data-page-node-id="1dK27G0lXiG2Rmedlrzruy"><div class="phone-wrap" data-page-node-id="blozjDsRWkYGZQitvVFeIm"><div class="phone-lab" data-page-node-id="htsWlqBJt1G6QBVs9vd0x7">收银台</div>
+<div class="phone" data-page-node-id="wxPC8gVKoVvPrlZGsSGHoV"><div class="phone-notch" data-page-node-id="QQ7BTPHobG06uic2UQaz8w"></div><div class="screen" data-page-node-id="5qcwHXR4YsWwnVSrqprRxK">
+<div class="statusbar" data-page-node-id="FBp1i4AiCrH5VnChojYmJK"><span data-page-node-id="YuISXflNmGTjWEoCWGH9j8">9:41</span><span class="sb-r" data-page-node-id="zpgprjNcei922FYbqBHEOL">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="tmTkKnYtthdKzO8HEn3Qto"><div class="pg" data-page-node-id="2dfIWqfZpBOxg8N9YxBuRt"><div class="hd" data-page-node-id="XsUgrTONPYCVElDWtm6pcq"><span class="hd-back" onclick="go('T24')" data-page-node-id="W2meMTbK1amiumIMLBJ2Um">‹</span><div class="hd-title" data-page-node-id="HwPLxi3sWWbfFyTfM2WaXP">微信支付</div><div class="hd-sub" data-page-node-id="B4FrlvIp6mJ6yApcKsCxFK">安全支付</div></div>
+<div style="text-align:center;padding:16px 0 10px" data-page-node-id="4RiSnDaRS6BL0X5uGUQgc5"><div style="font-size:12px;color:var(--ink3)" data-page-node-id="zhhDIKUIQz4dUNO7mZQHCP">拾光心理测试</div><div style="font-size:36px;font-weight:800;margin-top:6px" data-page-node-id="wcgqz4Force74ZP80ZMEYu">¥9.90</div></div>
+<div class="card" data-page-node-id="AHTk8pFafShHvtTgvfU9kl"><div class="between" data-page-node-id="5oWrR9xEc4p0P5E9inYg6A"><span class="muted" data-page-node-id="VNBSApXrFSyKw0cZPkVOd7">收款方</span><span class="bold" style="font-size:12px" data-page-node-id="io0VBDV2SLhqlKfCJMx18H">拾光心理（Seeksoul）</span></div>
+<div class="between" style="margin-top:10px" data-page-node-id="vIT6QMfP4zKDVOIS2UQR3Q"><span class="muted" data-page-node-id="OVZk2cu1x4QBgl62WxziSC">商品</span><span style="font-size:12px" data-page-node-id="1kwFSuXSVq4RwKH0Nrz8NR">GAD-7 完整报告</span></div></div>
+<div class="card" data-page-node-id="Jd3X00aX1BGmGeaMO3UCzw"><div class="bold" style="font-size:12px;margin-bottom:6px" data-page-node-id="dkNv6ch2fA0zitzq7vhYvB">输入支付密码</div><div class="tiny" style="margin-bottom:12px" data-page-node-id="dhU5NmknwKxAmn6rHF2uq0">由微信支付官方验证，平台不接触你的密码</div>
+<div class="paypwd" data-page-node-id="TffN3Nd9vnhUsewWDXZo7d">••••••</div>
+<div class="row" style="justify-content:flex-end;margin-top:8px" data-page-node-id="fo2meB2xY4RvZBNnP3Pfpo"><span style="font-size:11px;color:var(--brand)" data-page-node-id="uWijfNa1nwUYZBhO9DVDmC">忘记密码？</span></div></div>
+<button class="btn btn-primary" onclick="go('T26')" data-page-node-id="heAwdtxtyobLTkfKDedCqe">确认付款 ¥9.90</button>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="go('T29')" data-page-node-id="F9M94jqUNKJUwof1LP1Pbi">模拟支付失败（演示）</button>
+<div class="disclaimer" data-page-node-id="bRhtlSvPwybwZE6gLpYIGw">🔐 支付环境由微信支付官方保障 · 请核对金额后付款</div></div></div>
+<div class="home-ind" data-page-node-id="spJsWU4qMmBzBBhin7LMJC"></div>
+</div></div></div></div><div id="page-T26" class="hidden" data-page-node-id="BPuHnyrhPyDFxgeEaWLBRJ"><div class="phone-wrap" data-page-node-id="x1qC32OuOXp91sWqCZOgKs"><div class="phone-lab" data-page-node-id="ug5wnRL5C6TeAlPO5apUCc">支付中</div>
+<div class="phone" data-page-node-id="DAOsiSKG1b74uPdBZqry49"><div class="phone-notch" data-page-node-id="kAA5gfHyuyf24HAqKbaWEn"></div><div class="screen" data-page-node-id="NyMnsfpVb1ngMDzEJeUIQk">
+<div class="statusbar" data-page-node-id="N1EJV5VFePCpRxMChMCPy8"><span data-page-node-id="e6LcILDbWWK0ArzAkH6pc7">9:41</span><span class="sb-r" data-page-node-id="OuMBO4uilmZ3H6TyI2kPjN">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="9hlQ3kFxFdfEH6BfmA2t1H"><div class="pg" style="text-align:center;padding-top:120px" data-page-node-id="YHyD2ro7Zz1PDNY3QVvt2r"><div class="spinner" data-page-node-id="TadeaHKd2FtaEsU4RBqWnz"></div><div class="bold" style="font-size:15px;margin-top:22px" data-page-node-id="knHFbhZK61zvzVa4YO0RsC">支付处理中…</div><div class="muted" style="margin-top:8px" data-page-node-id="l6WEH0zHL6Co8wY3OtNKyT">正在与微信支付确认结果，请勿关闭</div>
+<button class="btn btn-sage" style="margin-top:40px" onclick="go('T27')" data-page-node-id="VRcSgoPzQZUj4EYi3ZozIM">模拟支付成功（演示）</button>
+<div class="disclaimer" data-page-node-id="STl3RpSI4QEnnxVoj51FSo">实际由支付回调服务端验签后解锁报告</div></div></div>
+<div class="home-ind" data-page-node-id="b4CM13cRxOMsH0Dd2EGXXu"></div>
+</div></div></div></div><div id="page-T27" class="hidden" data-page-node-id="qYxEvm2PZCWWEEBeDDuhjo"><div class="phone-wrap" data-page-node-id="JTiri4uFaRHdahVuqOLq0U"><div class="phone-lab" data-page-node-id="1NRsIPI0uWQxTBp3v1CF5U">支付成功</div>
+<div class="phone" data-page-node-id="XkyAFrOm07MWBNbUt3UpeB"><div class="phone-notch" data-page-node-id="8ZzSSbmKALzXxwthBdBDBd"></div><div class="screen" data-page-node-id="ZpKWmPTjXn7RPdombtgWTR">
+<div class="statusbar" data-page-node-id="AHg6RWQFVpS26C6t4TTuXo"><span data-page-node-id="AbXqMmEJ81zdpSvIXt3URV">9:41</span><span class="sb-r" data-page-node-id="JbQRg7Eo5D1S5U4iiofO4l">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="glVJydwprL9MO1ZPvWCSQ6"><div class="pg" style="text-align:center;padding-top:60px" data-page-node-id="kE71MC0vRz1nj7ILO0ohgj"><div class="ok-circle" data-page-node-id="pRboZEjyOv8uXPGEvUlbjL">✓</div><div class="bold" style="font-size:18px;margin-top:18px" data-page-node-id="iILPcBDCMmQz6ylAKHaUzv">支付成功</div><div class="muted" style="margin-top:6px" data-page-node-id="MDDW7wotafg3cImiN58Gdy">¥9.90 已支付 · 完整报告已解锁</div>
+<div class="card" style="text-align:left;margin-top:26px" data-page-node-id="tGZB9jTKaZjbdgUUaUN4nh"><div class="between" data-page-node-id="ezJutl1h246etNGHogut0Q"><span class="muted" data-page-node-id="6FALwsC8CmIhF5AepB6KIR">订单号</span><span class="tiny" data-page-node-id="QFHYnKXDBv5aqdxEi18amd">SG2026112400148</span></div>
+<div class="between" style="margin-top:9px" data-page-node-id="Cke67Eo0EV5QIE6ggZHG0s"><span class="muted" data-page-node-id="ybYc6hmMxWLn0pkfhviEFR">商品</span><span style="font-size:11px" data-page-node-id="IsXK1yNNnbkdi5GmpkRT7N">GAD-7 焦虑筛查 · 完整报告</span></div>
+<div class="between" style="margin-top:9px" data-page-node-id="KFE7hy3H0gmYv5lHqnGw2e"><span class="muted" data-page-node-id="RO0yCiHB8Ysv9b37ev9gHH">支付方式</span><span style="font-size:11px" data-page-node-id="N90DATDOfln1Tol15WpiG4">微信支付</span></div></div>
+<button class="btn btn-primary" onclick="go('T28')" data-page-node-id="r9fcuAQhxwZ8bshROJBvm8">查看完整报告</button>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="go('T01')" data-page-node-id="O9atgwJ1kub4J28JCg16Er">返回首页</button>
+<div class="disclaimer" data-page-node-id="hllNyB9puwmKwaJA1G1yxa">报告已永久保存到「我的-我的报告」· 可在订单中查看记录</div></div></div>
+<div class="home-ind" data-page-node-id="ywknXuBLf2QBUeVidNNVY7"></div>
+</div></div></div></div><div id="page-T28" class="hidden" data-page-node-id="H6NXhmBvNw2HAC5WJLNDOv"><div class="phone-wrap" data-page-node-id="KClJaR2yLCX2DPLHfpyF9s"><div class="phone-lab" data-page-node-id="Kl2QnF2bOEoDRpYIcdfEZy">完整报告</div>
+<div class="phone" data-page-node-id="AfDtuwQHZsG9q9lGRa66fF"><div class="phone-notch" data-page-node-id="jViv5m7bqxhqDFGw6igTHG"></div><div class="screen" data-page-node-id="1z6IK5Etxb270dGO850cCZ">
+<div class="statusbar" data-page-node-id="tRvfTXIYuEns8B0AxBmqRa"><span data-page-node-id="B5DHwMK5oA6ZqbUo8PVDHt">9:41</span><span class="sb-r" data-page-node-id="eEZVdQspq7Ys4aXyqrnzQH">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="2pUe0Zad7TTQ1LXyDt2vV9"><div class="pg" data-page-node-id="d18hjdcE8WMxW0B9PF10ff"><div class="hd" data-page-node-id="Crh7W8tOvYPVWpBBZ4rj1u"><span class="hd-back" onclick="go('T11')" data-page-node-id="Pw7naDJevsrEqN7BE4QAOi">‹</span><div class="hd-title" data-page-node-id="wacO60A0rDJFc3ZMBhcpNy">完整报告</div><div class="hd-sub" data-page-node-id="ZcSquX67ZYppqaspbIcVBz">GAD-7 焦虑筛查</div></div>
+<div class="card" data-page-node-id="PH4G6muUrz2CpGugP5QuUG"><div class="between" data-page-node-id="mGHOoqbUcvINkBV9jeDhO4"><div data-page-node-id="ZdyP9vrVgf23iKYklKykt0"><div class="bold" style="font-size:14px" data-page-node-id="MPrV4qc5uXQtBBynGJ0DzA">你的焦虑水平</div><div class="tiny" style="margin-top:3px" data-page-node-id="xUpcX9rqk8DB9K0gF8DBfG">GAD-7 广泛性焦虑量表 · 7题</div></div><div style="font-size:30px;font-weight:700;color:var(--sage-deep)" data-page-node-id="ATGPpKZAPUF6ZWtuEHcHDs">8<span style="font-size:13px;color:var(--ink3)" data-page-node-id="ttZwvKhdMJPRyveRHMuCZL">/21</span></div></div>
+<div class="pill pill-sage" style="margin-top:10px" data-page-node-id="BphTINDLVRpU2M67Wuu1cr">轻度焦虑 · 建议关注</div><span class="pill pill-gold" style="margin-left:6px" data-page-node-id="TecWMWtBXrcXuwSf6T34ef">已解锁</span></div>
+<div class="card" data-page-node-id="Jh4q5LtkTsriZtIyBhtC3j"><div class="bold" style="font-size:13px;margin-bottom:10px" data-page-node-id="UK6IG1VKM9sXIUthI7JlxC">📊 维度分析</div>
+<div class="dim-row" data-page-node-id="EJzCt1juVKDUUTfzBlLJ3T"><div class="l" data-page-node-id="qTICiQy6wW9Ct8AmTsIykw"><span data-page-node-id="HLDxUlWRfBdJeqW2Ha3RaK">精神紧张</span><span class="bold" data-page-node-id="AJL82uAdHHxGxGX9xfxQyo">4/6</span></div><div class="dim-track" data-page-node-id="QVxV7ecKBz95WMJos8nY0o"><div class="dim-fill" style="width:67%;background:var(--brand)" data-page-node-id="cbLFDPfaFjvkgU30FNVBGj"></div></div></div>
+<div class="dim-row" data-page-node-id="vF517dxZDUmSL2QKv4eHjW"><div class="l" data-page-node-id="r9OlsEJAVBHBXuOCBRpnoo"><span data-page-node-id="MDrr3wmfZQyM9OuD47oGF3">难以放松</span><span class="bold" data-page-node-id="i8mUIDVatvYuqvODMhwUlw">3/6</span></div><div class="dim-track" data-page-node-id="peVd4JF1jNxMI5N7rwdPPC"><div class="dim-fill" style="width:50%;background:var(--gold)" data-page-node-id="Vfe6HbWDtupy45GJkIAdm6"></div></div></div>
+<div class="dim-row" data-page-node-id="aiVIRKjDXqsqTOThlLKZDO"><div class="l" data-page-node-id="kWK3hTKv8FvdzNxAFEcRNo"><span data-page-node-id="thlBoVFuYm0aA7QjKSUhgi">烦躁不安</span><span class="bold" data-page-node-id="OQqSe2gApZsf3suskfH40A">1/3</span></div><div class="dim-track" data-page-node-id="MgGVCBRdyXbaGQCnsvVpG2"><div class="dim-fill" style="width:33%;background:var(--sage)" data-page-node-id="ulZiBDDNNMkwe1NgFAOpHb"></div></div></div></div>
+<div class="card" data-page-node-id="Qml7Rk3kV4KqHnxZcOnZyo"><div class="bold" style="font-size:13px;margin-bottom:8px" data-page-node-id="23nxsdZinTOaVcZCw95DfI">💬 成因与建议</div><div class="muted" style="line-height:1.8" data-page-node-id="krD9n8iBcgX53cDhrOu3Tr">你目前处于轻度焦虑水平，可能与近期压力事件、作息紊乱有关。建议规律作息、适度运动、尝试呼吸放松练习；若症状持续两周以上或影响生活，建议寻求专业支持。</div></div>
+<div class="card" data-page-node-id="mbFT5FcCxWueszuWLnTuCL"><div class="bold" style="font-size:12px;margin-bottom:8px" data-page-node-id="MwBn9Fz7E56elKxf47QLUK">📄 报告服务</div><button class="btn btn-ghost" onclick="toast('PDF 报告生成中…（原型演示）')" data-page-node-id="RjTiK4FhOI2GDUAPs5KSLc">下载 PDF 报告</button></div>
+<div class="hook" onclick="go('T13')" data-page-node-id="nzFhKIK46JR7R7WXcDUakf"><div class="ht" data-page-node-id="H3sq1Qg0q1gCeevlYtv5Fp">🤝 需要有人聊聊吗？</div><div class="hd" data-page-node-id="uzyYbkUsUWlbx9Fai1Gydh">和持证咨询师聊聊你的近况，获得更个性化的支持。</div><div class="pill pill-sage" data-page-node-id="rOzDVpFjP4H3tXI8oAASrV">看看咨询师 →</div></div>
+<div class="disclaimer" data-page-node-id="rgVwUJPXCk2OUSzOu7G4X4">量表结果不能替代临床诊断 · 请结合专业访谈综合判断</div></div></div>
+<div class="home-ind" data-page-node-id="r92nIymADKYEJoAd1QNXHs"></div>
+</div></div></div></div><div id="page-T29" class="hidden" data-page-node-id="VrvZTcqyQTFCazlIkFhUZy"><div class="phone-wrap" data-page-node-id="rsZAOcxJhvx6UJoF9O6Skn"><div class="phone-lab" data-page-node-id="SOUxsgfTYPvFCNmFwfLCqq">支付失败</div>
+<div class="phone" data-page-node-id="YSt8tI5Y7cMlBROZkBUGf5"><div class="phone-notch" data-page-node-id="Ew0AWbLcu672thpK4n2smx"></div><div class="screen" data-page-node-id="MKK5Fb4guRm5WmlqddkqXm">
+<div class="statusbar" data-page-node-id="y81E1dgOrMCF6azRlnJ8IU"><span data-page-node-id="oNe8IXS1eOwJjjQm6crSGC">9:41</span><span class="sb-r" data-page-node-id="fwomEqJEgve5t2rFNlErLK">●●● 📶 ▰</span></div>
+<div class="screen-scroll" data-page-node-id="dzSVDMBAjIjbvtAkeLndYj"><div class="pg" style="text-align:center;padding-top:60px" data-page-node-id="KtYI3CrnxuWXBfHbPvDFvN"><div style="font-size:54px" data-page-node-id="6wzDCGwvXcgkJuHxbRwBmj">😕</div><div class="bold" style="font-size:17px;margin-top:14px" data-page-node-id="800kPAxBR5DO5dDdK2eQrv">支付未完成</div><div class="muted" style="margin-top:8px;line-height:1.7" data-page-node-id="aQ35PFZoalvhKllCSdd1cO">本次支付未成功，可能是余额不足或用户取消。<br data-page-node-id="NSwq323BSNIvsPh9CYnxbO">你的报告尚未解锁，可重试或更换支付方式。</div>
+<div class="card" style="text-align:left;margin-top:26px" data-page-node-id="aKKY9IEwErgI7pvkZr8T4v"><div class="between" data-page-node-id="XXLXL2ryaC9f0io3lwBUYm"><span class="muted" data-page-node-id="o6oTVV2Fj0Cri3jYhhVNRA">订单状态</span><span class="pill pill-gold" data-page-node-id="VHxkViDl7KgF7ADxFEobxS">待支付</span></div>
+<div class="between" style="margin-top:9px" data-page-node-id="rIK4oHWCNguGCFmA42Lpmj"><span class="muted" data-page-node-id="GVHWxuaefF91h9oDmgRQK9">应付金额</span><span class="bold" style="color:var(--brand-deep)" data-page-node-id="JhnLKYpPFGYrSGPZrrcY0V">¥9.90</span></div></div>
+<button class="btn btn-primary" onclick="go('T25')" data-page-node-id="rI9WaDaGHrrwwriaFicZOr">重新支付</button>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="go('T09')" data-page-node-id="co9ucU1Tt8WNBa2HvIVHYF">返回解锁页</button>
+<div class="disclaimer" data-page-node-id="uSPRknsBAHurA3CN27jqUn">支付失败不产生扣款 · 订单 15 分钟后自动关闭</div></div></div>
+<div class="home-ind" data-page-node-id="9Iw7PwglJyJepYtwe0HKuu"></div>
+</div></div></div></div></div>
+</main>
+</div>
+<script>
+
+function go(id){
+  document.querySelectorAll('[id^="page-"]').forEach(el=>el.classList.add('hidden'));
+  const t=document.getElementById('page-'+id);
+  if(t) t.classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.id===id));
+  document.querySelector('.stage').scrollTop=0;
+}
+function pick(el){
+  el.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  toast('已选择，自动进入下一题（原型演示）');
+}
+function pickImg(el){
+  el.parentNode.querySelectorAll('.opt-img').forEach(x=>x.style.borderColor='var(--line)');
+  el.style.borderColor='var(--brand)';
+  toast('图片题已选择（原型演示）');
+}
+function toast(msg){
+  const screens=document.querySelectorAll('.screen');
+  screens.forEach(s=>{
+    let t=s.querySelector('.toast');
+    if(!t){t=document.createElement('div');t.className='toast';s.appendChild(t);}
+    t.textContent=msg;t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),1800);
+  });
+}
+go('T01');
+</script>
+</body>
+</html>
