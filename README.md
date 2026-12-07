@@ -1,0 +1,545 @@
+# 拾光心理 seeksoul
+
+> 在线心理咨询平台：C 端微信小程序 / H5 + 咨询师 Web 工作台 + 运营 Web 后台 + NestJS 共享后端。
+
+[![Node](https://img.shields.io/badge/Node-%3E%3D20.11-339933)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/badge/pnpm-9.15.9-F69220)](https://pnpm.io/)
+[![NestJS](https://img.shields.io/badge/NestJS-11-E0234E)](https://nestjs.com/)
+[![uni-app](https://img.shields.io/badge/uni--app-Vue3-2B9939)](https://uniapp.dcloud.net.cn/)
+
+| 项目 | 当前状态 |
+| --- | --- |
+| 需求主文档 | `需求/在线心理咨询平台_PRD_v0.5.md`（199 条 EARS，含权限中心 A1-A6） |
+| C 端实现说明 | 已迭代至 v0.7.10（AI 助手、每日一问、个人主体瘦身版、咨询师二维码、品牌 logo） |
+| 主体模式 | 代码默认 `COMPLIANCE_MODE=personal`（个人主体瘦身版） |
+| 本地形态 | Mock 登录 + Docker MySQL 8 / Redis 7 + NestJS API（3100） |
+| 生产状态 | 真实支付、正式域名、生产密钥、CDN 等 P0 项尚未全部完成，见[上线清单](#十五生产上线前必做) |
+
+---
+
+## 一、项目是什么
+
+拾光心理是一个「自营 + 外部咨询师入驻」的多租户心理服务平台，由三套系统共享一套后端底座：
+
+| 系统 | 端 | 代码 | 主要职责 |
+| --- | --- | --- | --- |
+| C 端用户系统 | 微信小程序 / H5 | `apps/customer` | 趣味/专业测评、报告、每日一问、AI 助手、咨询师展示、通知、个人中心 |
+| 咨询师入口 | Web 后台 | `apps/counselor-web` | 来访者档案、测评发放与解读、排班预约、收入提现、入驻资质、服务上架 |
+| 运营系统 | Web 后台 | `apps/admin-web` | 咨询师/内容审核、订单分账、数据看板、小红书内容生产与归因、统一权限中心 |
+
+C 端当前四个 Tab 为：**首页 / 分类 / AI助手 / 我的**。原「消息」页已改为 AI 助手，通知入口迁移到「我的」右上角铃铛。
+
+### 当前主体模式说明
+
+小程序当前为**个人主体**，因此默认运行瘦身版：
+
+- 咨询师列表与详情**保留展示**；
+- 隐藏价格、预约、付费、咨询师入驻入口；
+- 测评、每日一问、AI 助手、通知不受影响；
+- 预约/付费/入驻的页面、接口、数据表与代码**全部保留**，待个体工商户资质下来后通过配置恢复。
+
+完整说明见 [`需求/拾光心理_个人主体瘦身版与切换说明_v0.7.6_20261207.md`](需求/拾光心理_个人主体瘦身版与切换说明_v0.7.6_20261207.md)。
+
+---
+
+## 二、技术栈
+
+| 层 | 技术 |
+| --- | --- |
+| C 端 | uni-app、Vue 3、TypeScript、Vite；目标端 H5 / mp-weixin |
+| 咨询师 Web | Vue 3、TypeScript、Vite、Element Plus、Pinia、Vue Router、Axios |
+| 运营 Web | Vue 3、TypeScript、Vite、Element Plus、Pinia、Vue Router、Axios |
+| 后端 | NestJS 11、TypeORM 0.3、MySQL 8、Redis 7、JWT、Swagger、Pino |
+| 工程化 | pnpm 9 workspace、Docker Compose、Jest / Supertest |
+| AI 助手 | 后端代理大模型，默认 DeepSeek OpenAI 兼容接口；密钥仅服务端持有 |
+
+后端为**模块化单体**，认证、租户、权限、审计、统一响应与异常出口作为全局能力注册，各业务模块不重复实现。
+
+---
+
+## 三、目录结构
+
+```text
+counseling/
+├── apps/
+│   ├── customer/                 # C 端：uni-app（H5 + 微信小程序）
+│   │   └── src/
+│   │       ├── pages/quiz/       # T01～T33 业务页（测评/报告/AI/每日一问/咨询师等）
+│   │       ├── components/       # TabBar 等公共组件
+│   │       ├── api/              # 请求层与统一响应解包
+│   │       ├── utils/            # 导航、测评状态、合规开关、图标映射等
+│   │       ├── static/           # logo、测评图标、占位二维码等静态资源
+│   │       └── styles/           # proto.css 原型样式与品牌样式
+│   ├── counselor-web/            # Z 端：咨询师工作台（Vite 5173）
+│   └── admin-web/                # O 端：运营后台（Vite 5174）
+├── server/
+│   ├── src/
+│   │   ├── modules/              # 业务模块：quiz/ai/auth/counselor/order/permission/xhs...
+│   │   ├── database/
+│   │   │   ├── entities/         # TypeORM 实体
+│   │   │   ├── migrations/       # 数据库迁移（synchronize 永久关闭）
+│   │   │   └── seeds/            # 幂等种子数据、题库主数据、图片资源
+│   │   ├── config/               # 配置聚合与 Joi 环境变量校验
+│   │   ├── common/               # 守卫、拦截器、异常过滤器、加密、日志、审计
+│   │   ├── infra/                # 缓存、令牌等基础设施
+│   │   └── main.ts               # 启动入口、Swagger、HTTP 配置
+│   └── test/                     # Jest e2e + 测评/前端契约冒烟脚本
+├── 需求/                          # PRD、技术方案、测试/部署方案、v0.6～v0.7.10 实现说明
+├── 资料/                          # 原始参考资料、图标与下载题库（不直接等同上线题库）
+├── scripts/                       # 图标生成等辅助脚本
+├── docker-compose.yml             # 本地 MySQL(13306) + Redis(6379)
+├── .env.example                   # Docker Compose 本地凭据示例
+├── server/.env.example            # 后端完整环境变量示例
+├── pnpm-workspace.yaml
+└── 启动后端服务.bat                # Windows 一键检查 Docker、编译产物并启动 3100
+```
+
+---
+
+## 四、环境要求
+
+| 工具 | 要求 |
+| --- | --- |
+| Node.js | >= 20.11 |
+| pnpm | 9.15.9（仓库已声明 `packageManager`） |
+| Docker + Docker Compose | 本地启动 MySQL / Redis |
+| Git | 版本管理 |
+| 微信开发者工具 | 仅微信小程序联调需要 |
+
+> 本仓库使用 pnpm workspace。请先执行 `corepack enable` 或按官方文档安装 pnpm，不要直接使用 npm 安装根目录依赖。
+
+---
+
+## 五、本地快速开始
+
+以下命令均在**仓库根目录**执行，除非另有说明。
+
+### 5.1 安装依赖
+
+```bash
+pnpm install
+```
+
+### 5.2 准备环境变量
+
+```bash
+# 根目录 .env：Docker Compose 读取
+cp .env.example .env
+
+# 后端 .env：NestJS 读取
+cp server/.env.example server/.env
+```
+
+本地默认配置已足够跑通 Mock 流程：
+
+- `WX_MOCK=true`：微信登录使用 mock openid；
+- `SMS_MOCK=true` + `SMS_EXPOSE_CODE=true`：短信验证码随接口响应返回，仅限开发/测试；
+- `AI_API_KEY` 为空且非 production 时，AI 助手自动降级为规则回复；配置 Key 并设 `AI_MOCK=false` 后使用真实模型；
+- `COMPLIANCE_MODE=personal`：个人主体瘦身版。
+
+**`.env`、`.env.*`（除 `.env.example`）已加入 `.gitignore`。禁止提交真实密钥。**
+
+### 5.3 启动基础设施
+
+```bash
+pnpm infra:up
+docker compose ps
+```
+
+| 服务 | 容器 | 宿主机端口 |
+| --- | --- | --- |
+| MySQL 8 | `seeksoul-mysql` | 13306 |
+| Redis 7 | `seeksoul-redis` | 6379 |
+
+### 5.4 初始化数据库
+
+```bash
+pnpm db:migrate   # 按顺序执行 TypeORM migration
+pnpm db:seed      # 幂等写入权限预设、演示账号、量表/测评/SKU 等种子数据
+```
+
+数据库采用**迁移驱动**，`synchronize=false`。新增字段必须写 migration，不要依赖自动同步。
+
+### 5.5 启动后端
+
+开发模式（热更新）：
+
+```bash
+pnpm dev:server
+```
+
+或先编译再运行：
+
+```bash
+pnpm --filter @seeksoul/server build
+node server/dist/main.js
+```
+
+Windows 也可双击根目录 `启动后端服务.bat`。脚本会检查/启动 Docker、检查 3100 端口，并使用 `server/dist/main.js` 启动；**若未编译，需先执行上面的 build**。
+
+默认地址：
+
+| 用途 | 地址 |
+| --- | --- |
+| API 前缀 | `http://127.0.0.1:3100/api` |
+| 健康检查 | `http://127.0.0.1:3100/api/health` |
+| Swagger 文档 | `http://127.0.0.1:3100/api/docs` |
+
+健康检查会同时探测数据库与缓存；依赖不可用时返回 503。
+
+### 5.6 启动 C 端 H5
+
+```bash
+pnpm dev:customer
+```
+
+打开 `http://127.0.0.1:5175`。Vite 已配置 `/api` 代理到 `http://127.0.0.1:3100`，无需改后端地址。
+
+### 5.7 启动两个 Web 后台
+
+```bash
+pnpm dev:counselor   # http://127.0.0.1:5173
+pnpm dev:admin       # http://127.0.0.1:5174
+```
+
+两者同样通过 Vite 将 `/api` 代理到 3100。
+
+### 5.8 一键并行启动
+
+```bash
+pnpm dev            # 后端 + 咨询师 Web + 运营 Web
+pnpm dev:customer   # 另开终端启动 C 端 H5
+```
+
+注意：`customer` 包没有 `dev` 脚本，`pnpm dev` 不会启动 C 端，需单独执行 `pnpm dev:customer`。首次建议分终端启动，便于定位问题。
+
+---
+
+## 六、微信小程序
+
+### 6.1 编译
+
+```bash
+# 开发模式（热更新）
+pnpm --filter @seeksoul/customer dev:mp-weixin
+
+# 发布构建
+pnpm --filter @seeksoul/customer build:mp-weixin
+```
+
+产物目录：
+
+- 开发模式：`apps/customer/dist/dev/mp-weixin`
+- 发布构建：`apps/customer/dist/build/mp-weixin`
+
+### 6.2 导入微信开发者工具
+
+1. 选择上面任一产物目录导入；
+2. **AppID 选择「测试号」**（当前 manifest 使用 `touristappid`，填写真实 AppID 会校验失败）；
+3. 本地联调勾选「不校验合法域名」；
+4. 代码更新后重新导入产物，必要时清除开发者工具缓存。
+
+### 6.3 请求地址
+
+当前小程序端 `apps/customer/src/api/http.ts` 条件编译为：
+
+```text
+http://127.0.0.1:3100/api
+```
+
+- 模拟器：直接可用；
+- 真机调试：需改成电脑的局域网 IP，并保证手机与电脑同一网络；
+- 正式上线：必须改为已备案、已配置微信 request 合法域名的 **HTTPS 地址**。
+
+---
+
+## 七、演示账号与 Mock 登录
+
+### C 端
+
+`WX_MOCK=true` 时，调用 `POST /api/c/auth/wx-login`，传入任意非空 `code` 即可获得稳定 mock 用户，例如：
+
+```json
+{ "code": "mock:demo-client" }
+```
+
+### 咨询师 / 运营后台
+
+种子账号手机号由环境变量控制，默认：
+
+| 角色 | 手机号 | 入口 |
+| --- | --- | --- |
+| 平台管理员 | `13800000000` | 运营后台 `/api/o/auth` |
+| 演示咨询师 | `13900000000` | 咨询师工作台 `/api/z/auth` |
+
+后台使用**手机验证码登录**，没有固定密码。`SMS_MOCK=true` 且 `SMS_EXPOSE_CODE=true` 时，调用 `sms-code` 接口会在响应中获得 `devCode`，再用该验证码调用登录接口。
+
+> 以上均为本地演示凭据。生产环境必须关闭 `WX_MOCK`、`SMS_MOCK`、`SMS_EXPOSE_CODE`。
+
+---
+
+## 八、环境变量说明
+
+完整清单以 [`server/.env.example`](server/.env.example) 为准，启动时由 `server/src/config/env.validation.ts` 做 Joi 校验，非法配置直接启动失败。
+
+| 分组 | 变量 | 说明 |
+| --- | --- | --- |
+| 服务 | `NODE_ENV`、`PORT`、`API_PREFIX` | 默认 development / 3100 / api |
+| 数据库 | `DB_HOST`、`DB_PORT`、`DB_USERNAME`、`DB_PASSWORD`、`DB_DATABASE`、`DB_LOGGING` | 本地默认连接 127.0.0.1:13306 |
+| Redis | `REDIS_ENABLED`、`REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`REDIS_DB`、`REDIS_PREFIX` | 本地默认 6379；关闭后退化为进程内缓存，仅限调试 |
+| JWT | `JWT_ACCESS_SECRET`、`JWT_ACCESS_TTL`、`JWT_REFRESH_SECRET`、`JWT_REFRESH_TTL` | 生产必须替换为随机长密钥 |
+| 加密 | `DATA_ENCRYPTION_KEY`、`DATA_HASH_SECRET` | 加密 Key 必须 32 位；生产走密钥管理 |
+| 微信 | `WX_APP_ID`、`WX_APP_SECRET`、`WX_MOCK` | 本地 mock；生产配置真实凭据并关闭 mock |
+| 短信 | `SMS_MOCK`、`SMS_EXPOSE_CODE`、`SMS_CODE_TTL`、`SMS_SEND_INTERVAL` | `EXPOSE_CODE` 仅限开发/测试 |
+| 登录锁定 | `LOGIN_MAX_FAILURES`、`LOGIN_LOCK_SECONDS` | 默认 5 次失败锁定 900 秒 |
+| AI | `AI_PROVIDER`、`AI_BASE_URL`、`AI_MODEL`、`AI_API_KEY`、`AI_TIMEOUT_MS`、`AI_MOCK` | 默认 DeepSeek 兼容接口；Key 仅服务端 |
+| 合规 | `COMPLIANCE_MODE`、`CONTACT_QR_ENABLED` | personal/business；二维码总开关默认关闭 |
+| 种子 | `SEED_ADMIN_PHONE`、`SEED_COUNSELOR_PHONE` | `pnpm db:seed` 使用 |
+
+### 接入真实 AI
+
+```dotenv
+AI_PROVIDER=deepseek
+AI_BASE_URL=https://api.deepseek.com/v1
+AI_MODEL=deepseek-chat
+AI_API_KEY=<你的服务端密钥>
+AI_MOCK=false
+```
+
+更换其他 OpenAI 兼容厂商时，修改 `AI_BASE_URL` / `AI_MODEL` 即可。**禁止把 Key 写进前端代码或下发到小程序。**
+
+---
+
+## 九、主体合规模式与对接二维码
+
+### 9.1 模式切换
+
+后端通过公开接口 `GET /api/q/runtime` 下发能力开关：
+
+```json
+{
+  "mode": "personal",
+  "booking": false,
+  "payment": false,
+  "onboarding": false,
+  "contactQr": false
+}
+```
+
+- `personal`：预约、付费、入驻全部关闭；
+- `business`：恢复完整版；
+- 前端默认取安全侧（全关），接口失败也不会误暴露付费入口。
+
+个体工商户资质下来后：
+
+1. 将 `server/.env` 中 `COMPLIANCE_MODE=personal` 改为 `business`；
+2. 重启后端；
+3. 验证 `/api/q/runtime` 返回 `mode=business` 且三个能力为 `true`。
+
+前端无需改代码或重新提审，但**主体变更、微信支付商户号、小程序类目与资质仍需在微信公众平台单独办理**。
+
+### 9.2 咨询师对接二维码
+
+二维码展示需同时满足：
+
+1. `CONTACT_QR_ENABLED=true`；
+2. 该咨询师 `contact_qr_consent=true`（已取得书面授权）；
+3. 该咨询师 `contact_qr_url` 非空。
+
+后端 `/api/c/counselors` 做最终兜底，关闭时不会向 C 端下发二维码；business 模式下不展示站外引流二维码。当前静态资源 `contact-qr-placeholder.svg` 仅为占位图，**上线前必须替换为咨询师授权的工作微信真实二维码，并保留 12356 危机提示**。
+
+---
+
+## 十、API 约定
+
+### 10.1 统一响应
+
+```json
+{
+  "code": 0,
+  "message": "success",
+  "data": {},
+  "traceId": null,
+  "timestamp": 1760000000000
+}
+```
+
+错误码分段：`1xxxx` 参数 / `2xxxx` 认证授权 / `3xxxx` 业务 / `4xxxx` 限流 / `5xxxx` 系统。
+
+### 10.2 路由前缀
+
+| 前缀 | 用途 |
+| --- | --- |
+| `/api/c` | C 端用户 |
+| `/api/q` | 测评小程序（题库、会话、报告、每日一问、runtime） |
+| `/api/z` | 咨询师工作台 |
+| `/api/o` | 运营后台 |
+| `/api/g` | 三系统共享底座（通知、支付回调、审计等） |
+
+### 10.3 常用接口
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/health` | 健康检查 |
+| GET | `/api/q/runtime` | 主体模式与能力开关 |
+| GET | `/api/q/home` | 首页数据（分类、咨询师、每日一问等） |
+| GET | `/api/q/daily` | 今日一问详情与打卡状态 |
+| POST | `/api/q/daily/checkin` | 每日一问打卡（幂等） |
+| POST | `/api/c/ai/chat` | AI 助手对话（双向过滤 + 高风险转人工） |
+| POST | `/api/c/auth/wx-login` | C 端登录 |
+| GET | `/api/c/counselors` | 咨询师列表 |
+
+完整接口以 Swagger `/api/docs` 和对应 controller 为准。
+
+---
+
+## 十一、测试
+
+### 11.1 单元测试与 Jest E2E
+
+```bash
+pnpm test        # server/src 下的 *.spec.ts
+pnpm test:e2e    # server/test 下的 *.e2e-spec.ts
+```
+
+Jest E2E 使用独立测试库 `seeksoul_test` 与 Redis DB 15，避免污染开发数据。`globalSetup` 会自动创建测试库，但**不会自动建表**；首次运行前需对测试库执行 migration：
+
+```bash
+# Linux / macOS
+DB_DATABASE=seeksoul_test pnpm db:migrate
+pnpm test:e2e
+```
+
+Windows PowerShell：
+
+```powershell
+$env:DB_DATABASE="seeksoul_test"
+pnpm db:migrate
+pnpm test:e2e
+```
+
+### 11.2 测评全链路冒烟
+
+```bash
+cd server
+pnpm exec ts-node -r tsconfig-paths/register test/quiz-e2e-smoke.ts
+pnpm exec ts-node -r tsconfig-paths/register test/frontend-contract-e2e.ts
+```
+
+这两个脚本会在进程内启动 Nest 测试实例，通过 Supertest 走真实 HTTP + MySQL/Redis，**不需要预先启动 3100 服务**，但需要基础设施已启动、migration 与 seed 已完成。覆盖登录、首页、引导、答题、计分、报告、额度、风险硬中断、图片题与前端调用契约。
+
+---
+
+## 十二、常用构建命令
+
+```bash
+# 后端 + 两个 Web 后台（customer 无 build 脚本，需单独构建）
+pnpm build
+
+# 后端
+pnpm --filter @seeksoul/server build
+
+# C 端
+pnpm --filter @seeksoul/customer build:h5
+pnpm --filter @seeksoul/customer build:mp-weixin
+
+# 两个 Web 后台
+pnpm --filter @seeksoul/counselor-web build
+pnpm --filter @seeksoul/admin-web build
+```
+
+H5 产物位于 `apps/customer/dist/build/h5`，小程序产物位于 `apps/customer/dist/build/mp-weixin`。构建产物已加入 `.gitignore`。
+
+---
+
+## 十三、测评题库与版权红线
+
+- **当前主数据源**：`server/src/database/seeds/data/scales_v2.0.json`，共 **21 个量表 / 384 道题 / 37 条版权目录**；
+- v1 `scales.json` 仅留档，不再作为主数据源；
+- `资料/心理测试题` 是下载整理的原始题库，**不代表已获商业授权、也不等于当前产品 seed**；
+- 版权状态以题库中的 `catalog` 与各量表 `launch_status` / `commercial_use` 为准，商业上线前必须逐项核验授权并留存凭证；
+- 未获授权的商业量表不得下发、不得上线；
+- 哈佛繁荣量表为 CC BY-NC 4.0，商业使用需另行取得许可；
+- 所有结果定位为**自评参考，非医疗诊断**。高风险表达优先触发 G-23 危机干预流程，优先级高于任何营销或付费逻辑。
+
+---
+
+## 十四、文档导航
+
+### 当前开发基准
+
+| 文档 | 说明 |
+| --- | --- |
+| [`在线心理咨询平台_PRD_v0.5.md`](需求/在线心理咨询平台_PRD_v0.5.md) | 当前需求主文档，199 条 EARS，含统一权限中心 |
+| [`拾光心理_技术方案_v1.0.md`](需求/拾光心理_技术方案_v1.0.md) | 平台总体技术方案 |
+| [`拾光心理测试小程序_产品设计_v1.4.md`](需求/拾光心理测试小程序_产品设计_v1.4.md) | C 端 70 条 EARS、30 页地图（历史开发基准之一） |
+| [`拾光心理测试小程序_技术方案_v1.0.md`](需求/拾光心理测试小程序_技术方案_v1.0.md) | C 端表结构、支付、埋点与改造方案 |
+| [`拾光心理测试小程序_测试方案_v1.0.md`](需求/拾光心理测试小程序_测试方案_v1.0.md) | 测试策略与用例 |
+| [`拾光心理测试小程序_部署方案_v1.0.md`](需求/拾光心理测试小程序_部署方案_v1.0.md) | Mock 演示 / 生产部署与生产化清单 |
+
+### v0.6 ～ v0.7.10 实现说明
+
+| 版本 | 文档 | 状态 |
+| --- | --- | --- |
+| v0.6 | [`拾光心理小程序_v0.6实现说明_20261202.md`](需求/拾光心理小程序_v0.6实现说明_20261202.md) | 历史实现记录 |
+| v0.7 | [`拾光心理_AI助手MVP实现说明_v0.7_20261203.md`](需求/拾光心理_AI助手MVP实现说明_v0.7_20261203.md) | AI 助手当前主说明 |
+| v0.7.3 | [`拾光心理_测评图标映射表_v0.7.3_20261207.md`](需求/拾光心理_测评图标映射表_v0.7.3_20261207.md) | 图标映射 |
+| v0.7.5 | [`拾光心理_每日一问实现说明_v0.7.5_20261207.md`](需求/拾光心理_每日一问实现说明_v0.7.5_20261207.md) | 每日一问当前主说明 |
+| v0.7.6 | [`拾光心理_个人主体瘦身版与切换说明_v0.7.6_20261207.md`](需求/拾光心理_个人主体瘦身版与切换说明_v0.7.6_20261207.md) | 主体切换当前主说明 |
+| v0.7.7 | [`拾光心理_咨询师对接二维码说明_v0.7.7_20261207.md`](需求/拾光心理_咨询师对接二维码说明_v0.7.7_20261207.md) | 二维码当前主说明 |
+| v0.7.8 | [`拾光心理_logo嵌入说明_v0.7.8_20261207.md`](需求/拾光心理_logo嵌入说明_v0.7.8_20261207.md) | 登录页/海报/关于页仍有效；首页部分已被 v0.7.10 取代 |
+| v0.7.9 | [`拾光心理_统一品牌条说明_v0.7.9_20261207.md`](需求/拾光心理_统一品牌条说明_v0.7.9_20261207.md) | **已作废**，仅历史留档 |
+| v0.7.10 | [`拾光心理_logo嵌入头部重做说明_v0.7.10_20261207.md`](需求/拾光心理_logo嵌入头部重做说明_v0.7.10_20261207.md) | **现行**：logo 嵌入四页头部、尺寸自适应 |
+
+> **注意**：`需求/README_需求版本说明.md` 与 `需求/本地运行指南_v1.0.md` 是 2026-11 的历史文档，其中「静态原型、未接后端」等描述已过时。涉及当前运行方式与功能状态，以本 README 和当前代码为准。
+
+---
+
+## 十五、生产上线前必做
+
+当前代码可运行 Mock 演示与个人主体瘦身版，但正式生产仍需完成：
+
+- [ ] 接入真实微信支付 v3（验签、回调、退款、对账），移除 mock 支付
+- [ ] 配置正式小程序 AppID、HTTPS 备案域名与微信合法域名
+- [ ] 将 `apps/customer/src/api/http.ts`、`utils/quiz-image.ts` 中的 `127.0.0.1:3100` 条件编译地址改为正式 HTTPS 域名
+- [ ] 替换全部 JWT、加密、数据库、Redis、微信、AI 密钥，关闭所有 mock 与验证码暴露
+- [ ] 图片资源迁移 OSS / CDN
+- [ ] 配置数据库备份、binlog、慢查询/内存告警、集中日志与审计
+- [ ] 逐项核测量表商业授权，未授权内容不得上线
+- [ ] 完成个人主体 → 企业/个体工商户主体变更、支付商户号与服务类目调整
+- [ ] 咨询师对接二维码取得书面授权、替换真实工作微信二维码、保留 12356 提示
+- [ ] AI 助手配置正式服务端 Key，并完成安全评审
+- [ ] 真机验证登录、测评、报告、每日一问、AI、通知与弱网/异常流程
+
+---
+
+## 十六、常见问题
+
+| 现象 | 优先检查 |
+| --- | --- |
+| `ERR_CONNECTION_REFUSED` | 后端是否启动；Docker 是否启动；3100 是否被旧进程占用 |
+| 健康检查 503 | MySQL / Redis 是否正常；`server/.env` 连接信息是否正确 |
+| 数据库报表/列不存在 | 是否执行 `pnpm db:migrate`；是否使用了新的 migration |
+| AI 只回固定话术 | 是否未配置 `AI_API_KEY` 或 `AI_MOCK=true`；配置后需重启后端 |
+| 微信开发者工具 `WAWorker` 报错 | 清除工具缓存、重新导入 `dist/build/mp-weixin`、切换基础库后重试 |
+| 看不到新页面/新 logo | 使用了旧产物或开发者工具缓存，重新导入最新构建目录 |
+| H5 打开 5175 失败 | 端口被占用；当前 Vite 为 `strictPort`，关闭旧进程后重启 |
+| 小程序请求被拦截 | 本地需勾选「不校验合法域名」；真机需局域网 IP；上线需 HTTPS 合法域名 |
+
+---
+
+## 十七、协作约定
+
+- 需求描述遵循 **EARS** 原则，编号前缀：`G` 底座 / `C` C 端 / `Z` 咨询师 / `O` 运营 / `X` 小红书 / `P` 付费转化；
+- 需求与技术文档**版本另存**，不覆盖历史版本；交叉引用改动后同步修正章节号；
+- 数据库变更必须新增 migration，禁止依赖 `synchronize`；
+- 新增环境变量必须同步 `server/.env.example` 与 Joi 校验；
+- 密钥、真实用户数据、咨询师授权材料不得提交到代码仓库；
+- 高风险干预优先于商业化：危机场景不展示营销、不引导付费；
+- 文档交付后上传资料库，并建立评审事项，按技术 / 设计 / 测试 / 运营 / 合规法务分工确认。
+
+---
+
+## 十八、许可证与免责声明
+
+本项目为拾光心理内部研发项目。代码、文档、图标与题库的版权归属分别遵循其各自授权；第三方量表版权状态见题库 `catalog`。平台内容仅提供心理自评与信息参考，**不构成医疗诊断、处方或治疗建议**。如遇紧急危险，请立即联系身边可信的人或拨打 12356 / 110 / 120。
