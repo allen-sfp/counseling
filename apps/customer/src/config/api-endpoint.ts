@@ -19,8 +19,8 @@
  * 直接把云端分支判定为 false 删掉（实测产物里 if 会整段消失）。
  */
 export const API_ENDPOINT = {
-  /** 云托管公网域名（部署后填写，**不带协议、不带端口**） */
-  cloudHost: '',
+  /** 云托管公网域名（只填主机，**不带协议、不带端口、不带结尾斜杠**） */
+  cloudHost: 'seeksoul-361416-6-1553007254.sh.run.tcloudbase.com',
 
   /** 后端服务端口：微信云托管固定 80，与根目录 Dockerfile 的 ENV PORT=80 一致 */
   port: 80,
@@ -58,13 +58,20 @@ function envVersion(): EnvVersion {
  * 经过一次不可静态求值的调用后，分支才能稳定保留。
  */
 function cloudHost(): string {
+  let host = API_ENDPOINT.cloudHost;
   try {
     const override = uni.getStorageSync('seeksoul.apiHost');
-    if (typeof override === 'string' && override) return override;
+    if (typeof override === 'string' && override) host = override;
   } catch {
     /* 存储不可用时忽略 */
   }
-  return API_ENDPOINT.cloudHost;
+  // 容错：即使误填了 https:// 前缀或结尾斜杠，也统一剥成纯主机，
+  // 避免拼出 https://https://xxx//api 这种必然失败的地址。
+  return host
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/+$/, '')
+    .replace(/:\d+$/, '');
 }
 
 /**
