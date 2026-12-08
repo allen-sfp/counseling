@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 /**
  * 部署前自检：在 Nest 启动前拦截「配置不可能生效」的组合。
@@ -13,6 +14,44 @@ const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '0.0.0.0']);
 
 export function isLoopbackHost(host: string | undefined): boolean {
   return LOOPBACK_HOSTS.has((host ?? '').trim().toLowerCase());
+}
+
+/** 读取环境文件里的 DB_HOST 行（只取地址、不打印密钥），用于判断值是否被文件覆盖 */
+function envFileDbHost(file: string): string | null {
+  try {
+    if (!existsSync(file)) return null;
+    const text = readFileSync(file, 'utf8');
+    const match = text.match(/^\s*DB_HOST\s*=\s*(\S+)/m);
+    return match ? match[1] : '(文件存在但未设 DB_HOST)';
+  } catch {
+    return '(读取失败)';
+  }
+}
+
+/** 打印容器实际拿到的关键配置与来源，便于定位「控制台填了值但容器读到旧值」 */
+function deploymentDiagnostics(): string {
+  const cwd = process.cwd();
+  const candidates = [
+    resolve(cwd, '.env'),
+    resolve(cwd, '.env.local'),
+    resolve(cwd, '../.env'),
+    resolve(cwd, '../.env.local'),
+    '/app/.env',
+    '/app/.env.local',
+  ];
+  const found = candidates
+    .map((file) => ({ file, host: envFileDbHost(file) }))
+    .filter((item): item is { file: string; host: string } => item.host !== null);
+  return [
+    '[部署诊断] 进程实际读到：' +
+      `NODE_ENV=${process.env.NODE_ENV ?? '(未设置)'} ` +
+      `DB_HOST=${process.env.DB_HOST ?? '(未设置)'} ` +
+      `DB_PORT=${process.env.DB_PORT ?? '(未设置)'}`,
+    `[部署诊断] cwd=${cwd}`,
+    found.length
+      ? found.map((item) => `[部署诊断] 发现环境文件 ${item.file} 内 DB_HOST=${item.host}`).join('\n')
+      : '[部署诊断] 未在常见位置发现环境文件（DB_HOST 只能来自控制台注入或代码默认值）',
+  ].join('\n');
 }
 
 /** 是否运行在托管容器内（生产环境或 Docker） */
@@ -51,6 +90,7 @@ export function preflightDeploymentEnv(): void {
         '  地址取自：云托管控制台 → MySQL → 网络信息 →「内网地址」（不是外网地址）；端口按该地址显示填写，云托管 MySQL 通常是 3306，不是本地的 13306。',
         '首次部署建表：额外设置 DB_AUTO_MIGRATE=true 再部署一次，表建好后建议置回 false。',
         '本地开发不受此校验影响（NODE_ENV=development）；若容器内确实自带 MySQL，设置 ALLOW_LOOPBACK_DB=true 放行。',
+        deploymentDiagnostics(),
       ].join('\n'),
     );
   }
