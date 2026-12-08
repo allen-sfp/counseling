@@ -255,7 +255,7 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 
 部署前需确认三件事：
 
-1. 云托管环境 ID / 服务名与 `API_ENDPOINT.cloudEnv` / `cloudService` 一致（当前 `prod-d5gjcma9sd74f73fb` / `seeksoul-016`）；
+1. 云托管环境 ID / 服务名与 `API_ENDPOINT.cloudEnv` / `cloudService` 一致（当前 `prod-d5gjcma9sd74f73fb` / `seeksoul`）；
 2. 微信公众平台「设置 → 功能设置 → 基础库最低版本设置」≥ `2.23.0`（callContainer 最低要求）；
 3. 云托管服务设置里**关闭公网访问**（内网通道不依赖公网，关闭后彻底杜绝 DDoS/爬刷）。若 H5/App 或其他客户端也要访问同一后端，则需保留公网并绑定已备案自定义域名。
 

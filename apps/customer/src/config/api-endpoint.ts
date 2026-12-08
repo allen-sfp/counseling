@@ -36,7 +36,7 @@ export const API_ENDPOINT = {
    * 这两个值对应云托管控制台「环境 ID」和服务详情页「服务名称」。
    */
   cloudEnv: 'prod-d5gjcma9sd74f73fb',
-  cloudService: 'seeksoul-016',
+  cloudService: 'seeksoul',
 };
 
 /** HTTP 直连（内网联调 / 未上 HTTPS 的临时入口），端口恒为 80 */
