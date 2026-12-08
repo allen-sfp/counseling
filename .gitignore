@@ -7,6 +7,7 @@ coverage/
 logs/
 
 # 环境与密钥：生产密钥一律不入库（技术方案 9.2 / 7.2）
+# 后端本地配置只用 server/.env.local；根目录 .env 仅供 Docker Compose 本地基础设施使用
 .env
 .env.*
 !.env.example

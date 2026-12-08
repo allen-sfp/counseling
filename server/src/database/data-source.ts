@@ -49,8 +49,12 @@ import {
   BizDailyCheckin,
 } from './entities/miniapp-quiz.entities';
 
-// CLI（typeorm-ts-node-commonjs）与 seed 脚本共用此 DataSource
-loadEnv({ path: resolve(process.cwd(), '.env') });
+// CLI（typeorm-ts-node-commonjs）与 seed 脚本共用此 DataSource。
+// 方案 A：只有本地开发/测试才读取 server/.env.local；生产环境（含云托管）只读进程环境变量。
+// __dirname 在 src/database 与 dist/database 下都对应 ../../.env.local，且不依赖启动 cwd。
+if (process.env.NODE_ENV !== 'production') {
+  loadEnv({ path: resolve(__dirname, '../../.env.local') });
+}
 
 export default new DataSource({
   type: 'mysql',

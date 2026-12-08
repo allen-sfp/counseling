@@ -123,12 +123,14 @@ pnpm install
 ### 5.2 准备环境变量
 
 ```bash
-# 根目录 .env：Docker Compose 读取
+# 根目录 .env：仅 Docker Compose 本地基础设施读取（MySQL/Redis 容器）
 cp .env.example .env
 
-# 后端 .env：NestJS 读取
-cp server/.env.example server/.env
+# 后端本地配置：只复制为 .env.local，由 NestJS / 迁移脚本在 development/test 加载
+cp server/.env.example server/.env.local
 ```
+
+**本地与云端配置隔离（方案 A）**：后端本地只认 `server/.env.local`；`NODE_ENV=production` 时完全忽略环境文件，只读控制台注入的变量。不要把 `server/.env.local` 整段复制到云托管——里面的 `127.0.0.1` / `13306` / `6379` 都是本机地址。启动日志的 `configSource` 会标明当前来源：`local-file` / `process-env` / `cloud-env`。
 
 本地默认配置已足够跑通 Mock 流程：
 
@@ -258,14 +260,14 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 
 ### 6.4 微信云托管部署（端口 80）
 
-根目录 `Dockerfile` 已按云托管要求准备好：两阶段构建、`ENV PORT=80`、`EXPOSE 80`、`CMD node dist/main.js`，`.env` 不打进镜像。
+根目录 `Dockerfile` 已按云托管要求准备好：两阶段构建、`ENV PORT=80`、`EXPOSE 80`、`CMD node dist/main.js`，`.env` / `.env.local` 等环境文件均由 `.dockerignore` 排除，不会打进镜像。
 
 部署步骤：
 
 1. 代码推到 Git 仓库，云托管「新建服务 → 从代码仓库导入」，构建目录选**根目录**（必须能检测到根目录 `Dockerfile`；`docker-compose.yml` 不被识别）；
 2. **服务端口填 `80`**（与容器 `PORT` 一致，否则健康检查失败）；
 3. 健康检查路径建议填 `/api/health/live`（只验证端口在监听，不查数据库）；就绪/依赖状态看 `/api/health`；
-4. 环境变量在控制台逐个配置（见下表），不要提交 `.env`；
+4. 环境变量在控制台逐个配置（见下表），本地 `.env.local` 不入库、也不要整段导入云端；
 5. **先准备云数据库**：在微信云托管控制台「数据库」页新建 MySQL（或使用已有腾讯云 MySQL），记录**内网地址、端口、账号、密码、库名**；本地 `docker-compose` 起的 MySQL 只供本机开发，云端容器连不到；
 6. **首次部署设置 `DB_AUTO_MIGRATE=true`**，启动时自动执行 pending 迁移建表（云数据库通常只允许内网访问，本地跑不了 `pnpm db:migrate`）；建表日志正常且探针通过后，可把该变量改回 `false`；种子数据仍需单独导入；
 7. 发布后确认 `https://<公网域名>/api/health/live` 返回 200、`/api/health` 返回 200（依赖均 up），再把域名回填到 `api-endpoint.ts` 的 `cloudHost` 并重新构建小程序；
@@ -285,6 +287,27 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 | `WX_APP_ID` / `WX_APP_SECRET` / `WX_MOCK=false` | 正式小程序凭据 |
 | `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` | AI 陪伴，Key 只在服务端 |
 | `COMPLIANCE_MODE=personal｜business` | 主体能力开关 |
+
+**控制台「批量导入环境变量」模板**（先替换 `<…>`，只粘贴这一段；**不要把本地 `server/.env.local` 整段复制上去**，里面的 `127.0.0.1` / `13306` / `6379` 都是本机地址）：
+
+```dotenv
+NODE_ENV=production
+PORT=80
+TZ=Asia/Shanghai
+DB_HOST=<云托管MySQL内网地址>
+DB_PORT=3306
+DB_USERNAME=<数据库账号>
+DB_PASSWORD=<数据库密码>
+DB_DATABASE=seeksoul
+DB_AUTO_MIGRATE=true
+REDIS_ENABLED=false
+JWT_ACCESS_SECRET=<随机长字符串>
+JWT_REFRESH_SECRET=<另一个随机长字符串>
+DATA_ENCRYPTION_KEY=<32位密钥>
+DATA_HASH_SECRET=<随机长字符串>
+```
+
+> 变量名注意：微信云托管 MySQL 开通页可能展示 `MYSQL_ADDRESS` / `MYSQL_USERNAME` 等模板变量，但**本项目读取的是 `DB_*`**，必须按上面的名字手动配置；开通数据库不等于变量已经注入。
 
 **部署报 `Liveness probe failed: dial tcp <ip>:80: connect: connection refused`** 表示「80 端口上没有任何进程在监听」，只有三种原因，按顺序排查容器日志第一行：
 
@@ -379,7 +402,7 @@ AI_MOCK=false
 
 个体工商户资质下来后：
 
-1. 将 `server/.env` 中 `COMPLIANCE_MODE=personal` 改为 `business`；
+1. 本地：将 `server/.env.local` 中 `COMPLIANCE_MODE=personal` 改为 `business` 并重启后端；云托管：在控制台环境变量中修改并重新部署；
 2. 重启后端；
 3. 验证 `/api/q/runtime` 返回 `mode=business` 且三个能力为 `true`。
 
@@ -565,7 +588,7 @@ H5 产物位于 `apps/customer/dist/build/h5`，小程序产物位于 `apps/cust
 | 现象 | 优先检查 |
 | --- | --- |
 | `ERR_CONNECTION_REFUSED` | 后端是否启动；Docker 是否启动；3100 是否被旧进程占用 |
-| 健康检查 503 | MySQL / Redis 是否正常；`server/.env` 连接信息是否正确 |
+| 健康检查 503 | MySQL / Redis 是否正常；本地看 `server/.env.local`、云端看控制台环境变量的连接信息 |
 | 数据库报表/列不存在 | 是否执行 `pnpm db:migrate`；是否使用了新的 migration |
 | AI 只回固定话术 | 是否未配置 `AI_API_KEY` 或 `AI_MOCK=true`；配置后需重启后端 |
 | 微信开发者工具 `WAWorker` 报错 | 清除工具缓存、重新导入 `dist/build/mp-weixin`、切换基础库后重试 |

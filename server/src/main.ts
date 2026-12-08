@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { AppModule } from './app.module';
+import { AppModule, CONFIG_SOURCE } from './app.module';
 import { configureHttpApp } from './bootstrap/configure-http-app';
 import { preflightDeploymentEnv } from './bootstrap/preflight';
 import { AppLogger, createPinoLogger } from './common/logger/app-logger';
@@ -56,7 +56,7 @@ async function bootstrap(): Promise<void> {
   // 是端口不对、还是数据库/Redis 连不上（连不上会导致进程退出，探针全部 refused）
   // eslint-disable-next-line no-console
   console.info(
-    `[bootstrap] env=${env} port=${port} ` +
+    `[bootstrap] env=${env} port=${port} configSource=${CONFIG_SOURCE} ` +
       `db=${process.env.DB_HOST ?? '127.0.0.1'}:${process.env.DB_PORT ?? '13306'}/${process.env.DB_DATABASE ?? 'seeksoul'} ` +
       `migrate=${process.env.DB_AUTO_MIGRATE === 'true' ? 'on' : 'off'} ` +
       `redis=${

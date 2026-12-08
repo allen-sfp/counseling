@@ -6,7 +6,7 @@
  *
  * 个人主体（personal）：咨询师列表/详情保留展示，但预约、价格、付费、入驻入口全部隐藏。
  * 企业/个体户（business）：全部功能恢复。
- * 个体工商户下来后只需改 server/.env 的 COMPLIANCE_MODE=business 并重启后端，前端无需改动。
+ * 个体工商户下来后只需改 server/.env.local 的 COMPLIANCE_MODE=business 并重启后端，前端无需改动。
  */
 import { ref, computed } from 'vue';
 import { request } from '@/api/http';

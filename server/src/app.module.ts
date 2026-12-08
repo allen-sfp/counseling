@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
@@ -34,6 +36,22 @@ import { UserModule } from './modules/user/user.module';
 import { XhsModule } from './modules/xhs/xhs.module';
 
 /**
+ * 配置来源隔离（方案 A）：
+ * - 本地 development / test：只读取 server/.env.local，不读取 .env，避免两套文件并存导致来源不明；
+ * - 生产 production / 云托管：ignoreEnvFile=true，完全由控制台环境变量注入，镜像内不带任何环境文件。
+ * 路径按 __dirname 解析，src 与 dist 阶段都指向 server/.env.local，且不依赖启动 cwd。
+ */
+const isProduction = process.env.NODE_ENV === 'production';
+const localEnvFile = resolve(__dirname, '../.env.local');
+
+/** 供启动日志明确标注配置来源，避免"本地文件被带上云"却看不出来 */
+export const CONFIG_SOURCE = isProduction
+  ? 'cloud-env'
+  : existsSync(localEnvFile)
+    ? 'local-file'
+    : 'process-env';
+
+/**
  * 应用根模块：模块化单体（技术方案 3.2）。
  * 认证、响应包装、异常出口注册为全局能力，业务模块不重复实现。
  */
@@ -42,7 +60,8 @@ import { XhsModule } from './modules/xhs/xhs.module';
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      envFilePath: ['.env.local', '.env'],
+      ignoreEnvFile: isProduction,
+      envFilePath: [localEnvFile],
       load: [configuration],
       validationSchema: envValidationSchema,
       validationOptions: { abortEarly: false, allowUnknown: true },

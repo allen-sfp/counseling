@@ -8,6 +8,7 @@ node_modules
 需求
 资料
 *.log
+# 环境文件绝不进入镜像：云端只认控制台注入变量，本地 .env.local 仅开发使用
 .env
 .env.*
 !.env.example

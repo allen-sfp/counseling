@@ -25,7 +25,7 @@ export const API_ENDPOINT = {
   /** 后端服务端口：微信云托管固定 80，与根目录 Dockerfile 的 ENV PORT=80 一致 */
   port: 80,
 
-  /** 本地联调后端（server/.env 的 PORT） */
+  /** 本地联调后端（server/.env.local 的 PORT） */
   devHost: '127.0.0.1',
   devPort: 3100,
 };

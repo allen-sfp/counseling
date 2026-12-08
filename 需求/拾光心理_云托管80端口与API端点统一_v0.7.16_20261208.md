@@ -8,11 +8,11 @@
 
 因此"把小程序访问端口统一改成 80"要分两层看：
 
-| 层 | 端口 | 说明 |
-| --- | --- | --- |
-| 容器内进程 | **80** | `Dockerfile` 的 `ENV PORT=80` / `EXPOSE 80`；云托管控制台「服务端口」也填 80 |
-| 小程序请求 | **不带端口**（https 443 → 容器 80） | 写 `https://<公网域名>/api`；**不能**写 `https://域名:80/api`，会握手失败 |
-| 本地开发 | 3100 | Windows 上 80 被 Docker Desktop / IIS 占用，且绑定 80 需管理员权限，故与容器端口有意分离 |
+| 层     | 端口                          | 说明                                                              |
+| ----- | --------------------------- | --------------------------------------------------------------- |
+| 容器内进程 | **80**                      | `Dockerfile` 的 `ENV PORT=80` / `EXPOSE 80`；云托管控制台「服务端口」也填 80    |
+| 小程序请求 | **不带端口**（https 443 → 容器 80） | 写 `https://<公网域名>/api`；**不能**写 `https://域名:80/api`，会握手失败        |
+| 本地开发  | 3100                        | Windows 上 80 被 Docker Desktop / IIS 占用，且绑定 80 需管理员权限，故与容器端口有意分离 |
 
 结论：**80 是唯一真实服务端口，只存在于服务端与镜像里；客户端不再硬编码任何端口，改为按运行版本单点解析。**
 
@@ -31,11 +31,11 @@ export const API_ENDPOINT = {
 
 `resolveApiBase()` 解析规则：
 
-| 运行版本 | envVersion | 请求地址 |
-| --- | --- | --- |
-| 开发者工具 | develop | `http://127.0.0.1:3100/api` |
-| 真机调试 | develop | 同上（把 devHost 改成局域网 IP） |
-| 体验版 / 正式版 | trial / release | `https://${cloudHost}/api` |
+| 运行版本      | envVersion      | 请求地址                        |
+| --------- | --------------- | --------------------------- |
+| 开发者工具     | develop         | `http://127.0.0.1:3100/api` |
+| 真机调试      | develop         | 同上（把 devHost 改成局域网 IP）      |
+| 体验版 / 正式版 | trial / release | `https://${cloudHost}/api`  |
 
 同一份产物即可：开发者工具自动走本地，体验版自动走云端，不需要改代码重新编译。
 
@@ -110,11 +110,11 @@ Readiness probe failed: dial tcp 10.37.10.131:80: connect: connection refused
 
 **判读**：`connection refused` 不是"健康检查返回 503"，而是"80 端口上没有任何进程在监听"。也就是容器进程根本没跑到 `app.listen()`。只有三种原因：
 
-| 原因 | 表现 | 定位方法 |
-| --- | --- | --- |
-| 端口不是 80 | 进程 listen 3100，探针连 80 拒绝 | 启动日志第一行 `[bootstrap] … port=…` |
-| 启动期崩了 | 最常见是 DB 不可达（`DB_HOST` 还是 127.0.0.1、账号无权限、云库未放行内网） | 日志 `[bootstrap] 启动失败: connect ECONNREFUSED …` |
-| 镜像入口不对 | `node dist/main.js` 找不到模块 | 日志 `Cannot find module '/app/dist/main.js'` |
+| 原因      | 表现                                                | 定位方法                                          |
+| ------- | ------------------------------------------------- | --------------------------------------------- |
+| 端口不是 80 | 进程 listen 3100，探针连 80 拒绝                          | 启动日志第一行 `[bootstrap] … port=…`                |
+| 启动期崩了   | 最常见是 DB 不可达（`DB_HOST` 还是 127.0.0.1、账号无权限、云库未放行内网） | 日志 `[bootstrap] 启动失败: connect ECONNREFUSED …` |
+| 镜像入口不对  | `node dist/main.js` 找不到模块                         | 日志 `Cannot find module '/app/dist/main.js'`   |
 
 **本轮加固（server 端）**
 
@@ -150,13 +150,44 @@ WARN [RedisCacheStore] Redis 连接异常：connect ECONNREFUSED 127.0.0.1:6379
    - 容器/生产环境若 `DB_HOST` 未配置或是回环地址（`127.0.0.1` / `localhost` / `::1` / `0.0.0.0`），直接抛错，错误信息含「为什么连不上 + 去哪里取地址 + 首次部署要开 `DB_AUTO_MIGRATE=true`」；本地 `NODE_ENV=development` 完全不校验，不误伤 docker-compose；
    - Redis 地址是回环或未配置时，自动把 `REDIS_ENABLED` 改写为 `false` 并告警（内存缓存兜底），不再刷屏重连、也不阻塞启动；单实例部署可直接保持关闭。
    - 例外开关 `ALLOW_LOOPBACK_DB=true`（容器内自带 MySQL 的情况）。
-2. 新增 `DB_AUTO_MIGRATE`：为 true 时 `migrationsRun=true`，容器启动阶段执行 pending 迁移。云数据库通常只允许内网访问，本地跑不了 `migration:run`，这是首次建表的可行路径；建完表建议置回 false。
+2. 新增 `DB_AUTO_MIGRATE`：为 true 时 `migrationsRun=true`，容器启动阶段执行 pending 迁移。云数据库通常只允许内网访问，本地跑不了 `migration:run`，这是首次建表的可行路径；建完表建议置回 false。  
+   |  |  |  
+   | --- | --- |
 3. 启动日志加 `migrate=on|off` 与 `redis=off(内存缓存)`，一眼可见是否走了降级。
 4. `README.md` 6.4 部署流程改为「先创建云数据库 → 首次开自动迁移 → 实例终端跑 seed」，并补上 `ECONNREFUSED 127.0.0.1:13306` 的专条说明。
 
-**实测**：production 无 DB_HOST → 启动阶段被拦截并打印中文配置清单；production 有云库地址但无 Redis 主机 → 自动 `REDIS_ENABLED=false`；development 用 127.0.0.1 → 放行；`ALLOW_LOOPBACK_DB=true` → 放行；`nest build` 通过。
+   **实测**：production 无 DB_HOST → 启动阶段被拦截并打印中文配置清单；production 有云库地址但无 Redis 主机 → 自动 `REDIS_ENABLED=false`；development 用 127.0.0.1 → 放行；`ALLOW_LOOPBACK_DB=true` → 放行；`nest build` 通过。
 
-## 七、仍需处理
+## 七、本地与云端配置隔离（方案 A，同日）
+
+### 背景
+
+云托管部署事故的根因不是环境判断缺失，而是**本地 `server/.env` 被整段粘贴到控制台**，把 `127.0.0.1:13306` 带上了云。方案 A 收紧配置入口：本地只认一个文件，云端只认注入变量，镜像里没有任何环境文件。
+
+### 改动
+
+1. `server/src/app.module.ts`：
+   - `envFilePath: [resolve(__dirname, '../.env.local')]`，只加载本地文件，去掉 `.env` 兼容；
+   - `ignoreEnvFile: isProduction`，生产/云托管完全不读环境文件；
+   - 路径按 `__dirname` 解析，src 与 dist 阶段都指向 `server/.env.local`，不依赖启动 cwd；
+   - 导出 `CONFIG_SOURCE = cloud-env | local-file | process-env`，供启动日志标注来源。
+2. `server/src/database/data-source.ts`：迁移/种子脚本只在非 production 加载 `../../.env.local`；云端容器内只读控制台变量。
+3. `server/src/main.ts`：启动日志加 `configSource=…`，一眼看出配置来自本地文件还是云端注入。
+4. `server/.env` → `server/.env.local`（本地文件已迁移）；`.env.example` 头部写明"复制为 .env.local，禁止整段导入云托管"。
+5. `.gitignore` / `.dockerignore`：保留 `.env.*` 排除规则并补充注释；镜像内不含任何环境文件。
+6. `README.md` 5.2 / 6.4 / 八 / 上线清单与故障排查中的本地路径统一改为 `server/.env.local`，云端路径改为"控制台环境变量"。
+7. 前端 `api-endpoint.ts` / `compliance.ts` 注释中的 `server/.env` 同步改为 `server/.env.local`。
+
+> 旧版需求文档（v0.7.6 / v0.7.7 / AI 助手等）里出现的 `server/.env`，现在一律指 `server/.env.local`；云托管上对应位置是控制台环境变量。
+
+### 验证
+
+- `pnpm --filter @seeksoul/server build` 通过；产物含 `ignoreEnvFile`、绝对路径 `localEnvFile`、`configSource`；
+- 本地启动：`configSource=local-file db=127.0.0.1:13306/seeksoul`，`/api/health` 200（database/cache 均 up）；
+- 模拟生产（`NODE_ENV=production DB_HOST=10.37.101.115`）：`configSource=cloud-env db=10.37.101.115:3306/seeksoul`，**证实未读取本地文件**；
+- `pnpm migration:show` 正常从 `.env.local` 读取连接信息并列出 13 条迁移。
+
+## 八、仍需处理
 
 1. `cloudHost` 目前为空，部署拿到公网域名后**必须填写并重新构建**，否则体验版/正式版会回退到 `127.0.0.1:3100`（真机必然连不上）。
 2. 两个 Web 后台（`admin-web`/`counselor-web`）若要独立部署，需另配生产 API 地址与 Nginx 反代，本次未涉及。
