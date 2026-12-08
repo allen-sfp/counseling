@@ -123,7 +123,7 @@
     {
       "path": "pages/quiz/t16",
       "style": {
-        "navigationBarTitleText": "消息",
+        "navigationBarTitleText": "消息通知",
         "navigationStyle": "custom",
         "backgroundColor": "#F6F2EC"
       }
@@ -236,6 +236,22 @@
       "path": "pages/quiz/t31",
       "style": {
         "navigationBarTitleText": "专业答题",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t32",
+      "style": {
+        "navigationBarTitleText": "AI助手",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t33",
+      "style": {
+        "navigationBarTitleText": "今日一问",
         "navigationStyle": "custom",
         "backgroundColor": "#F6F2EC"
       }

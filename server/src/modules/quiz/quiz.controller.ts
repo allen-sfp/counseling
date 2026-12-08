@@ -1,10 +1,12 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Public } from '../../common/decorators/public.decorator';
 import { AuthPrincipal } from '../../common/types/auth-principal';
 import {
   AnswerDto,
+  DailyCheckinDto,
   QuizListQueryDto,
   RewardQuotaDto,
   StartSessionDto,
@@ -14,10 +16,41 @@ import { GuideService } from './guide.service';
 import { QuotaService } from './quota.service';
 import { QuizService } from './quiz.service';
 
+/** 主体合规模式下发的能力开关（前端据此收敛个人主体下的预约/付费/入驻入口） */
+export interface RuntimeFeatures {
+  mode: 'personal' | 'business';
+  /** 咨询师预约（列表详情保留展示，但预约动作关闭） */
+  booking: boolean;
+  /** 一切付费/价格展示 */
+  payment: boolean;
+  /** 咨询师入驻申请入口 */
+  onboarding: boolean;
+  /** 咨询师详情页对接二维码（总开关；具体咨询师仍需已书面授权且配置了二维码） */
+  contactQr: boolean;
+}
+
 @ApiTags('小程序 · 测试广场（T-01～T-05/T-39～T-44/T-63～T-66）')
 @Controller('q')
 export class QuizCatalogController {
-  constructor(private readonly quiz: QuizService) {}
+  constructor(
+    private readonly quiz: QuizService,
+    private readonly config: ConfigService,
+  ) {}
+
+  @Public()
+  @Get('runtime')
+  @ApiOperation({ summary: '主体合规模式能力开关（个人主体瘦身版 / 企业完整版）' })
+  runtime(): RuntimeFeatures {
+    const mode = this.config.get<'personal' | 'business'>('compliance.mode') ?? 'personal';
+    const business = mode === 'business';
+    return {
+      mode,
+      booking: business,
+      payment: business,
+      onboarding: business,
+      contactQr: this.config.get<boolean>('compliance.contactQr') ?? false,
+    };
+  }
 
   @Public()
   @Get('home')
@@ -31,6 +64,13 @@ export class QuizCatalogController {
   @ApiOperation({ summary: '测试列表（分类/类型/AB标题）' })
   list(@Query() query: QuizListQueryDto) {
     return this.quiz.list(query);
+  }
+
+  @Public()
+  @Get('catalog')
+  @ApiOperation({ summary: '分类页 v0.6：趣味8分类 + 专业5人群' })
+  catalog() {
+    return this.quiz.catalog();
   }
 }
 
@@ -76,6 +116,24 @@ export class QuizAnswerController {
   @ApiOperation({ summary: '量表引导页三段内容（介绍/理论/须知）' })
   guide(@Param('scaleId') scaleId: string) {
     return this.guideSvc.get(scaleId);
+  }
+
+  @Get('daily')
+  @ApiOperation({ summary: 'v0.7.5 今日一问详情（题目+打卡态+连续天数+回应）' })
+  daily(@CurrentUser() principal: AuthPrincipal) {
+    return this.quiz.dailyDetail(principal);
+  }
+
+  @Post('daily/checkin')
+  @ApiOperation({ summary: 'v0.7.5 每日一问打卡（幂等，返回连续天数）' })
+  dailyCheckin(@Body() dto: DailyCheckinDto, @CurrentUser() principal: AuthPrincipal) {
+    return this.quiz.dailyCheckin(dto, principal);
+  }
+
+  @Get('reports')
+  @ApiOperation({ summary: 'v0.6.6 最近测评列表（当前用户真实历史）' })
+  myReports(@Query('limit') limit: string, @CurrentUser() principal: AuthPrincipal) {
+    return this.quiz.myReports(principal, limit ? Number(limit) : 20);
   }
 
   @Get('reports/:reportId')

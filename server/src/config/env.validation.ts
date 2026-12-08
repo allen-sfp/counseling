@@ -42,4 +42,15 @@ export const envValidationSchema = Joi.object({
 
   LOGIN_MAX_FAILURES: Joi.number().min(3).default(5),
   LOGIN_LOCK_SECONDS: Joi.number().min(60).default(900),
+
+  // AI 助手（C 端心理情感陪伴）：密钥只在服务端使用，前端不得接触
+  AI_PROVIDER: Joi.string().valid('deepseek', 'openai_compatible').default('deepseek'),
+  AI_BASE_URL: Joi.string().uri().default('https://api.deepseek.com/v1'),
+  AI_MODEL: Joi.string().default('deepseek-chat'),
+  AI_API_KEY: Joi.string().allow('').default(''),
+  AI_TIMEOUT_MS: Joi.number().min(1000).default(15000),
+  AI_MOCK: Joi.boolean().default(false),
+
+  // 主体合规模式：personal=个人主体瘦身版，business=企业/个体户完整版
+  COMPLIANCE_MODE: Joi.string().valid('personal', 'business').default('personal'),
 });

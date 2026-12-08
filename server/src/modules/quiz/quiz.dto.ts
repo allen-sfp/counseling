@@ -99,3 +99,17 @@ export class SubmitSessionDto {
   @IsObject()
   answers?: Record<string, { option: string; durationMs?: number }>;
 }
+
+/** 每日一问打卡（v0.7.5） */
+export class DailyCheckinDto {
+  @ApiProperty({ description: '今日题目ID（服务端校验是否为当日题，防过期提交）' })
+  @IsString()
+  @Length(2, 16)
+  questionId: string;
+
+  @ApiProperty({ description: '所选选项序号 0-3', minimum: 0, maximum: 3 })
+  @IsInt()
+  @Min(0)
+  @Max(3)
+  optionIndex: number;
+}

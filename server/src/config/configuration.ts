@@ -47,6 +47,21 @@ export interface AppConfiguration {
     maxFailures: number;
     lockSeconds: number;
   };
+  ai: {
+    provider: string;
+    baseUrl: string;
+    model: string;
+    apiKey: string;
+    timeoutMs: number;
+    /** 本地无密钥时自动降级为规则回复；生产环境必须显式配置 AI_API_KEY */
+    mock: boolean;
+  };
+  /** 小程序主体合规模式：personal=个人主体瘦身版（隐藏预约/付费/入驻），business=完整版 */
+  compliance: {
+    mode: 'personal' | 'business';
+    /** 咨询师对接二维码总开关：默认关闭，需显式开启且咨询师已书面授权才下发 */
+    contactQr: boolean;
+  };
 }
 
 const toNumber = (value: string | undefined, fallback: number): number => {
@@ -98,5 +113,21 @@ export default (): AppConfiguration => ({
   login: {
     maxFailures: toNumber(process.env.LOGIN_MAX_FAILURES, 5),
     lockSeconds: toNumber(process.env.LOGIN_LOCK_SECONDS, 900),
+  },
+  ai: {
+    provider: process.env.AI_PROVIDER ?? 'deepseek',
+    baseUrl: process.env.AI_BASE_URL ?? 'https://api.deepseek.com/v1',
+    model: process.env.AI_MODEL ?? 'deepseek-chat',
+    apiKey: process.env.AI_API_KEY ?? '',
+    timeoutMs: toNumber(process.env.AI_TIMEOUT_MS, 15000),
+    mock:
+      process.env.AI_MOCK === 'true' ||
+      (!process.env.AI_API_KEY && (process.env.NODE_ENV ?? 'development') !== 'production'),
+  },
+  compliance: {
+    // 默认 personal：个人主体下不暴露预约/付费/入驻，等个体工商户下来后改成 business 即恢复全部功能
+    mode: process.env.COMPLIANCE_MODE === 'business' ? 'business' : 'personal',
+    // 咨询师对接二维码默认关闭；即使开启，仍需该咨询师 contactQrConsent=true 才下发
+    contactQr: process.env.CONTACT_QR_ENABLED === 'true',
   },
 });

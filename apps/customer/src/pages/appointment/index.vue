@@ -142,7 +142,7 @@ function cancel(item: Appointment) {
 }
 
 function goHome() {
-  uni.switchTab({ url: '/pages/index/index' });
+  uni.reLaunch({ url: '/pages/quiz/t12' });
 }
 
 onShow(() => {

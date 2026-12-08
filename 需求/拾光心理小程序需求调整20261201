@@ -1,0 +1,125 @@
+我需要重新调整拾光心理小程序产品逻辑，总结如下：
+
+去掉首页里面的轻松测和专业测，去掉趣味脑力速测，去掉每周3次免费额度。
+底部导航栏位置固定在底部，页面超出长度有滑动效果。底部栏分为：首页，分类，消息，我的。
+
+首页增加“想测什么”：人格探索，职业兴趣，性格社交，自我成长
+
+1、题库类型分为三种：
+第一种：每日一测，题库没有想好，可以推荐
+第二种：娱乐型题库，
+	娱乐型题库的分类：情感，脱单，性格，趣味，星座，智商，健康，游戏
+	用原创分支测评题库，如果题库不完整则后续进行完善
+第三种：专业量表
+	专业量表按年龄段分类，分别是：中小学群体，大学生群体，职场群体，宝妈群体，银发族
+	将已经整理的好的量表分配到适合的群体
+
+微信开放平台
+1、注册移动应用：
+iOS Bundle ID 先用 com.seeksoul.psychology.ios，Android 包名用 com.seeksoul.psychology.app
+https://ai-marathon.cn/
+拾取拾光中的微光，是一个温暖、专业的心理健康陪伴平台，陪你拾起每一缕心光。
+
+
+云托管：
+域名地址：https://express-hkga-361416-6-1553007254.sh.run.tcloudbase.com
+小程序/公众号中调用：
+wx.cloud.callContainer({
+  "config": {
+    "env": "prod-d5gjcma9sd74f73fb"
+  },
+  "path": "/api/count",
+  "header": {
+    "X-WX-SERVICE": "express-hkga"
+  },
+  "method": "POST",
+  "data": {
+    "action": "inc"
+  }
+})
+
+模板源代码：代码源 github
+           仓库地址  WeixinCloud/wxcloudrun-express
+数据库：账号：root/AGvu8Erf  
+注册github账号：allen-sfp/Sreng@520
+
+
+
+腾讯云服务器：
+2核4G5M
+60GB SSD盘 500GB流量 5M峰值带宽
+COS标准存储 100G|1年 2折 29元
+共计：217元
+Lite - 体验套餐 28元/月
+小程序认证：30元
+
+
+云数据库Redis 256M |1年 3.5折 78.8元
+SSL证书  单域名|1年  9.5折 64.6元
+下一代CDN-EdgeOne | 个人版1年 1折 36元
+国内短信 1000条 24个月 9.5折 47.5元
+
+
+发布微信小程序整体分四步：准备资质 → 上传代码 → 提交审核 → 发布上线。但《拾光心理》属于"心理"方向，有几道门槛比普通工具类小程序更严，先帮你理清楚，免得走弯路。
+
+一、标准发布流程（按顺序）
+
+在 mp.weixin.qq.com 注册小程序账号 → 拿到 AppID
+主体认证：企业/个体工商户需微信认证（300 元/年）；个人免认证但可选类目极少（见下）
+装微信开发者工具，用 AppID 导入你本地项目
+后台配置「服务器域名」（request 合法域名必须 HTTPS 且已备案）——线上版强制校验，开发/体验版可临时跳过
+开发者工具点「上传」→ 后台「版本管理」选为体验版 → 扫码实测
+提交审核（版本说明 + 2–4 张测试截图 + 测试账号）→ 通常 1–7 个工作日
+审核通过 → 点「发布」（全量 or 灰度）
+二、心理类小程序最容易卡你的三道关
+
+⚠️ 1. 主体类型：心理学/心理咨询大概率不在「个人主体」开放类目内。如果你是用个人账号注册的，很可能选不到合规类目，需要先升级或重新注册为企业/个体工商户主体。
+
+⚠️ 2. 服务类目与资质（最关键）：
+
+若含「在线问诊 / 咨询师入驻 / 付费心理咨询」，微信会要求 医疗-健康咨询/问诊 类目，需《医疗机构执业许可证》——没有就会被驳回，不少心理咨询小程序都栽在这。
+若是 AI 拟人化陪伴/情感疏导，可能落入 深度合成 类目，需算法备案 + 生成内容标识。
+若只是心理测评、情绪日记、科普展示这类工具/信息形态，相对宽松，但功能与类目必须严格一致，不能靠隐藏页面绕过审核。
+一个主体最多选 5 个类目，类目、页面功能、资质、提交说明要形成一致关系。
+⚠️ 3. 小程序备案（ICP）：现在所有小程序上线前必须完成备案（管局审核），这是 2023 年起的硬性要求，漏了发布按钮点了也上不了线。
+
+三、上线前技术自检清单
+
+request 合法域名已配，且 HTTPS + 已备案
+主包 ≤ 2MB（超了用分包）
+用了 web-view 要配「业务域名」并放校验文件
+隐私协议/敏感信息收集已合规（心理数据属敏感个人信息，尤其要注意）
+是否需要微信支付（需已认证企业主体）
+四、我可以直接帮你的 你把本地项目目录指给我（或 clone/传到这台机器），我可以跑一遍"发布就绪检查"：扫 project.config.json 的 AppID、统计主包大小、列出所有 wx.request 域名看是否漏配、检查是否用了 web-view/云开发、找隐私协议入口，把问题清单直接列给你。
+
+为了给你指一条精确的路径，我需要确认几个关键点（这些直接决定类目和资质）：
+
+
+echo "# counseling" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/allen-sfp/counseling.git
+git push -u origin main
+
+git remote add origin https://github.com/allen-sfp/counseling.git
+git branch -M main
+git push -u origin main
+
+cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBCP65t/162+ba2e28HAiaMJoj71jxbzt+rB/9Bc2grk 357508740@qq.com
+git remote set-url origin git@github.com:allen-sfp/counseling.git
+
+
+复制模板仓库失败
+
+Error: InvalidParameter, GetCloudBaseCodeRepoUrl failed, err={ "message": "Not Found", "documentation_url": "https://docs.github.com/rest", "status": "404" } (26654d82-fa29-46d2-97b5-684796bae5f6)
+
+复制模板仓库失败
+
+Error: InvalidParameter, 代码仓库中没有找到Dockerfile，请补充后重试. [Check Dockerfile error, please ensure you have Dockerfile in your project, other wise please contact us，err = describe git file failed with cRsp=&{ErrorCode:100003 ErrorMsg:{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"} RequestId:a9c69ead-302f-466c-bf13-7ff5b52756a6} ] (54c66875-a484-4384-bd73-11706eda7f31)
+
+
+
+

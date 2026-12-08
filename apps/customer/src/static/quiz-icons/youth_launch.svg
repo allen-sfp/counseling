@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE3F8"/><stop offset="1" stop-color="#93BEEC"/></linearGradient></defs>
+<rect x="6" y="6" width="188" height="188" rx="46" fill="url(#g)"/>
+
+      <path d="M46 138 l36 -34 22 16 44 -52 6 6 -48 58 20 14 -34 18Z" fill="#FFF"/>
+      <circle cx="148" cy="70" r="18" fill="#FBD46D"/>
+      <path d="M148 40v8M148 92v8M118 70h8M170 70h8" stroke="#FBD46D" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="70" cy="70" r="22" fill="#FFF"/><circle cx="63.88" cy="67.84" r="3" fill="#4A3B6B"/>
+           <circle cx="76.12" cy="67.84" r="3" fill="#4A3B6B"/><ellipse cx="58.84" cy="73.24" rx="2.88" ry="1.8" fill="#F49AB2" opacity=".65"/>
+                 <ellipse cx="81.16" cy="73.24" rx="2.88" ry="1.8" fill="#F49AB2" opacity=".65"/><ellipse cx="70" cy="74.68" rx="5" ry="7" fill="#4A3B6B"/>
+      <path d="M150 123 L152.7 129.3 L159 132 L152.7 134.7 L150 141 L147.3 134.7 L141 132 L147.3 129.3 Z" fill="#fff" opacity=".85"/> <path d="M44 111 L46.1 115.9 L51 118 L46.1 120.1 L44 125 L41.9 120.1 L37 118 L41.9 115.9 Z" fill="#fff" opacity=".85"/>
+</svg>

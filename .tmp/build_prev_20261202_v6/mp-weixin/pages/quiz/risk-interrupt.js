@@ -1,0 +1,1 @@
+"use strict";const e=require("../../common/vendor.js"),n=e.defineComponent({__name:"risk-interrupt",setup(n){function t(){e.index.switchTab({url:"/pages/index/index"})}return e.onLoad(()=>{}),(n,o)=>({a:e.o(t,"04")})}}),t=e._export_sfc(n,[["__scopeId","data-v-840d6a91"]]);wx.createPage(t);

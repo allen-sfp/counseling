@@ -5,6 +5,17 @@
  */
 import { request } from './http';
 
+/**
+ * mock 奖励回执：后端校验 ^(ad|share)_[a-z0-9]{6,}$，
+ * 激励视频用 ad_ 前缀，分享用 share_ 前缀（不要用 video_，否则后端判 400）。
+ * 真实环境应替换为微信激励视频/分享回调下发的验签凭证。
+ */
+export function mockRewardReceipt(type: 'video' | 'share' = 'video'): string {
+  const prefix = type === 'video' ? 'ad' : 'share';
+  const rand = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
+  return `${prefix}_${Date.now().toString(36)}${rand}`;
+}
+
 // ---------------- 类型 ----------------
 
 export type QuizKind = 'fun_text' | 'fun_image' | 'scale';
@@ -24,13 +35,98 @@ export interface QuizItem {
   isPaid?: boolean;
 }
 
+/** v0.6：趣味分类（含归属题目） */
+export interface FunCategory {
+  code: string;
+  name: string;
+  emoji: string;
+  color: string;
+  quizzes: QuizItem[];
+}
+
+/** v0.6：专业量表人群卡片 */
+export interface AudienceGroup {
+  name: string;
+  label: string;
+  stage: string;
+  icon: string;
+  desc: string;
+  color: string;
+  tint: string;
+  note: string;
+  primaryCount: number;
+  scales: (QuizItem & { primary: boolean })[];
+}
+
+/** v0.6.5：首页「想测什么」格子，后端已附上主推测评详情 */
+export interface WantToTestItem {
+  name: string;
+  icon: string;
+  color: string;
+  ink: string;
+  target: string;
+  quizId: string;
+  kind: QuizKind;
+  /** 后端按 quizId 解析出的完整测评；解析失败为 null */
+  quiz: QuizItem | null;
+}
+
+/** v0.7.5 每日一问：首页入口条用的今日题摘要 */
+export interface DailyToday {
+  questionId: string;
+  date: string;
+  dayNo: number;
+  tag: string;
+  q: string;
+  options: string[];
+  guideQuizId: string;
+}
+
+/** v0.7.5 每日一问详情（独立页 T33） */
+export interface DailyDetail extends Omit<DailyToday, 'options'> {
+  options: { label: string; echo?: string }[];
+  answeredToday: boolean;
+  myOptionIndex: number | null;
+  echo: string | null;
+  streak: number;
+}
+
+/** v0.7.5 打卡结果 */
+export interface DailyCheckinResult {
+  checkinId: string;
+  date: string;
+  questionId: string;
+  optionIndex: number;
+  echo: string | null;
+  streak: number;
+  duplicate: boolean;
+}
+
 export interface HomeData {
+  // v0.6 字段
+  wantToTest?: WantToTestItem[];
+  /** v0.7.5 今日一问（首页只显示题干，答题进 T33） */
+  daily?: DailyToday;
+  dailyQuestions?: { q: string; a: string[] }[];
+  funCategories?: FunCategory[];
+  funQuizzes?: QuizItem[];
+  audiences?: AudienceGroup[];
+  /** @deprecated 原型期硬编码演示数据，与真实目录不一致；首页改用 catalogApi.counselors() */
+  counselors?: { name: string; title: string; tags: string[]; serve: number; rate: string; price: number; color: string }[];
+  // 旧字段（兼容历史页面）
   hero: QuizItem | null;
   hot: QuizItem[];
   imagePacks: QuizItem[];
   professional: QuizItem[];
   dailySign: QuizItem | null;
   highlightCards: QuizItem[];
+}
+
+/** v0.6 分类页数据 */
+export interface CatalogData {
+  funCategories: FunCategory[];
+  funQuizzes: QuizItem[];
+  audiences: AudienceGroup[];
 }
 
 export interface PublicQuestion {
@@ -72,16 +168,46 @@ export interface AnswerResult {
   finished?: boolean;
 }
 
+/** v0.7.12 趣味测评类型解读（服务端按 resultType 下发） */
+export interface FunTypeReading {
+  label: string;
+  tagline: string;
+  summary: string;
+  traits: string[];
+  strengths: string[];
+  tips: string[];
+}
+
 export interface ScoreResult {
   interrupt?: boolean;
   total: number;
   totalMax: number;
+  /** 计分方法：sum 量表 / type_match 趣味类型 / dimension_sum 图片题 */
+  method?: 'sum' | 'type_match' | 'dimension_sum';
+  /** 仅趣味题：类型匹配度百分比；量表为 null */
+  matchPercent?: number | null;
+  /** 仅趣味题：类型解读 */
+  reading?: FunTypeReading | null;
   level: string;
   dimensions: { key: string; label: string; score: number; max?: number }[];
   resultType?: string | null;
+  resultLabel?: string | null;
+  /** 量表档位建议（结论段） */
+  suggestion?: string | null;
   riskLevel: 'low' | 'medium' | 'high' | null;
   reportId: string | null;
   unlocked: boolean;
+}
+
+/** v0.6.6 最近测评列表项（后端按当前用户从库里查） */
+export interface MyReportItem {
+  reportId: string;
+  quizId: string;
+  quizName: string;
+  kind: QuizKind;
+  level: string | null;
+  resultLabel: string | null;
+  createdAt: string;
 }
 
 export interface ReportDetail {
@@ -89,9 +215,14 @@ export interface ReportDetail {
   quizId: string;
   level: string;
   resultType: string | null;
+  resultLabel?: string | null;
   dimensions: { key: string; label: string; score: number; max?: number }[] | null;
   total: number | null;
   totalMax: number | null;
+  /** 计分方法（同 ScoreResult） */
+  method?: 'sum' | 'type_match' | 'dimension_sum';
+  matchPercent?: number | null;
+  reading?: FunTypeReading | null;
   riskLevel: 'low' | 'medium' | 'high' | null;
   unlockStatus: 'basic' | 'quota' | 'paid';
   unlocked: boolean;
@@ -139,6 +270,9 @@ export const quizApi = {
   /** T-39~T-40/T-63~T-66 首页信息流（公开） */
   home: () => request<HomeData>({ url: '/q/home', auth: false }),
 
+  /** v0.6 分类页：趣味8分类 + 专业5人群（公开） */
+  catalog: () => request<CatalogData>({ url: '/q/catalog', auth: false }),
+
   /** T-02/T-28/T-31 测试列表（公开） */
   list: (params: { category?: string; kind?: QuizKind; ab?: 'A' | 'B' } = {}) =>
     request<{ items: QuizItem[]; total: number }>({
@@ -173,6 +307,24 @@ export const quizApi = {
       url: `/q/sessions/${sessionId}/submit`,
       method: 'POST',
       data: {},
+    }),
+
+  /** v0.7.5 今日一问详情（题目+打卡态+连续天数，需登录） */
+  daily: () => request<DailyDetail>({ url: '/q/daily' }),
+
+  /** v0.7.5 每日一问打卡（幂等） */
+  dailyCheckin: (questionId: string, optionIndex: number) =>
+    request<DailyCheckinResult>({
+      url: '/q/daily/checkin',
+      method: 'POST',
+      data: { questionId, optionIndex },
+    }),
+
+  /** v0.6.6 最近测评列表（当前用户真实历史，需登录） */
+  myReports: (limit = 20) =>
+    request<{ items: MyReportItem[]; total: number }>({
+      url: '/q/reports',
+      data: { limit },
     }),
 
   /** T-15/T-16 报告详情（未解锁仅概览） */

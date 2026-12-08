@@ -35,6 +35,10 @@
           </view>
         </view>
       </view>
+      <view class="q-card" v-else>
+        <text class="q-bold">结果说明</text>
+        <text class="suggestion-text">本量表为单维结构，以总分和等级作为主要解读依据，不单独划分维度。</text>
+      </view>
 
       <!-- 完整解读/建议（解锁后才下发） -->
       <view class="q-card suggestion-card" v-if="report.suggestion">

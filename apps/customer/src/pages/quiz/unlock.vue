@@ -67,7 +67,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { onLoad, onShow } from '@dcloudio/uni-app';
-import { quizApi, type QuotaData } from '../../api/quiz';
+import { quizApi, mockRewardReceipt, type QuotaData } from '../../api/quiz';
 
 const reportId = ref('');
 const name = ref('');
@@ -112,7 +112,7 @@ function watchVideo() {
     success: async (r) => {
       if (!r.confirm) return;
       try {
-        await quizApi.rewardQuota(`ad_${Date.now()}_mock`, 'video');
+        await quizApi.rewardQuota(mockRewardReceipt('video'), 'video');
         await loadQuota();
         uni.showToast({ title: '额度 +1', icon: 'success' });
       } catch { /* 请求层已提示 */ }

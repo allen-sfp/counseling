@@ -39,6 +39,8 @@ export interface CounselorCard {
   rating: number;
   orderCount: number;
   intro: string | null;
+  /** 对接二维码：后端仅在总开关+已授权+已配置时下发，否则 null */
+  contactQrUrl: string | null;
 }
 
 export interface Offering {

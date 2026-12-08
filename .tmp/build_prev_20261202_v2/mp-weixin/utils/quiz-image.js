@@ -1,0 +1,1 @@
+"use strict";exports.quizImgUrl=function(t){if(!t)return"";if(/^https?:\/\//.test(t))return t;let e=t;const i="图片测评题库/",n=e.indexOf(i);return n>=0&&(e=e.slice(n+7)),`http://127.0.0.1:3100/api/static/quiz-images/${e.split("/").map(t=>encodeURIComponent(t)).join("/")}`};

@@ -42,10 +42,52 @@ export function loadTokens(): StoredTokens | null {
     const raw = uni.getStorageSync(TOKENS_KEY) as string;
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredTokens;
-    return parsed.accessToken && parsed.refreshToken ? parsed : null;
+    const bad = (v: unknown) => !v || v === 'undefined' || v === 'null';
+    if (bad(parsed.accessToken) || bad(parsed.refreshToken)) return null;
+    return parsed;
   } catch {
     return null;
   }
+}
+
+/**
+ * 读取 JWT payload 中的 exp（秒）。
+ * 微信小程序运行时没有 atob/btoa，这里手写 base64url 解码，零依赖。
+ * 仅用于读取 exp，payload 字段均由后端签发且为 ASCII。
+ */
+function readJwtExp(token: string): number | null {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3 || !parts[1]) return null;
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    const src = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = src + '='.repeat((4 - (src.length % 4)) % 4);
+    let binary = '';
+    for (let i = 0; i < padded.length; i += 4) {
+      const a = alphabet.indexOf(padded[i]);
+      const b = alphabet.indexOf(padded[i + 1]);
+      const c = alphabet.indexOf(padded[i + 2]);
+      const d = alphabet.indexOf(padded[i + 3]);
+      if (a < 0 || b < 0) return null;
+      const n = (a << 18) | (b << 12) | ((c < 0 ? 0 : c) << 6) | (d < 0 ? 0 : d);
+      binary += String.fromCharCode((n >>> 16) & 0xff);
+      if (c >= 0) binary += String.fromCharCode((n >>> 8) & 0xff);
+      if (d >= 0) binary += String.fromCharCode(n & 0xff);
+    }
+    const payload = JSON.parse(binary) as { exp?: number };
+    return typeof payload.exp === 'number' ? payload.exp : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * access token 是否仍可用。留 30s 缓冲，避免临界过期请求。
+ * 注意：这里只判断不过期，不校验签名——签名由服务端负责。
+ */
+export function isAccessTokenUsable(token: string): boolean {
+  const exp = readJwtExp(token);
+  return exp !== null && exp * 1000 > Date.now() + 30_000;
 }
 
 export function saveTokens(tokens: StoredTokens): void {
@@ -84,13 +126,22 @@ interface RawResult<T> {
 }
 
 async function send<T>(options: RequestOptions): Promise<RawResult<T>> {
-  // 需要鉴权的请求：若本地无 token，先等待自动登录完成（避免预热未完成时 401）
-  if (options.auth !== false && !loadTokens() && autoLogin) {
-    await autoLogin();
+  const needAuth = options.auth !== false;
+  let tokens = loadTokens();
+  // 本地预检：过期/损坏的 access token 不再发出请求。
+  // 否则后端返回 HTTP 400 + code 20003（令牌无效），前端虽能自动重登重放成功，
+  // 但开发者工具 Network 仍会留下一条 400 Bad Request。
+  // 注意不清 storage：保留 refreshToken，让刷新令牌兜底链路仍可用。
+  if (needAuth && tokens && !isAccessTokenUsable(tokens.accessToken)) {
+    tokens = null;
   }
-  const tokens = loadTokens();
+  // 无可用 token 时先等待自动登录，避免预热未完成时的 401 / 400
+  if (needAuth && !tokens && autoLogin) {
+    await autoLogin();
+    tokens = loadTokens();
+  }
   const header: Record<string, string> = {};
-  if (options.auth !== false && tokens) {
+  if (needAuth && tokens) {
     header.Authorization = `Bearer ${tokens.accessToken}`;
   }
 
@@ -129,16 +180,36 @@ async function refreshTokens(): Promise<boolean> {
   }
 }
 
+/**
+ * 认证失败判定：不只看 HTTP 401。
+ * 后端对「无效 token」返回 HTTP 400 + code 20003（令牌无效），
+ * 对「过期 token」返回 code 20002，对「未携带」返回 20001/401。
+ * send() 已在发请求前做 exp 预检，正常情况下不会走到这里；
+ * 此分支作为兜底，覆盖服务端主动吊销、密钥轮换等本地无法预判的情况。
+ */
+function isAuthFailure(result: RawResult<unknown>): boolean {
+  if (result.statusCode === 401) return true;
+  const code = result.body?.code;
+  return code === 20001 || code === 20002 || code === 20003;
+}
+
 export async function request<T>(options: RequestOptions): Promise<T> {
   try {
     let result = await send<T>(options);
+    // 只允许自动恢复一次，避免服务端持续拒绝时无限重登/重放
+    let recoveredOnce = false;
 
-    if (result.statusCode === 401 && options.auth !== false) {
-      // 401 恢复策略：先刷新令牌；失败则在 mock 环境自动重新登录；都不行才跳登录页
-      let recovered = await refreshTokens();
-      if (!recovered && autoLogin) {
+    while (isAuthFailure(result) && options.auth !== false && !recoveredOnce) {
+      recoveredOnce = true;
+      // 恢复策略：mock 环境优先清掉坏 token 直接重新登录（成本极低、最可靠）；
+      // 没有自动登录能力时才退回刷新令牌。
+      let recovered = false;
+      if (autoLogin) {
         clearTokens();
         recovered = await autoLogin();
+      }
+      if (!recovered) {
+        recovered = await refreshTokens();
       }
       if (recovered) {
         result = await send<T>(options);

@@ -1,0 +1,814 @@
+{
+  "meta": {
+    "title": "心理测试｜趣味心理盲盒：拆开你的专属性格密码",
+    "desc": "你是否曾好奇自己的性格密码？今天，我们为你带来一场心灵之旅，通过心理测试揭开内心的神秘面纱！",
+    "account": "",
+    "link": "https://mp.weixin.qq.com/s/YlZPIWmmCFC22Wj_zmZYsQ?nwr_flag=1",
+    "ct": "1769290800",
+    "author": "请关注👉"
+  },
+  "stats": {
+    "blocks": 140,
+    "images": 59,
+    "unique_images": 27,
+    "text_blocks": 81
+  },
+  "sequence": [
+    {
+      "type": "img",
+      "url": "https://mmbiz.qpic.cn/mmbiz_png/Ljib4So7yuWgrghiaCzBjA6iby9BbmBeeqLn4vUPDp5ibY2NB6D4oBQYCs5ibXeDaOsZ3a7yCRA7KQyicC7ryR44Lnsg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1",
+      "imgIndex": "0",
+      "ratio": "0.8205128205128205",
+      "w": "39",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "点击上方馨晴心理关注我们"
+    },
+    {
+      "type": "img",
+      "url": "https://mmbiz.qpic.cn/mmbiz_png/VkMsbR9XPIOTJhpic9bFwVudjaibXrjanCpS6WJNPdEcqmAfj5V3x0kpBjhFaVzkiaWLG0WmpVe2Dvk1sdU9JXrEQ/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1",
+      "imgIndex": "1",
+      "ratio": "0.6092592592592593",
+      "w": "1080",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmbiz.qpic.cn/mmbiz_gif/Ljib4So7yuWj4339LdBu0cwdbBVMHvG4LeeiabMgyKzRta6Kg3pt3wS12pIWrQeVaNzY1AwuVgoPxEhVtGz1JTGg/640?wx_fmt=gif&tp=webp&wxfrom=5&wx_lazy=1",
+      "imgIndex": "2",
+      "ratio": "1.2777777777777777",
+      "w": "72",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhCedvD1Jh1M5aj20EywcosvH65fibkc7OlwaGwPqNqH41QAzIWC9mabA/640?wx_fmt=gif&wxfrom=13&tp=wxpic",
+      "imgIndex": "0",
+      "ratio": "0.334375",
+      "w": "640",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhCedvD1Jh1M5aj20EywcosvH65fibkc7OlwaGwPqNqH41QAzIWC9mabA/640?wx_fmt=gif&wxfrom=13&tp=wxpic",
+      "imgIndex": "1",
+      "ratio": "0.334375",
+      "w": "640",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhqKdK4osiaIXv9AIj9mSXvzjo6TQB6FUOYt9jQSVa5h49FmV52c87nLw/640?wx_fmt=gif&wxfrom=13&tp=wxpic",
+      "imgIndex": "2",
+      "ratio": "0.4859375",
+      "w": "640",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "心理测试"
+    },
+    {
+      "type": "text",
+      "text": "有趣的心理小测试"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhH8x3MYWgY2SSVqmXwEPibq6uU9alaQR9TB0UVeXibeKkZURvDwV1ibJjA/640?wx_fmt=gif&wxfrom=13&tp=wxpic",
+      "imgIndex": "3",
+      "ratio": "0.3765625",
+      "w": "640",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhaKBKGiaFAVxicJI5fDqnrwQO39cOwr2pmiba4JXCcXEp6Gb1J8T6IU8Og/640?wx_fmt=png&wxfrom=13&tp=wxpic",
+      "imgIndex": "4",
+      "ratio": "0.19743336623889438",
+      "w": "1013",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhaKBKGiaFAVxicJI5fDqnrwQO39cOwr2pmiba4JXCcXEp6Gb1J8T6IU8Og/640?wx_fmt=png&wxfrom=13&tp=wxpic",
+      "imgIndex": "5",
+      "ratio": "0.19743336623889438",
+      "w": "1013",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1RzBEAfNt702Q5owbXUfEEXmom7YP0TLu2TXUgDibUfSibo6yu5hvE4A/640?wx_fmt=png&wxfrom=13&tp=wxpic",
+      "imgIndex": "6",
+      "ratio": "0.6444444444444445",
+      "w": "1080",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1djm9AW6DyFBwqhKdBbhK4PSF1AgCDFqpAMkJey5ppvnGyNoOAMkqg/640?wx_fmt=gif&wxfrom=13&tp=wxpic",
+      "imgIndex": "7",
+      "ratio": "1",
+      "w": "324",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhLLgk4Peiay9bpBGWA4aBD3ZSTZABNJZA2lU7crhvrgxoYK8jqicE41iaA/640?wx_fmt=gif&wxfrom=13&tp=wxpic",
+      "imgIndex": "8",
+      "ratio": "0.963076923076923",
+      "w": "325",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhibQBGibRIAMKTe0Y3sdPFFuKibiaVibHWZA4aRGjiaFvhuvndKdibe2H3rWWQ/640?wx_fmt=png&wxfrom=13&tp=wxpic",
+      "imgIndex": "9",
+      "ratio": "1.024",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhibQBGibRIAMKTe0Y3sdPFFuKibiaVibHWZA4aRGjiaFvhuvndKdibe2H3rWWQ/640?wx_fmt=png&wxfrom=13&tp=wxpic",
+      "imgIndex": "10",
+      "ratio": "1.024",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "你是否曾好奇自己的性格密码？"
+    },
+    {
+      "type": "text",
+      "text": "今天，我们为你带来一场心灵之旅，通过心理测试揭开内心的神秘面纱！"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh01xnxT5boBnYV71m1c0STMVDdbw2hojXn2slC0dfPm6bXXnib2q1C4w/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "11",
+      "ratio": "0.8945686900958466",
+      "w": "313",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1RzBEAfNt702Q5owbXUfEEXmom7YP0TLu2TXUgDibUfSibo6yu5hvE4A/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "12",
+      "ratio": "0.6444444444444445",
+      "w": "1080",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "1"
+    },
+    {
+      "type": "text",
+      "text": "测测你有小脾气吗？"
+    },
+    {
+      "type": "text",
+      "text": "“"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_jpg/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhwyL6VlE7RVVJfMvHic8OK0KecholcibnCYl4Abu9ERuQFRicbYpdTI38A/640?wx_fmt=jpeg&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "13",
+      "ratio": "1.2361111111111112",
+      "w": "1080",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhNxHnJC4EnbGtqhnngxs3J823Yiacic79WNK9U0PoSY3Nic1sU9ibrZc6lQ/640?wx_fmt=gif&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "14",
+      "ratio": "0.221875",
+      "w": "640",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_jpg/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhMfOQzWQxlh3ofajVWRFHNETUiajgBNiatQK7d29eWcr6mc0QeDbOTLaQ/640?wx_fmt=jpeg&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "15",
+      "ratio": "0.4693396226415094",
+      "w": "424",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhUSjlmLo4iahCVFtqhdWbOOtibS8VjRULibnOVpZWVfBFbFWWcqmpdNuDA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "16",
+      "ratio": "0.964",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhibyJrJbHia8te01X8h2I6ibicsvMQGylFdvE2lVnbQ3DzzQzp0EDiaNxgYg/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "17",
+      "ratio": "0.964",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhfl3UMianriaianJXSYibN9tECjpLTrp5gfENch3U7k6agibCtP4fmtFGtZg/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "18",
+      "ratio": "2.105849582172702",
+      "w": "359",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhzHsicQYN5FRJMqSf6wUbvjStztOn0CLxic7oQeCSiaMJIU2mCxsjYuQmw/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "19",
+      "ratio": "0.738",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhK0vn8ma6NU4s2S99wSL9DLNdKoaET8eryUKBqCKrQpTGwYJ5zM89XQ/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "20",
+      "ratio": "0.916",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "01"
+    },
+    {
+      "type": "text",
+      "text": "A"
+    },
+    {
+      "type": "text",
+      "text": "A代表【情绪管理专家】"
+    },
+    {
+      "type": "text",
+      "text": "你的坏脾气指数力10%。"
+    },
+    {
+      "type": "text",
+      "text": "你是一个脾气很好的人，很温和的人，不会乱耍脾气。总是笑脸迎人，所以与人相处非常和谐。因为你是个“和平派”、”，不喜欢把关"
+    },
+    {
+      "type": "text",
+      "text": "系搞僵，所以在和别人发生矛盾时，也属于主动低头认错的那一个。"
+    },
+    {
+      "type": "text",
+      "text": "但过度的谦让有时会让你显得懦弱，甚至会助长他人气焰。因此，你需学会在保持善良的同时，适当展现白己的原则和立场，技巧性的强硬来平衡过度的温和，从而更好地保护自己，维护和谐的人际关系。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhK0vn8ma6NU4s2S99wSL9DLNdKoaET8eryUKBqCKrQpTGwYJ5zM89XQ/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "21",
+      "ratio": "0.916",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "02"
+    },
+    {
+      "type": "text",
+      "text": "B"
+    },
+    {
+      "type": "text",
+      "text": "B代表【理智和平衡者】"
+    },
+    {
+      "type": "text",
+      "text": "你的坏脾气指数为50%。"
+    },
+    {
+      "type": "text",
+      "text": "选择有几个小洞的伞，意味着不会把自己全身淋透。你身上有一些小任性和小脾气，但你又是一个非常有原则的人。和别人吵架时，你会仔细的考虑利弊，在不伤害自己的前提下会和别人道歉，不会让对方下不了台，也不会委屈了自己。"
+    },
+    {
+      "type": "text",
+      "text": "你的情绪不会一瞬间快速爆发，所以比较喜欢和别人冷战。但你要知道冷战也会伤关系，需学会敞开心扉，加强沟通。别让冷品"
+    },
+    {
+      "type": "text",
+      "text": "影响你的情绪管理和人际关系。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhK0vn8ma6NU4s2S99wSL9DLNdKoaET8eryUKBqCKrQpTGwYJ5zM89XQ/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "22",
+      "ratio": "0.916",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "03"
+    },
+    {
+      "type": "text",
+      "text": "C"
+    },
+    {
+      "type": "text",
+      "text": "c代表【傲娇敏感者】"
+    },
+    {
+      "type": "text",
+      "text": "你的坏脾气指数为80%。"
+    },
+    {
+      "type": "text",
+      "text": "你的内心倔强而敏感，常因小事而生气，却又难以直接表达愤怒的原因。傲娇的性格让你在面对误解时更加愤怒，即便意识到错误，也可能因面子问题而不愿主动道歉。好在你内心真诚无邪，容易因别人的安慰而释怀。"
+    },
+    {
+      "type": "text",
+      "text": "为了避免情绪失控伤害到所爱之人，你需要学会管理情绪，学会直接而坦诚地表达自己的感受，放下不必要的面子，勇于承认错误并道歉。"
+    },
+    {
+      "type": "text",
+      "text": "04"
+    },
+    {
+      "type": "text",
+      "text": "D"
+    },
+    {
+      "type": "text",
+      "text": "D代表【直率乐天者】"
+    },
+    {
+      "type": "text",
+      "text": "你的坏脾气指数为30%。"
+    },
+    {
+      "type": "text",
+      "text": "你的性格随性酒脱，心直口快，敢爱敢恨，从不掩饰自己的情绪。面对吵架等小事，你总是能以乐观的心态迅速释怀，甚至让对方感到一丝愧疚。这样的你，擅长处理矛盾，身边围绕着的都是真心相待的朋友。"
+    },
+    {
+      "type": "text",
+      "text": "然而，过于坦白直率的你，有时也会在不经意间伤害到他人。因此，在说话时需要更加注意技巧，避免尖锐的言辞刺痛别人的心。"
+    },
+    {
+      "type": "text",
+      "text": "如果你能更加细腻地感知他人的情绪，巧妙运用语言，相信在人际交往中你会更加游刃有余，赢得更多的尊重与喜爱。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "24",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "25",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "26",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "27",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "2"
+    },
+    {
+      "type": "text",
+      "text": "测试你对未来有多乐观？"
+    },
+    {
+      "type": "text",
+      "text": "“"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_jpg/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhpoFGibjfJgatxZDcicFwEncULDMrzDJGiaiaiagDaqaHE7yPickCgRV51piaQ/640?wx_fmt=jpeg&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "28",
+      "ratio": "0.9916666666666667",
+      "w": "1080",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhNxHnJC4EnbGtqhnngxs3J823Yiacic79WNK9U0PoSY3Nic1sU9ibrZc6lQ/640?wx_fmt=gif&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "29",
+      "ratio": "0.221875",
+      "w": "640",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_jpg/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhMfOQzWQxlh3ofajVWRFHNETUiajgBNiatQK7d29eWcr6mc0QeDbOTLaQ/640?wx_fmt=jpeg&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "30",
+      "ratio": "0.4693396226415094",
+      "w": "424",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "31",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "1"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "32",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "A"
+    },
+    {
+      "type": "text",
+      "text": "一般来说，旅馆的游泳池都在窗户边上，把距离转换成时间轴，说明你的内心里未来是不可控制的，有点儿小悲观哦！"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "33",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "2"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "34",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "B"
+    },
+    {
+      "type": "text",
+      "text": "你看到旅店以外的风景，说明你对自己的未来还是有那么一点儿期许的，需要做的就是稍加努力哦！"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "35",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "3"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "36",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "C"
+    },
+    {
+      "type": "text",
+      "text": "看到这么远的距离，说明你对未来是超级乐观的，简直是无忧无虑的性格，不过开朗是好事，有时候也会给你带来好的运气。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "37",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "4"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhRXQXgJHOfH55JY99JoayIpwZ57gyl8yX4ThEibAwBOWoluBa5ia95IhA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "38",
+      "ratio": "0.05733186328555678",
+      "w": "907",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "D"
+    },
+    {
+      "type": "text",
+      "text": "你是一个非常悲观的人，基本上不会有什么积极的想法，这样不行，你需要的是自信和改变。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "39",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "40",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "41",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1a04Ip90WSwmXicguK1oUYeXribqOQERvcMVwgzeeLgAx42kjKQiaUjXA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "42",
+      "ratio": "0.25415676959619954",
+      "w": "842",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyh1RzBEAfNt702Q5owbXUfEEXmom7YP0TLu2TXUgDibUfSibo6yu5hvE4A/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "43",
+      "ratio": "0.6444444444444445",
+      "w": "1080",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "3"
+    },
+    {
+      "type": "text",
+      "text": "你第一眼看到什么？"
+    },
+    {
+      "type": "text",
+      "text": "“"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_jpg/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhnrkbt4gqXvuKx5TXWtUiceg1qRxtv2aWzpOjhe9VCbnz9WJwnwrJibeg/640?wx_fmt=jpeg&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "44",
+      "ratio": "1.107642626480086",
+      "w": "929",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhNxHnJC4EnbGtqhnngxs3J823Yiacic79WNK9U0PoSY3Nic1sU9ibrZc6lQ/640?wx_fmt=gif&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "45",
+      "ratio": "0.221875",
+      "w": "640",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_jpg/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhMfOQzWQxlh3ofajVWRFHNETUiajgBNiatQK7d29eWcr6mc0QeDbOTLaQ/640?wx_fmt=jpeg&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "46",
+      "ratio": "0.4693396226415094",
+      "w": "424",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhUSjlmLo4iahCVFtqhdWbOOtibS8VjRULibnOVpZWVfBFbFWWcqmpdNuDA/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "47",
+      "ratio": "0.964",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhibyJrJbHia8te01X8h2I6ibicsvMQGylFdvE2lVnbQ3DzzQzp0EDiaNxgYg/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "48",
+      "ratio": "0.964",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhfl3UMianriaianJXSYibN9tECjpLTrp5gfENch3U7k6agibCtP4fmtFGtZg/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "49",
+      "ratio": "2.105849582172702",
+      "w": "359",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhzHsicQYN5FRJMqSf6wUbvjStztOn0CLxic7oQeCSiaMJIU2mCxsjYuQmw/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "50",
+      "ratio": "0.738",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhK0vn8ma6NU4s2S99wSL9DLNdKoaET8eryUKBqCKrQpTGwYJ5zM89XQ/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "51",
+      "ratio": "0.916",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "01"
+    },
+    {
+      "type": "text",
+      "text": "A"
+    },
+    {
+      "type": "text",
+      "text": "A：美女"
+    },
+    {
+      "type": "text",
+      "text": "你能很好的平衡理性和感性的关系。"
+    },
+    {
+      "type": "text",
+      "text": "在人群中，你是很受欢迎的类型，你有同理心，平时做事时懂得换位思考。"
+    },
+    {
+      "type": "text",
+      "text": "遇到不开心的事情时，你能很好的控制自己的情绪，不让事情变得更糟糕。"
+    },
+    {
+      "type": "text",
+      "text": "你能力很强，在不同的场合，遇到不同的人都能游刃有余的应对。"
+    },
+    {
+      "type": "text",
+      "text": "另外，你做人有原则，做事有底线，是周围朋友很信赖的对象。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhK0vn8ma6NU4s2S99wSL9DLNdKoaET8eryUKBqCKrQpTGwYJ5zM89XQ/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "52",
+      "ratio": "0.916",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "02"
+    },
+    {
+      "type": "text",
+      "text": "B"
+    },
+    {
+      "type": "text",
+      "text": "B:鸟儿"
+    },
+    {
+      "type": "text",
+      "text": "你属于感性大于理性的类型。"
+    },
+    {
+      "type": "text",
+      "text": "你性格敢爱敢恨，做事比较随心所欲，想吃什么就去吃，想做什么就去做。"
+    },
+    {
+      "type": "text",
+      "text": "你看重眼缘，相信直觉，喜欢长得好看，气质干净的人。"
+    },
+    {
+      "type": "text",
+      "text": "你很敏感，喜欢胡思乱想，有一颗玻璃心。"
+    },
+    {
+      "type": "text",
+      "text": "你认为生活需要一些仪式感，这是幸福的见证。"
+    },
+    {
+      "type": "text",
+      "text": "另外，你特别讨厌性格冲动、脾气暴躁、言而无信的人，一辈子都拒绝和这类人谈恋爱。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_png/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhK0vn8ma6NU4s2S99wSL9DLNdKoaET8eryUKBqCKrQpTGwYJ5zM89XQ/640?wx_fmt=png&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "53",
+      "ratio": "0.916",
+      "w": "500",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "03"
+    },
+    {
+      "type": "text",
+      "text": "C"
+    },
+    {
+      "type": "text",
+      "text": "C：一棵树"
+    },
+    {
+      "type": "text",
+      "text": "你属于理性大于感性的类型。"
+    },
+    {
+      "type": "text",
+      "text": "对待任何事情都能做到冷静和理智，有时候即使内心已经尖叫沸腾，表面上也是一副若无其事的样子。"
+    },
+    {
+      "type": "text",
+      "text": "你和人相处很有距离感，尤其是陌生人，很难让人打开心扉，但熟悉的人都知道你有一颗柔软的心。"
+    },
+    {
+      "type": "text",
+      "text": "有时候听一首歌，看一部电影或者一个悲伤的故事都会让你流泪。"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhUAM9jj8KQHXqBNoVSEIW8BmyH8uhoULNa4F74eDPNlgSUicN7HP6icRw/640?wx_fmt=gif&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "54",
+      "ratio": "0.9615384615384616",
+      "w": "208",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "END"
+    },
+    {
+      "type": "img",
+      "url": "https://mmecoa.qpic.cn/sz_mmecoa_gif/xP2tHFPOCIkLafHjCHIWD4R0CfX8dYyhUAM9jj8KQHXqBNoVSEIW8BmyH8uhoULNa4F74eDPNlgSUicN7HP6icRw/640?wx_fmt=gif&tp=wxpic&wxfrom=10005&wx_lazy=1",
+      "imgIndex": "55",
+      "ratio": "0.9615384615384616",
+      "w": "208",
+      "alt": "图片"
+    },
+    {
+      "type": "img",
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/VkMsbR9XPIOTJhpic9bFwVudjaibXrjanCCx7MlGzCiakFotFh1FnhawHLial7yIYqmqibpTJLxLMEibsTDUGGkYhazA/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1",
+      "imgIndex": "3",
+      "ratio": "1",
+      "w": "430",
+      "alt": "图片"
+    },
+    {
+      "type": "text",
+      "text": "关注心理健康"
+    },
+    {
+      "type": "text",
+      "text": "护航心灵成长"
+    },
+    {
+      "type": "text",
+      "text": "馨晴心理 在你身边"
+    }
+  ]
+}

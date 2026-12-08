@@ -1,0 +1,1 @@
+<view class="page data-v-92110fbd"><empty-state wx:if="{{a}}" class="data-v-92110fbd" u-i="92110fbd-0" bind:__l="__l" u-p="{{a}}"/><view class="actions data-v-92110fbd"><button class="btn-primary back-btn data-v-92110fbd" bindtap="{{b}}">返回</button></view></view>

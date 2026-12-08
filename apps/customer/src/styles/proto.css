@@ -34,16 +34,21 @@ page {
 /* 画布 */
 /* 手机框架 */
 .proto-page .screen-scroll {flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
-.proto-page .tabbar {height:116rpx;flex:0 0 116rpx;background:#fff;border-top:2rpx solid #ECE5DC;display:flex;align-items:center;justify-content:space-around;padding-bottom:8rpx}
+/* v0.6：底栏固定在页面底部，内容区独立滚动 */
+.proto-page {display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.proto-page .tabbar {height:116rpx;flex:0 0 116rpx;background:#fff;border-top:2rpx solid #ECE5DC;display:flex;align-items:center;justify-content:space-around;padding-bottom:8rpx;position:relative;z-index:10;box-shadow:0 -4rpx 24rpx rgba(90,70,50,.06)}
+.proto-page .screen-scroll {flex:1;height:auto;min-height:0}
 .proto-page .tab {display:flex;flex-direction:column;align-items:center;gap:4rpx;font-size:20rpx;color:#A9A19A;cursor:pointer;width:25%}
 .proto-page .tab .ico {font-size:36rpx;line-height:1}
 .proto-page .tab.active {color:#D98657;font-weight:700}
 /* 通用 */
 .proto-page .pg {padding:4rpx 32rpx 40rpx}
 .proto-page .hd {display:flex;align-items:center;gap:20rpx;padding:12rpx 0 24rpx}
-.proto-page .hd-back {font-size:40rpx;color:#807870;cursor:pointer;line-height:1}
+/* v0.6.5：返回箭头原本只有一个字符宽，极易点空；扩大可点热区（所有 proto 页面通用） */
+.proto-page .hd-back {font-size:40rpx;color:#807870;cursor:pointer;line-height:1;padding:18rpx 24rpx;margin:-18rpx -24rpx;min-width:48rpx;text-align:center}
 .proto-page .hd-title {font-size:32rpx;font-weight:700}
 .proto-page .hd-sub {font-size:22rpx;color:#A9A19A;margin-left:auto}
+.proto-page .hd-home {font-size:24rpx;color:#C26F42;margin-left:auto;padding:8rpx 20rpx;border:2rpx solid #E8D8C8;border-radius:40rpx;line-height:1}
 .proto-page .card {background:#FFFFFF;border-radius:32rpx;padding:28rpx;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06);margin-bottom:24rpx}
 .proto-page .muted {color:#807870;font-size:22rpx}
 .proto-page .tiny {color:#A9A19A;font-size:20rpx}
@@ -79,6 +84,7 @@ page {
 .proto-page .grid2 {display:grid;grid-template-columns:1fr 1fr;gap:20rpx}
 .proto-page .listcard {background:#fff;border-radius:26rpx;padding:24rpx;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06);display:flex;gap:20rpx;align-items:center;cursor:pointer;margin-bottom:18rpx}
 .proto-page .listcover {width:96rpx;height:96rpx;border-radius:22rpx;display:flex;align-items:center;justify-content:center;font-size:46rpx;color:#fff;flex:0 0 96rpx}
+.proto-page .listcover-img {width:96rpx;height:96rpx;border-radius:22rpx;flex:0 0 96rpx}
 .proto-page .cta-strip {background:linear-gradient(135deg,#6E9083,#4F7367);color:#fff;border-radius:28rpx;padding:26rpx 30rpx;display:flex;align-items:center;justify-content:space-between;margin:28rpx 0;cursor:pointer}
 .proto-page .cta-strip .t1 {font-size:26rpx;font-weight:700}
 .proto-page .cta-strip .t2 {font-size:20rpx;opacity:.85;margin-top:4rpx}
@@ -189,6 +195,7 @@ page {
 /* 封面页 */
 .proto-page .cover-hero {height:360rpx;border-radius:36rpx;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;margin-bottom:28rpx;position:relative;overflow:hidden}
 .proto-page .cover-hero .big {font-size:124rpx}
+.proto-page .cover-hero .big-img {width:180rpx;height:180rpx;border-radius:44rpx}
 .proto-page .cover-hero .glow {position:absolute;width:400rpx;height:400rpx;background:rgba(255,255,255,.12);border-radius:50%;top:-120rpx;right:-100rpx}
 .proto-page .cover-stats {display:flex;justify-content:space-around;padding:24rpx 0;border-bottom:2rpx solid #ECE5DC;margin-bottom:24rpx}
 .proto-page .cover-stat {text-align:center}
@@ -207,11 +214,14 @@ page {
 .proto-page .opt .k {width:48rpx;height:48rpx;border-radius:50%;background:#F4EEE6;color:#807870;display:flex;align-items:center;justify-content:center;font-size:22rpx;font-weight:700;flex:0 0 48rpx}
 .proto-page .opt.sel {border-color:#D98657;background:#F8EDE3;font-weight:700}
 .proto-page .opt.sel .k {background:#D98657;color:#fff}
-.proto-page .q-image {width:100%;height:300rpx;border-radius:24rpx;background:linear-gradient(135deg,#FDF9F3,#F0E8DC);display:flex;align-items:center;justify-content:center;font-size:22rpx;color:#A9A19A;margin-bottom:24rpx;border:2rpx dashed #ECE5DC}
+.proto-page .q-image {width:100%;height:300rpx;border-radius:24rpx;background:linear-gradient(135deg,#FDF9F3,#F0E8DC);display:flex;align-items:center;justify-content:center;font-size:22rpx;color:#A9A19A;margin-bottom:24rpx;border:2rpx dashed #ECE5DC;position:relative;overflow:hidden;box-sizing:border-box}
+.proto-page .q-image image {position:absolute;top:0;left:0;width:100%;height:100%}
 .proto-page .opt-img-grid {display:grid;grid-template-columns:1fr 1fr;gap:18rpx}
-.proto-page .opt-img {border:4rpx solid #ECE5DC;border-radius:22rpx;height:172rpx;display:flex;align-items:center;justify-content:center;font-size:52rpx;color:#C26F42;cursor:pointer;background:#fff;position:relative}
+.proto-page .opt-img {border:4rpx solid #ECE5DC;border-radius:22rpx;height:190rpx;display:flex;align-items:center;justify-content:center;font-size:52rpx;color:#C26F42;cursor:pointer;background:#fff;position:relative;overflow:hidden}
 .proto-page .opt-img:hover {border-color:#D98657}
-.proto-page .opt-img .lb {position:absolute;top:10rpx;left:12rpx;font-size:20rpx;font-weight:700;color:#A9A19A}
+.proto-page .opt-img .lb {position:absolute;top:10rpx;left:12rpx;font-size:20rpx;font-weight:700;color:#A9A19A;z-index:2}
+.proto-page .opt-img image {position:absolute;top:0;left:0;width:100%;height:100%}
+.proto-page .opt-img.sel {border-color:#D98657;background:#FDF5EF}
 /* 结果 */
 .proto-page .result-hero {background:linear-gradient(135deg,#D98657,#C26F42);border-radius:36rpx;padding:48rpx 36rpx;text-align:center;color:#fff;margin-bottom:28rpx;position:relative;overflow:hidden}
 .proto-page .result-hero .glow {position:absolute;width:320rpx;height:320rpx;background:rgba(255,255,255,.1);border-radius:50%;top:-100rpx;left:-80rpx}
@@ -243,6 +253,7 @@ page {
 /* 专业 */
 .proto-page .scale-card {background:#fff;border-radius:26rpx;padding:26rpx;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06);margin-bottom:20rpx;cursor:pointer}
 .proto-page .scale-top {display:flex;justify-content:space-between;align-items:center;margin-bottom:12rpx}
+.proto-page .scale-ic {width:56rpx;height:56rpx;border-radius:16rpx;flex:0 0 56rpx;margin-right:14rpx}
 .proto-page .scale-name {font-size:26rpx;font-weight:700}
 .proto-page .scale-desc {font-size:22rpx;color:#807870;line-height:1.5}
 .proto-page .scale-meta {display:flex;gap:16rpx;margin-top:16rpx}
@@ -260,7 +271,7 @@ page {
 .proto-page .risk-alert .rd {font-size:22rpx;color:#807870;line-height:1.7}
 /* 我的 */
 .proto-page .me-head {background:linear-gradient(135deg,#D98657,#C26F42);border-radius:36rpx;padding:40rpx;color:#fff;display:flex;align-items:center;gap:28rpx;margin-bottom:28rpx}
-.proto-page .me-avatar {width:112rpx;height:112rpx;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:56rpx}
+/* .me-avatar 已移除：v0.7.10 起「我的」页头像位改用 .head-logo.round */
 .proto-page .me-name {font-size:32rpx;font-weight:700}
 .proto-page .me-sub {font-size:22rpx;opacity:.85;margin-top:6rpx}
 .proto-page .me-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:16rpx;margin-bottom:28rpx}
@@ -279,3 +290,163 @@ page {
 .proto-page .toast {position:absolute;bottom:160rpx;left:50%;transform:translateX(-50%) translateY(20rpx);background:rgba(58,53,49,.92);color:#fff;padding:18rpx 32rpx;border-radius:40rpx;font-size:22rpx;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
 .proto-page .toast.show {opacity:1;transform:translateX(-50%) translateY(0)}
 .proto-page .hidden {display:none!important}
+/* ===== v0.6 首页 / 分类页 ===== */
+.proto-page .want-card {background:#fff;border-radius:32rpx;padding:28rpx 20rpx;margin-bottom:28rpx;box-shadow:0 8rpx 28rpx rgba(90,70,50,.08)}
+.proto-page .want-hd {display:flex;align-items:baseline;gap:16rpx;padding:0 12rpx 22rpx}
+.proto-page .want-t {font-size:32rpx;font-weight:800;color:#3A3531}
+.proto-page .want-s {font-size:20rpx;color:#A9A19A}
+.proto-page .want-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:8rpx}
+.proto-page .want-cell {text-align:center;cursor:pointer}
+.proto-page .want-ic {width:88rpx;height:88rpx;border-radius:26rpx;display:flex;align-items:center;justify-content:center;font-size:38rpx;font-weight:700;margin:0 auto 12rpx;box-shadow:0 6rpx 18rpx rgba(90,70,50,.08)}
+.proto-page .want-ic-img {width:88rpx;height:88rpx;border-radius:26rpx}
+.proto-page .want-lb {font-size:21rpx;color:#807870}
+/* v0.6.5：四宫格副标题显示对应测评名，让用户点击前知道会去哪 */
+.proto-page .want-sub {font-size:17rpx;color:#B4ACA4;margin-top:6rpx;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proto-page .daily-card {background:linear-gradient(120deg,#EEEDFE,#E6F1FB 55%,#FDF4EC);border:2rpx solid #E4DFF5;border-radius:32rpx;padding:30rpx;box-shadow:0 12rpx 32rpx rgba(110,100,170,.12);margin-bottom:28rpx}
+.proto-page .dc-tag {display:inline-block;font-size:19rpx;color:#7F77DD;background:#fff;border-radius:30rpx;padding:6rpx 20rpx;margin-bottom:16rpx}
+.proto-page .dc-q {font-size:30rpx;font-weight:800;line-height:1.5;color:#3A3531}
+.proto-page .dc-d {font-size:21rpx;color:#807870;margin-top:10rpx;line-height:1.5}
+.proto-page .dc-opts {margin-top:20rpx}
+.proto-page .dc-opt {background:#fff;border:2rpx solid #E4DFF5;border-radius:20rpx;padding:18rpx 22rpx;margin-bottom:12rpx;font-size:23rpx;color:#534AB7;cursor:pointer}
+.proto-page .dc-result {margin-top:20rpx;background:#fff;border-radius:20rpx;padding:22rpx;font-size:23rpx;color:#534AB7;line-height:1.6}
+.proto-page .dc-again {display:block;font-size:20rpx;color:#A9A19A;margin-top:12rpx;text-decoration:underline;cursor:pointer}
+.proto-page .dc-btn {display:inline-block;margin-top:20rpx;background:linear-gradient(100deg,#8E86B8,#6E9083);color:#fff;font-size:23rpx;font-weight:700;padding:14rpx 30rpx;border-radius:40rpx;cursor:pointer}
+/* v0.7.5 每日一问入口条：首页只显示题干，答题进独立页 T33 */
+.proto-page .daily-entry {display:flex;align-items:center;gap:18rpx;background:linear-gradient(120deg,#EEEDFE,#FDF4EC);border:2rpx solid #E4DFF5;border-radius:26rpx;padding:20rpx 24rpx;margin-bottom:28rpx;cursor:pointer}
+.proto-page .de-ic {width:64rpx;height:64rpx;border-radius:20rpx;background:#fff;display:flex;align-items:center;justify-content:center;font-size:34rpx;flex:0 0 64rpx}
+.proto-page .de-body {flex:1;min-width:0}
+.proto-page .de-hd {display:flex;align-items:center;gap:12rpx;margin-bottom:6rpx}
+.proto-page .de-title {font-size:22rpx;font-weight:800;color:#534AB7}
+.proto-page .de-pill {font-size:17rpx;color:#7F77DD;background:#fff;border-radius:20rpx;padding:3rpx 12rpx}
+.proto-page .de-q {font-size:23rpx;color:#3A3531;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proto-page .de-arrow {font-size:40rpx;color:#8E86B8;flex:0 0 auto}
+.proto-page .fun-chips {display:grid;grid-template-columns:repeat(4,1fr);gap:16rpx 8rpx;margin-bottom:24rpx}
+.proto-page .fun-chip {text-align:center;cursor:pointer}
+.proto-page .fc-ic {width:88rpx;height:88rpx;border-radius:26rpx;display:flex;align-items:center;justify-content:center;font-size:40rpx;margin:0 auto 10rpx;box-shadow:0 4rpx 14rpx rgba(90,70,50,.06)}
+.proto-page .fc-nm {font-size:22rpx;font-weight:700;color:#3A3531}
+.proto-page .fc-ct {font-size:18rpx;color:#A9A19A;margin-top:4rpx}
+/* v0.6.2 五人群单列人生时间轴（消除 2 列网格的孤儿卡） */
+.proto-page .stage-flow {margin:8rpx 0 28rpx}
+.proto-page .stage-row {display:flex;align-items:stretch;gap:16rpx;min-height:132rpx}
+.proto-page .sf-rail {position:relative;flex:0 0 28rpx;display:flex;justify-content:center}
+.proto-page .sf-line {position:absolute;left:50%;top:0;bottom:0;width:3rpx;transform:translateX(-50%);background:#E8E0D6;border-radius:2rpx}
+.proto-page .stage-row.last .sf-line {display:none}
+.proto-page .sf-dot {position:absolute;top:34rpx;left:50%;transform:translateX(-50%);width:24rpx;height:24rpx;border-radius:50%;border:2rpx solid;background:#fff;display:flex;align-items:center;justify-content:center;z-index:1}
+.proto-page .sf-dot-in {width:8rpx;height:8rpx;border-radius:50%}
+.proto-page .sf-card {flex:1;min-width:0;display:flex;align-items:center;gap:18rpx;background:#fff;border:2rpx solid transparent;border-radius:24rpx;padding:20rpx 22rpx;margin-bottom:16rpx;box-shadow:0 4rpx 18rpx rgba(90,70,50,.06);cursor:pointer}
+.proto-page .sf-ic {width:64rpx;height:64rpx;border-radius:20rpx;display:flex;align-items:center;justify-content:center;font-size:28rpx;font-weight:700;flex:0 0 64rpx}
+/* v0.7.4 人群分类图标：SVG 自带圆角渐变底，铺满容器 */
+.proto-page .sf-ic-img {overflow:hidden;padding:0}
+.proto-page .sf-ic-img-el {width:100%;height:100%;display:block}
+.proto-page .sf-tx {flex:1;min-width:0}
+.proto-page .sf-top {display:flex;align-items:center;gap:10rpx;flex-wrap:wrap}
+.proto-page .sf-stage {font-size:17rpx;font-weight:700;border-radius:20rpx;padding:3rpx 12rpx;letter-spacing:1rpx;white-space:nowrap}
+.proto-page .sf-nm {font-size:26rpx;font-weight:800;color:#3A3531}
+.proto-page .sf-ds {font-size:19rpx;color:#A9A19A;margin-top:6rpx;line-height:1.4}
+.proto-page .sf-meta {display:flex;align-items:center;gap:14rpx;margin-top:10rpx}
+.proto-page .sf-primary {font-size:17rpx;font-weight:700;color:#A32E6B;background:#FBEAF0;border-radius:20rpx;padding:3rpx 12rpx}
+.proto-page .sf-total {font-size:18rpx;color:#807870}
+.proto-page .sf-arrow {font-size:36rpx;font-weight:700;flex:0 0 auto}
+.proto-page .c-price {font-size:30rpx;font-weight:800;color:#C15749;text-align:right;white-space:nowrap}
+.proto-page .c-go {font-size:19rpx;color:#C26F42;font-weight:700;margin-top:8rpx}
+/* 分类页 v0.6 */
+.proto-page .seg-tabs {display:flex;background:#fff;border-radius:28rpx;padding:8rpx;margin-bottom:28rpx;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06)}
+.proto-page .seg {flex:1;text-align:center;padding:20rpx;border-radius:20rpx;font-size:26rpx;font-weight:700;color:#807870;cursor:pointer;transition:.15s}
+.proto-page .seg.on {background:linear-gradient(135deg,#D98657,#C26F42);color:#fff;box-shadow:0 6rpx 16rpx rgba(217,134,87,.28)}
+.proto-page .fun-chip.sel .fc-ic {box-shadow:0 0 0 4rpx #D98657,0 4rpx 14rpx rgba(90,70,50,.08)}
+.proto-page .fun-chip.sel .fc-nm {color:#C26F42}
+/* v0.6.2 选中态与首页紧凑版 */
+.proto-page .stage-row.sel .sf-card {box-shadow:0 6rpx 22rpx rgba(90,70,50,.1)}
+.proto-page .stage-flow.compact .stage-row {min-height:104rpx}
+.proto-page .stage-flow.compact .sf-card {padding:14rpx 18rpx;margin-bottom:12rpx;border-radius:20rpx}
+.proto-page .stage-flow.compact .sf-ic {width:52rpx;height:52rpx;flex:0 0 52rpx;font-size:24rpx;border-radius:16rpx}
+.proto-page .stage-flow.compact .sf-dot {top:26rpx}
+.proto-page .stage-flow.compact .sf-nm {font-size:24rpx}
+.proto-page .stage-flow.compact .sf-meta {margin-top:6rpx}
+.proto-page .scale-tag {font-size:18rpx;font-weight:700;border-radius:20rpx;padding:3rpx 12rpx;margin-left:auto;margin-right:10rpx;white-space:nowrap}
+.proto-page .tag-core {background:#FBEAF0;color:#A32E6B}
+.proto-page .tag-common {background:#F1EFE8;color:#888780}
+.proto-page .list-head {font-size:24rpx;font-weight:700;color:#807870;margin:8rpx 0 20rpx}
+.proto-page .hint-line {font-size:21rpx;color:#A9A19A;margin:-12rpx 0 20rpx}
+.proto-page .empty-card {background:#fff;border-radius:28rpx;padding:56rpx 30rpx;text-align:center;color:#807870;font-size:24rpx;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06);margin-bottom:24rpx}
+.proto-page .empty-ic {font-size:72rpx;color:#C9BFB4;margin-bottom:16rpx}
+.proto-page .free-banner {display:flex;align-items:center;gap:16rpx;background:linear-gradient(120deg,#EEEDFE,#E6F1FB);border-radius:24rpx;padding:20rpx 24rpx;margin-bottom:24rpx}
+.proto-page .free-banner .fb-ic {font-size:36rpx}
+.proto-page .free-banner .fb-tx {font-size:23rpx;font-weight:700;color:#534AB7;line-height:1.4}
+.proto-page .free-banner .fb-tx .sm {font-size:19rpx;color:#8E86B8;font-weight:400}
+/* v0.7 AI 助手 */
+.proto-page .ai-page {display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.proto-page .ai-hd {display:flex;align-items:center;justify-content:space-between;padding:8rpx 32rpx 18rpx}
+.proto-page .ai-hd .hd-title {font-size:32rpx;font-weight:800}
+.proto-page .ai-online {font-size:18rpx;color:#6E9083;background:#EAF2EE;border-radius:20rpx;padding:3rpx 12rpx;margin-left:8rpx;vertical-align:middle}
+.proto-page .ai-clear {font-size:22rpx;color:#A9A19A;padding:10rpx 18rpx;border:2rpx solid #ECE5DC;border-radius:30rpx}
+.proto-page .ai-disclaimer {font-size:19rpx;color:#6E6295;background:#EFECF7;border-radius:20rpx;padding:12rpx 20rpx;margin:0 32rpx 16rpx;line-height:1.4}
+.proto-page .ai-scroll {flex:1;min-height:0;overflow-y:auto;padding:8rpx 28rpx 20rpx}
+.proto-page .ai-welcome {background:#fff;border-radius:28rpx;padding:36rpx 30rpx;text-align:center;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06);margin:12rpx 0 28rpx}
+.proto-page .aw-emoji {font-size:72rpx;margin-bottom:12rpx}
+.proto-page .aw-t1 {font-size:28rpx;font-weight:800;color:#C26F42}
+.proto-page .aw-t2 {font-size:22rpx;color:#807870;margin-top:12rpx;line-height:1.5}
+.proto-page .aw-t3 {font-size:19rpx;color:#A9A19A;margin-top:18rpx;line-height:1.5;text-align:left}
+.proto-page .ai-msg {display:flex;gap:16rpx;align-items:flex-start;margin-bottom:24rpx}
+.proto-page .ai-msg.user {flex-direction:row-reverse}
+.proto-page .ai-avatar {width:64rpx;height:64rpx;flex:0 0 64rpx;border-radius:50%;background:#EAF2EE;display:flex;align-items:center;justify-content:center;font-size:32rpx}
+.proto-page .ai-msg.user .ai-avatar {background:#F8EDE3}
+.proto-page .ai-bubble {max-width:78%;padding:20rpx 24rpx;border-radius:24rpx;background:#fff;font-size:25rpx;line-height:1.55;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06);white-space:pre-wrap}
+.proto-page .ai-msg.assistant .ai-bubble {border-top-left-radius:8rpx}
+.proto-page .ai-msg.user .ai-bubble {background:linear-gradient(135deg,#D98657,#C26F42);color:#fff;border-top-right-radius:8rpx;box-shadow:0 8rpx 24rpx rgba(217,134,87,.22)}
+.proto-page .ai-typing {color:#A9A19A;font-size:22rpx}
+.proto-page .ai-handoff {display:flex;gap:18rpx;background:#fff;border:2rpx solid #E8D8C8;border-radius:26rpx;padding:24rpx;margin:8rpx 0 24rpx;box-shadow:0 4rpx 20rpx rgba(90,70,50,.06)}
+.proto-page .ah-ic {font-size:44rpx}
+.proto-page .ah-body {flex:1}
+.proto-page .ah-title {font-size:25rpx;font-weight:800;color:#C15749}
+.proto-page .ah-note {font-size:20rpx;color:#807870;margin-top:8rpx;line-height:1.5}
+.proto-page .ah-btn {display:inline-block;margin-top:16rpx;background:#C15749;color:#fff;font-size:22rpx;font-weight:700;padding:12rpx 24rpx;border-radius:36rpx}
+.proto-page .ai-quick {flex:0 0 auto;display:flex;gap:12rpx;padding:8rpx 28rpx 12rpx;white-space:nowrap}
+.proto-page .ai-quick-item {display:inline-block;background:#fff;border:2rpx solid #ECE5DC;border-radius:36rpx;padding:12rpx 20rpx;font-size:20rpx;color:#807870}
+.proto-page .ai-inputbar {flex:0 0 auto;display:flex;gap:14rpx;align-items:center;padding:12rpx 28rpx 18rpx;background:#F6F2EC}
+.proto-page .ai-input {flex:1;height:76rpx;background:#fff;border-radius:38rpx;padding:0 28rpx;font-size:24rpx;color:#3A3531}
+.proto-page .ai-send {flex:0 0 auto;padding:20rpx 28rpx;border-radius:38rpx;background:linear-gradient(135deg,#D98657,#C26F42);color:#fff;font-size:24rpx;font-weight:700}
+.proto-page .ai-send.disabled {background:#D8D1C9;color:#fff;opacity:.7}
+/* v0.7.5 每日一问独立页 T33 */
+.proto-page .daily-hero {background:linear-gradient(120deg,#EEEDFE,#E6F1FB 55%,#FDF4EC);border:2rpx solid #E4DFF5;border-radius:32rpx;padding:34rpx 30rpx;margin-bottom:24rpx}
+.proto-page .dh-tag {display:inline-block;font-size:19rpx;color:#7F77DD;background:#fff;border-radius:30rpx;padding:8rpx 22rpx}
+.proto-page .dh-streak {display:inline-block;font-size:19rpx;color:#C26F42;background:#fff;border-radius:30rpx;padding:8rpx 22rpx;margin-left:12rpx}
+.proto-page .dh-q {font-size:36rpx;font-weight:800;line-height:1.5;color:#3A3531;margin-top:24rpx}
+.proto-page .dh-sub {font-size:20rpx;color:#8E86B8;line-height:1.5;margin-top:14rpx}
+.proto-page .opt.done {border-color:#8E86B8;background:#F3F0FB}
+.proto-page .opt.done .k {background:#8E86B8;color:#fff}
+.proto-page .btn.disabled {background:#D8D1C9;color:#fff;opacity:.7;box-shadow:none}
+.proto-page .echo-card {background:#fff;border:3rpx solid #E4DFF5;border-radius:28rpx;padding:32rpx;text-align:center;margin-bottom:24rpx}
+.proto-page .echo-ic {font-size:56rpx}
+.proto-page .echo-tx {font-size:28rpx;color:#534AB7;font-weight:700;line-height:1.6;margin-top:14rpx}
+.proto-page .echo-sub {font-size:20rpx;color:#A9A19A;margin-top:12rpx}
+.proto-page .guide-card {background:#fff}
+.proto-page .gc-title {font-size:26rpx;font-weight:800;color:#3A3531}
+.proto-page .gc-sub {font-size:20rpx;color:#8E86B8;line-height:1.5;margin-top:8rpx}
+.proto-page .gc-btns {display:flex;gap:16rpx;margin-top:22rpx}
+.proto-page .gc-btn {flex:1;text-align:center;padding:20rpx;border-radius:22rpx;background:#F4EEE6;color:#807870;font-size:23rpx;font-weight:700}
+.proto-page .gc-btn.primary {background:#534AB7;color:#fff}
+/* v0.7.7 咨询师详情页对接二维码卡片 */
+.proto-page .qr-card {padding:34rpx 28rpx;margin-top:24rpx}
+.proto-page .qr-img {display:block;width:360rpx;max-width:100%;margin:0 auto 20rpx;border-radius:16rpx}
+.proto-page .qr-notice {font-size:19rpx;color:#807870;line-height:1.6;text-align:left;background:#F8F5EF;border-radius:18rpx;padding:18rpx 20rpx;margin-top:8rpx}
+.proto-page .qr-crisis {font-size:19rpx;color:#C15749;line-height:1.5;text-align:center;margin-top:18rpx}
+/* v0.7.10 品牌 logo 嵌入各页头部：外观集中，尺寸由 --logo-size 随所在头部自适应 */
+.proto-page .head-logo {width:var(--logo-size,44rpx);height:var(--logo-size,44rpx);flex:none;border-radius:22%;background:#FFFFFF;padding:4rpx}
+.proto-page .head-logo.round {border-radius:50%}
+/* 首页：问候语左侧，尺寸跟随两行文字 */
+.proto-page .greeting {--logo-size:68rpx;display:flex;align-items:center;gap:20rpx}
+.proto-page .greeting-tx {flex:1;min-width:0}
+/* 分类：标题左侧（.hd 为 20+ 页通用类，用专属修饰类隔离，不改通用样式） */
+.proto-page .hd-brand {--logo-size:44rpx}
+/* AI 助手：标题左侧 */
+.proto-page .ai-hd {--logo-size:44rpx}
+.proto-page .ai-hd-main {display:flex;align-items:center;gap:16rpx;flex:1;min-width:0}
+.proto-page .ai-hd-tx {min-width:0}
+/* 我的：替换笑脸，撑满原 112rpx 圆形头像位 */
+.proto-page .me-head {--logo-size:112rpx}
+/* 分享海报品牌区 logo */
+.proto-page .poster-logo {display:block;width:88rpx;height:88rpx;margin:0 auto 14rpx;border-radius:20rpx;background:#fff}
+/* 关于页落款 logo */
+.proto-page .about-logo {display:flex;flex-direction:column;align-items:center;margin-top:40rpx}
+.proto-page .about-logo-img {width:96rpx;height:96rpx;margin-bottom:16rpx}

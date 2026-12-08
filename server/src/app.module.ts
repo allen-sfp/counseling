@@ -11,6 +11,7 @@ import { envValidationSchema } from './config/env.validation';
 import { DatabaseModule } from './database/database.module';
 import { CacheModule } from './infra/cache/cache.module';
 import { TokenModule } from './infra/token/token.module';
+import { AiModule } from './modules/ai/ai.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AssessmentModule } from './modules/assessment/assessment.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -65,6 +66,7 @@ import { XhsModule } from './modules/xhs/xhs.module';
     SettlementModule,
     ScheduleModule,
     ImModule,
+    AiModule,
     ContentModule,
     MarketingModule,
     XhsModule,

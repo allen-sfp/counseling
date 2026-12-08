@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "搜索",
+  "navigationBarBackgroundColor": "#f6f7f9",
+  "usingComponents": {
+    "empty-state": "../../components/EmptyState"
+  }
+}

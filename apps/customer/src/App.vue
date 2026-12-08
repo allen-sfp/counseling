@@ -4,14 +4,17 @@
 import { onLaunch, onShow } from '@dcloudio/uni-app';
 import { refreshMessageBadge } from './utils/badge';
 import { warmupLogin } from './utils/quiz-auth';
+import { loadCompliance } from './utils/compliance';
 
 onLaunch(() => {
   // 启动即预热 mock 登录（WX_MOCK=true，无需真实授权码），确保测评 API 有 token
   warmupLogin();
+  // v0.7.6：拉取主体合规模式能力开关（个人主体隐藏预约/付费/入驻）
+  void loadCompliance();
 });
 
 onShow(() => {
-  // 每次回到前台刷新「消息」tab 未读角标（C6-01）
+  // 每次回到前台刷新「我的」tab 未读角标（C6-01，消息入口已迁移到我的页）
   void refreshMessageBadge();
 });
 </script>

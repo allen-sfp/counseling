@@ -7,7 +7,7 @@
     {
       "scale_id": "PHQ9",
       "name": "PHQ-9 患者健康问卷",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "University of Washington / Pfizer 公开版；中文为通用译本",
       "copyright": "public_domain_screening",
@@ -128,7 +128,7 @@
     {
       "scale_id": "GAD7",
       "name": "GAD-7 广泛性焦虑量表",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "University of Washington / Pfizer 公开版；中文为通用译本",
       "copyright": "public_domain_screening",
@@ -230,7 +230,7 @@
     {
       "scale_id": "PSS10",
       "name": "PSS-10 压力知觉量表",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "Carnegie Mellon University 官方公开；Cohen 1983",
       "copyright": "public_domain_screening",
@@ -263,52 +263,62 @@
         {
           "no": 1,
           "text": "在过去一个月，你是否曾因某些意外的事情而心烦意乱？",
-          "reverse": false
+          "reverse": false,
+          "dimension": "压力感知"
         },
         {
           "no": 2,
           "text": "在过去一个月，你是否曾感到无法控制生活中重要的事情？",
-          "reverse": false
+          "reverse": false,
+          "dimension": "压力感知"
         },
         {
           "no": 3,
           "text": "在过去一个月，你是否曾感到紧张和「有压力」？",
-          "reverse": false
+          "reverse": false,
+          "dimension": "压力感知"
         },
         {
           "no": 4,
           "text": "在过去一个月，你是否曾对自己处理个人问题的能力感到有信心？",
-          "reverse": true
+          "reverse": true,
+          "dimension": "应对效能"
         },
         {
           "no": 5,
           "text": "在过去一个月，你是否曾感到事情正按你的意愿发展？",
-          "reverse": true
+          "reverse": true,
+          "dimension": "应对效能"
         },
         {
           "no": 6,
           "text": "在过去一个月，你是否曾发现自己无法应付所有必须做的事情？",
-          "reverse": false
+          "reverse": false,
+          "dimension": "压力感知"
         },
         {
           "no": 7,
           "text": "在过去一个月，你是否曾能够控制生活中的烦人事情？",
-          "reverse": true
+          "reverse": true,
+          "dimension": "应对效能"
         },
         {
           "no": 8,
           "text": "在过去一个月，你是否曾感到自己能掌控一切？",
-          "reverse": true
+          "reverse": true,
+          "dimension": "应对效能"
         },
         {
           "no": 9,
           "text": "在过去一个月，你是否曾因无法控制的事情而恼怒？",
-          "reverse": false
+          "reverse": false,
+          "dimension": "压力感知"
         },
         {
           "no": 10,
           "text": "在过去一个月，你是否曾感到困难堆积如山、无法克服？",
-          "reverse": false
+          "reverse": false,
+          "dimension": "压力感知"
         }
       ],
       "scoring": {
@@ -326,19 +336,22 @@
             "min": 0,
             "max": 13,
             "level": "压力较低",
-            "action": "保持"
+            "action": "保持",
+            "suggestion": "你近一个月的压力感知处于较低水平，面对生活中的变化，多数时候能保持掌控感和情绪稳定。\n这说明你当前的应对资源比较充足，压力来源多在可承受范围内。\n建议：继续保持规律作息与运动，维持现有的社会支持；把当前有效的应对方式沉淀成习惯，在压力突然升高时可以更快调用。"
           },
           {
             "min": 14,
             "max": 26,
             "level": "中等压力",
-            "action": "关注应对方式"
+            "action": "关注应对方式",
+            "suggestion": "你近一个月感受到中等程度的压力：既有对事情失控、不堪重负的时刻，也保留着一定的应对信心。\n这通常与工作/学业负荷、多重角色切换或近期生活变化有关；压力本身不一定是坏事，关键在于是否有足够的恢复时间。\n成因上，往往是「要求持续偏高 + 恢复不充分」共同作用。\n建议：①识别最主要的 1-2 个压力源，先处理可控的部分；②每天安排固定的放松时段（散步、呼吸练习、兴趣爱好）；③把大任务拆成小步骤，累积掌控感；④与信任的人倾诉或寻求支持。若压力持续两周以上并影响睡眠、食欲或情绪，建议找专业咨询师聊聊。"
           },
           {
             "min": 27,
             "max": 40,
             "level": "压力较高",
-            "action": "建议专业支持"
+            "action": "建议专业支持",
+            "suggestion": "你近一个月的压力感知处于较高水平，较多感到无法控制重要的事情、困难堆积、紧张不安，应对信心也被明显削弱。\n长期高压若得不到缓解，可能伴随睡眠问题、情绪低落、注意力下降或躯体不适。\n成因往往是压力源强度高、持续时间长，或支持与恢复资源不足。\n建议：①优先保证睡眠与基本生活节律，这是恢复的底线；②列出当前压力清单，区分「能控制」和「暂不能控制」，把精力放在前者；③主动向家人、朋友或专业人士求助，不必独自承担；④若已出现持续两周以上的情绪低落、失眠、明显功能受损，强烈建议尽快寻求专业心理咨询或就医评估。"
           }
         ]
       },
@@ -349,7 +362,7 @@
     {
       "scale_id": "CESD",
       "name": "CES-D 流调中心抑郁量表（20题）",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "NIMH / AHRQ 公开版；Radloff 1977",
       "copyright": "public_domain_screening",
@@ -378,102 +391,122 @@
         {
           "no": 1,
           "text": "我因一些小事而烦恼",
-          "reverse": false
+          "reverse": false,
+          "dimension": "抑郁情绪"
         },
         {
           "no": 2,
           "text": "我不想吃东西，胃口不好",
-          "reverse": false
+          "reverse": false,
+          "dimension": "躯体与活动迟缓"
         },
         {
           "no": 3,
           "text": "即使有家人或朋友帮助，我也无法摆脱低落情绪",
-          "reverse": false
+          "reverse": false,
+          "dimension": "抑郁情绪"
         },
         {
           "no": 4,
           "text": "我觉得自己和大家一样好",
-          "reverse": true
+          "reverse": true,
+          "dimension": "正向情感缺失"
         },
         {
           "no": 5,
           "text": "我难以集中注意力去做事",
-          "reverse": false
+          "reverse": false,
+          "dimension": "躯体与活动迟缓"
         },
         {
           "no": 6,
           "text": "我感到情绪低落",
-          "reverse": false
+          "reverse": false,
+          "dimension": "抑郁情绪"
         },
         {
           "no": 7,
           "text": "我觉得做任何事都很费力",
-          "reverse": false
+          "reverse": false,
+          "dimension": "躯体与活动迟缓"
         },
         {
           "no": 8,
           "text": "我对未来感到有希望",
-          "reverse": true
+          "reverse": true,
+          "dimension": "正向情感缺失"
         },
         {
           "no": 9,
           "text": "我认为我的人生是失败的",
-          "reverse": false
+          "reverse": false,
+          "dimension": "抑郁情绪"
         },
         {
           "no": 10,
           "text": "我感到害怕",
-          "reverse": false
+          "reverse": false,
+          "dimension": "抑郁情绪"
         },
         {
           "no": 11,
           "text": "我的睡眠不安稳",
-          "reverse": false
+          "reverse": false,
+          "dimension": "人际关系困扰"
         },
         {
           "no": 12,
           "text": "我是快乐的",
-          "reverse": true
+          "reverse": true,
+          "dimension": "正向情感缺失"
         },
         {
           "no": 13,
           "text": "我比平时说话少",
-          "reverse": false
+          "reverse": false,
+          "dimension": "躯体与活动迟缓"
         },
         {
           "no": 14,
           "text": "我感到孤独",
-          "reverse": false
+          "reverse": false,
+          "dimension": "人际关系困扰"
         },
         {
           "no": 15,
           "text": "人们对我不友好",
-          "reverse": false
+          "reverse": false,
+          "dimension": "人际关系困扰"
         },
         {
           "no": 16,
           "text": "我享受生活",
-          "reverse": true
+          "reverse": true,
+          "dimension": "正向情感缺失"
         },
         {
           "no": 17,
           "text": "我有时想哭",
-          "reverse": false
+          "reverse": false,
+          "dimension": "抑郁情绪"
         },
         {
           "no": 18,
           "text": "我感到难过",
-          "reverse": false
+          "reverse": false,
+          "dimension": "抑郁情绪"
         },
         {
           "no": 19,
           "text": "我觉得别人不喜欢我",
-          "reverse": false
+          "reverse": false,
+          "dimension": "人际关系困扰"
         },
         {
           "no": 20,
           "text": "我无法开始做事",
-          "reverse": false
+          "reverse": false,
+          "dimension": "躯体与活动迟缓"
         }
       ],
       "scoring": {
@@ -491,25 +524,29 @@
             "min": 0,
             "max": 15,
             "level": "无明显抑郁",
-            "action": "保持"
+            "action": "保持",
+            "suggestion": "你近一周的抑郁情绪处于很低水平，整体情绪平稳，能感受到愉快与希望，日常功能良好。\n建议：继续保持规律作息、运动和人际连接；把让你状态好的因素固定下来，作为情绪波动时的缓冲。"
           },
           {
             "min": 16,
             "max": 26,
             "level": "轻度抑郁",
-            "action": "关注"
+            "action": "关注",
+            "suggestion": "你近一周有一些抑郁情绪的迹象，比如偶尔情绪低落、兴趣下降或精力不足，但总体仍可维持日常功能。\n成因可能与近期压力、睡眠不足、人际摩擦或季节性因素有关。\n建议：①留意情绪变化的触发情境，记录一周情绪日记；②保证睡眠、规律运动（每周 3 次以上、每次 30 分钟）与日照；③增加与信任的人的互动；④若情绪持续低落超过两周或逐渐加重，建议寻求专业评估。"
           },
           {
             "min": 27,
             "max": 42,
             "level": "中度抑郁",
-            "action": "建议专业评估"
+            "action": "建议专业评估",
+            "suggestion": "你近一周的抑郁情绪达到中度水平，可能明显感到情绪低落、兴趣与精力下降、睡眠或食欲改变，并开始影响学习、工作或人际。\n成因常是多因素的：持续压力、负性思维循环、活动减少导致的正性体验不足彼此强化。\n建议：①尽快安排一次专业心理咨询，系统评估当前状态；②行为上先做「最小可行活动」——每天保留一件能带来掌控感或愉悦的小事；③规律作息与运动是重要的基础干预；④避免用酒精、熬夜等方式自我麻痹；⑤如出现自伤念头，请立即联系家人/朋友并寻求专业帮助。"
           },
           {
             "min": 43,
             "max": 60,
             "level": "重度抑郁",
-            "action": "建议尽快就诊"
+            "action": "建议尽快就诊",
+            "suggestion": "你近一周的抑郁情绪处于较高水平，多个维度（情绪、兴趣、精力、睡眠、自我评价）都受到明显影响，日常功能可能受到较大损害。\n这一结果提示需要认真对待，尽快获得专业支持。\n建议：①请尽快到正规医院心理科/精神科或专业心理咨询机构进行面诊评估；②不要独自承受，告知家人或信任的人你的状态；③若出现自伤、自杀想法，请立即联系身边人陪同就医，或拨打当地心理援助热线；④在专业指导下，药物治疗与心理咨询常被联合使用，遵医嘱即可。"
           }
         ]
       },
@@ -520,7 +557,7 @@
     {
       "scale_id": "HFS",
       "name": "哈佛繁荣量表（12题）",
-      "category": "性格娱乐类",
+      "category": "personality",
       "version": "1.0",
       "source": "Harvard Human Flourishing Program 官方公开",
       "copyright": "cc_by_nc_4_commercial_license_required",
@@ -659,7 +696,7 @@
     {
       "scale_id": "WVI",
       "name": "WVI 舒伯职业价值观量表（60题）",
-      "category": "职业发展类",
+      "category": "career",
       "version": "1.0",
       "source": "舒伯(Super) 1970 编制；中文通用版",
       "copyright": "commonly_used_public",
@@ -957,7 +994,7 @@
     {
       "scale_id": "RID",
       "name": "人际关系综合诊断量表（28题）",
-      "category": "关系类",
+      "category": "relationship",
       "version": "1.0",
       "source": "郑日昌等编制；高校通用版",
       "copyright": "commonly_used_public",
@@ -1119,7 +1156,7 @@
     {
       "scale_id": "ECR",
       "name": "ECR 亲密关系经历量表（36题·待补全）",
-      "category": "关系类",
+      "category": "relationship",
       "version": "0.5",
       "source": "Brennan, Clark & Shaver 1998；中文修订版",
       "copyright": "research_use",
@@ -1191,7 +1228,7 @@
     {
       "scale_id": "PHQ2",
       "name": "PHQ-2 抑郁筛查简版",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "Pfizer / phqscreeners.com；Kroenke et al. 2003",
       "copyright": "public_domain_screening",
@@ -1261,7 +1298,7 @@
     {
       "scale_id": "GAD2",
       "name": "GAD-2 焦虑筛查简版",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "Pfizer / phqscreeners.com；Spitzer et al. 2006",
       "copyright": "public_domain_screening",
@@ -1331,7 +1368,7 @@
     {
       "scale_id": "K10",
       "name": "K10 凯斯勒心理困扰量表",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "Harvard / Ronald C. Kessler；官方提供普通话中文版",
       "copyright": "free_use_with_attribution",
@@ -1465,7 +1502,7 @@
     {
       "scale_id": "DASS21",
       "name": "DASS-21 抑郁焦虑压力量表（21题）",
-      "category": "情绪困扰类",
+      "category": "emotion",
       "version": "1.0",
       "source": "Lovibond & Lovibond；University of Melbourne 官方 FAQ",
       "copyright": "public_domain",
@@ -1784,7 +1821,7 @@
     {
       "scale_id": "PCL5",
       "name": "PCL-5 创伤后应激障碍检查表",
-      "category": "创伤与应激类",
+      "category": "wellbeing",
       "version": "1.0",
       "source": "美国退伍军人事务部国家 PTSD 中心；Weathers et al. 2013",
       "copyright": "public_domain_us_government",
@@ -1996,7 +2033,7 @@
     {
       "scale_id": "PCPTSD5",
       "name": "PC-PTSD-5 初级保健 PTSD 筛查",
-      "category": "创伤与应激类",
+      "category": "wellbeing",
       "version": "1.0",
       "source": "美国退伍军人事务部国家 PTSD 中心",
       "copyright": "public_domain_us_government",
@@ -2099,7 +2136,7 @@
     {
       "scale_id": "AUDIT",
       "name": "AUDIT 酒精使用障碍筛查",
-      "category": "生活方式与成瘾风险类",
+      "category": "wellbeing",
       "version": "1.0",
       "source": "WHO；auditscreen.org",
       "copyright": "public_domain_who",
@@ -2278,7 +2315,7 @@
     {
       "scale_id": "CAGE",
       "name": "CAGE 酒精依赖筛查",
-      "category": "生活方式与成瘾风险类",
+      "category": "wellbeing",
       "version": "1.0",
       "source": "Ewing JA, JAMA 1984；SAMHSA / NCETA",
       "copyright": "public_domain",
@@ -2352,7 +2389,7 @@
     {
       "scale_id": "RAS",
       "name": "RAS 关系评估量表",
-      "category": "亲密关系类",
+      "category": "relationship",
       "version": "1.0",
       "source": "Hendrick, Dicke & Hendrick 1998；开放获取论文 CC BY 4.0 全文",
       "copyright": "open_access_cc_by_4",
@@ -2469,7 +2506,7 @@
     {
       "scale_id": "FAMAPGAR",
       "name": "Family APGAR 家庭关怀度指数",
-      "category": "家庭关系类",
+      "category": "relationship",
       "version": "1.0",
       "source": "Smilkstein 1978；通行中文版见全科医学教材",
       "copyright": "public_domain",
@@ -2557,7 +2594,7 @@
     {
       "scale_id": "CBI",
       "name": "CBI 哥本哈根职业倦怠量表（19题）",
-      "category": "职场与职业类",
+      "category": "career",
       "version": "1.0",
       "source": "丹麦 NFA 官方；Kristensen et al. 2005",
       "copyright": "free_commercial_with_citation",
@@ -3185,7 +3222,7 @@
     {
       "scale_id": "MSPSS",
       "name": "MSPSS 领悟社会支持量表",
-      "category": "社会支持类",
+      "category": "social",
       "version": "1.0",
       "source": "Zimet et al. 1988；作者官网 gzimet.wixsite.com/mspss",
       "copyright": "free_use_with_attribution",
@@ -3365,7 +3402,7 @@
     {
       "scale_id": "IPIPNEO120",
       "name": "IPIP-NEO-120 大五人格（117题展示版）",
-      "category": "人格与个性类",
+      "category": "personality",
       "version": "1.0",
       "source": "Johnson 2014 / IPIP 公共领域条目；Hahn 2016 排版 CC BY-SA 4.0；计分键参考 five-factor-e",
       "copyright": "public_domain_items",

@@ -1,0 +1,681 @@
+{
+  "source": "第三方小程序「心理测试题测评」抓包接口",
+  "listUrl": "https://xlw9.cn/qqxcx/Assets/xcx/xl/list.php?lj=jl5&xcx=xl",
+  "questionUrlTemplate": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj={code}&xcx=xl",
+  "notice": "仅供研究/参考，题目版权归原权利方所有，禁止直接商用搬运。",
+  "total": 67,
+  "success": 67,
+  "failed": 0,
+  "items": [
+    {
+      "category": "心理综合",
+      "code": "xl1",
+      "name": "症状自评量表(SCL-90)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl1&xcx=xl",
+      "status": "ok",
+      "questionCount": 90,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl13",
+      "name": "中学生心理健康量表(MSSMHS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl13&xcx=xl",
+      "status": "ok",
+      "questionCount": 60,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl2",
+      "name": "明尼苏达多项人格测验(MMPI)[399]",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl2&xcx=xl",
+      "status": "ok",
+      "questionCount": 399,
+      "optionCount": 3,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl15",
+      "name": "明尼苏达多项人格测验(MMPI)[566]",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl15&xcx=xl",
+      "status": "ok",
+      "questionCount": 566,
+      "optionCount": 3,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl8b",
+      "name": "康奈尔医学指数(CMI)[男性版]",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl8b&xcx=xl",
+      "status": "ok",
+      "questionCount": 195,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl8a",
+      "name": "康奈尔医学指数(CMI)[女性版]",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl8a&xcx=xl",
+      "status": "ok",
+      "questionCount": 195,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl9",
+      "name": "小学生心理健康评定量表(MHRSP)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl9&xcx=xl",
+      "status": "ok",
+      "questionCount": 80,
+      "optionCount": 3,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl14",
+      "name": "简明精神病评定量表(BPRS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl14&xcx=xl",
+      "status": "ok",
+      "questionCount": 18,
+      "optionCount": 7,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl5",
+      "name": "艾森克情绪稳定性测验(EES)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl5&xcx=xl",
+      "status": "ok",
+      "questionCount": 210,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "心理综合",
+      "code": "xl6",
+      "name": "人格障碍诊断问卷(PDQ4+)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl6&xcx=xl",
+      "status": "ok",
+      "questionCount": 126,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "性格/人格测试",
+      "code": "xl11",
+      "name": "人格测试(MBTI)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl11&xcx=xl",
+      "status": "ok",
+      "questionCount": 93,
+      "optionCount": 93,
+      "hasScoring": true
+    },
+    {
+      "category": "性格/人格测试",
+      "code": "xl12",
+      "name": "九型人格测试",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl12&xcx=xl",
+      "status": "ok",
+      "questionCount": 180,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "性格/人格测试",
+      "code": "xl3",
+      "name": "艾森克人格问卷(EPQ)[成人版]",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl3&xcx=xl",
+      "status": "ok",
+      "questionCount": 88,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "性格/人格测试",
+      "code": "xl4",
+      "name": "艾森克人格问卷(EPQ)[少年版]",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl4&xcx=xl",
+      "status": "ok",
+      "questionCount": 88,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "性格/人格测试",
+      "code": "xl7",
+      "name": "卡特尔十六型人格测试(16PF)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl7&xcx=xl",
+      "status": "ok",
+      "questionCount": 187,
+      "optionCount": 187,
+      "hasScoring": true
+    },
+    {
+      "category": "性格/人格测试",
+      "code": "xl16",
+      "name": "大五人格测试(NEO-FFI)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl16&xcx=xl",
+      "status": "ok",
+      "questionCount": 60,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "性格/人格测试",
+      "code": "gd7",
+      "name": "霍兰德职业兴趣测试(HLD)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd7&xcx=xl",
+      "status": "ok",
+      "questionCount": 120,
+      "optionCount": 120,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy2",
+      "name": "抑郁自评量表(SDS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy2&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy3",
+      "name": "贝克抑郁量表(BDI-II)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy3&xcx=xl",
+      "status": "ok",
+      "questionCount": 21,
+      "optionCount": 21,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy1",
+      "name": "抑郁症筛查量表(PHQ-9)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy1&xcx=xl",
+      "status": "ok",
+      "questionCount": 9,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy4",
+      "name": "焦虑抑郁量表(HAD)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy4&xcx=xl",
+      "status": "ok",
+      "questionCount": 14,
+      "optionCount": 14,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy5",
+      "name": "中学生抑郁自评量表",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy5&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy6",
+      "name": "流调用抑郁量表(CES-D)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy6&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy8",
+      "name": "儿童青少年抑郁量表(CDI)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy8&xcx=xl",
+      "status": "ok",
+      "questionCount": 27,
+      "optionCount": 27,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy9",
+      "name": "儿童抑郁障碍自评量表(DSRSC)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy9&xcx=xl",
+      "status": "ok",
+      "questionCount": 18,
+      "optionCount": 3,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy10",
+      "name": "老年抑郁量表(GDS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy10&xcx=xl",
+      "status": "ok",
+      "questionCount": 30,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy11",
+      "name": "爱丁堡产后抑郁量表(EPDS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy11&xcx=xl",
+      "status": "ok",
+      "questionCount": 10,
+      "optionCount": 10,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy13",
+      "name": "汉密尔顿抑郁量表(HAMD)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy13&xcx=xl",
+      "status": "ok",
+      "questionCount": 24,
+      "optionCount": 24,
+      "hasScoring": true
+    },
+    {
+      "category": "抑郁症测试",
+      "code": "yy14",
+      "name": "蒙哥马利抑郁量表(MADRS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=yy14&xcx=xl",
+      "status": "ok",
+      "questionCount": 10,
+      "optionCount": 10,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl1",
+      "name": "焦虑自评量表(SAS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl1&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl2",
+      "name": "汉密尔顿焦虑量表(HAMA)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl2&xcx=xl",
+      "status": "ok",
+      "questionCount": 14,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl3",
+      "name": "状态-特质焦虑问卷(STAI)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl3&xcx=xl",
+      "status": "ok",
+      "questionCount": 40,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl4",
+      "name": "贝克焦虑量表(BAI)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl4&xcx=xl",
+      "status": "ok",
+      "questionCount": 21,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl5",
+      "name": "焦虑症筛查量表(GAD-7)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl5&xcx=xl",
+      "status": "ok",
+      "questionCount": 7,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl6",
+      "name": "考试焦虑量表(TAS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl6&xcx=xl",
+      "status": "ok",
+      "questionCount": 37,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl7",
+      "name": "青少年焦虑障碍量表(SCARED)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl7&xcx=xl",
+      "status": "ok",
+      "questionCount": 41,
+      "optionCount": 3,
+      "hasScoring": true
+    },
+    {
+      "category": "焦虑症测试",
+      "code": "jl8",
+      "name": "中学生焦虑自评量表",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=jl8&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "强迫症测试",
+      "code": "qp1",
+      "name": "耶鲁布朗强迫标准量表(YBOCS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=qp1&xcx=xl",
+      "status": "ok",
+      "questionCount": 10,
+      "optionCount": 10,
+      "hasScoring": true
+    },
+    {
+      "category": "强迫症测试",
+      "code": "qp2",
+      "name": "强迫信念问卷(OBQ-44)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=qp2&xcx=xl",
+      "status": "ok",
+      "questionCount": 44,
+      "optionCount": 7,
+      "hasScoring": true
+    },
+    {
+      "category": "强迫症测试",
+      "code": "qp3",
+      "name": "强迫量表修订版(OCI-R)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=qp3&xcx=xl",
+      "status": "ok",
+      "questionCount": 18,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "躁狂症测试",
+      "code": "zk1",
+      "name": "贝克-拉范森躁狂量表(BRMS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=zk1&xcx=xl",
+      "status": "ok",
+      "questionCount": 13,
+      "optionCount": 13,
+      "hasScoring": true
+    },
+    {
+      "category": "躁狂症测试",
+      "code": "zk2",
+      "name": "轻躁狂自评量表(HCL-32)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=zk2&xcx=xl",
+      "status": "ok",
+      "questionCount": 32,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "躁狂症测试",
+      "code": "zk3",
+      "name": "杨氏躁狂评定量表(YMRS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=zk3&xcx=xl",
+      "status": "ok",
+      "questionCount": 11,
+      "optionCount": 11,
+      "hasScoring": true
+    },
+    {
+      "category": "双向情感障碍(躁郁症)",
+      "code": "sx1",
+      "name": "心境障碍问卷(MDQ)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sx1&xcx=xl",
+      "status": "ok",
+      "questionCount": 13,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "双向情感障碍(躁郁症)",
+      "code": "sx3",
+      "name": "双相谱系筛查量表(BSDS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sx3&xcx=xl",
+      "status": "ok",
+      "questionCount": 19,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "恐惧症测试",
+      "code": "sk1",
+      "name": "交往焦虑量表(IAS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sk1&xcx=xl",
+      "status": "ok",
+      "questionCount": 15,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "恐惧症测试",
+      "code": "sk2",
+      "name": "社交回避及苦恼量表(SAD)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sk2&xcx=xl",
+      "status": "ok",
+      "questionCount": 28,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "恐惧症测试",
+      "code": "sk3",
+      "name": "社交焦虑量表(SIAS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sk3&xcx=xl",
+      "status": "ok",
+      "questionCount": 19,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "恐惧症测试",
+      "code": "sk4",
+      "name": "社交恐惧量表(SPS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sk4&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "智商测试",
+      "code": "iq2",
+      "name": "瑞文智力测试(60题)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=iq2&xcx=xl",
+      "status": "ok",
+      "questionCount": 60,
+      "optionCount": 60,
+      "hasScoring": true
+    },
+    {
+      "category": "智商测试",
+      "code": "iq3",
+      "name": "智商测试(加强版)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=iq3&xcx=xl",
+      "status": "ok",
+      "questionCount": 50,
+      "optionCount": 50,
+      "hasScoring": true
+    },
+    {
+      "category": "智商测试",
+      "code": "gd11",
+      "name": "威廉斯创造力倾向测验(CAP)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd11&xcx=xl",
+      "status": "ok",
+      "questionCount": 50,
+      "optionCount": 3,
+      "hasScoring": true
+    },
+    {
+      "category": "情商测试",
+      "code": "eq2",
+      "name": "情商测试量表(EIS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=eq2&xcx=xl",
+      "status": "ok",
+      "questionCount": 33,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "情商测试",
+      "code": "eq1",
+      "name": "情商测试量表(BARON)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=eq1&xcx=xl",
+      "status": "ok",
+      "questionCount": 50,
+      "optionCount": 3,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "sm2",
+      "name": "匹兹堡睡眠质量指数(PSQI)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sm2&xcx=xl",
+      "status": "ok",
+      "questionCount": 14,
+      "optionCount": 14,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "sm1",
+      "name": "阿森斯失眠量表(AIS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sm1&xcx=xl",
+      "status": "ok",
+      "questionCount": 8,
+      "optionCount": 8,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "sm4",
+      "name": "失眠严重指数量表(ISI)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=sm4&xcx=xl",
+      "status": "ok",
+      "questionCount": 7,
+      "optionCount": 7,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "qt1",
+      "name": "躯体化症状自评量表(SSS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=qt1&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 4,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd3",
+      "name": "心理压力测试(PSTR)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd3&xcx=xl",
+      "status": "ok",
+      "questionCount": 50,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd2",
+      "name": "爱情态度测试(LAS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd2&xcx=xl",
+      "status": "ok",
+      "questionCount": 42,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "xl10",
+      "name": "防御方式自评量表(DSQ)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=xl10&xcx=xl",
+      "status": "ok",
+      "questionCount": 88,
+      "optionCount": 9,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd4",
+      "name": "家庭环境量表(FES)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd4&xcx=xl",
+      "status": "ok",
+      "questionCount": 90,
+      "optionCount": 2,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd1",
+      "name": "婚姻质量问卷(ENRICH)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd1&xcx=xl",
+      "status": "ok",
+      "questionCount": 124,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd5",
+      "name": "亲密关系经历量表(ECR)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd5&xcx=xl",
+      "status": "ok",
+      "questionCount": 36,
+      "optionCount": 7,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd10",
+      "name": "创伤后应激障碍量表(PCL-5)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd10&xcx=xl",
+      "status": "ok",
+      "questionCount": 20,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd6",
+      "name": "创伤后应激障碍量表(PCL-C)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd6&xcx=xl",
+      "status": "ok",
+      "questionCount": 17,
+      "optionCount": 5,
+      "hasScoring": true
+    },
+    {
+      "category": "其它测试",
+      "code": "gd8",
+      "name": "职业倦怠量表(MBI-GS)",
+      "url": "https://xlw9.cn/qqxcx/Assets/xcx/xl/tm.php?id=odtRL5KtcL3xzIwbkAMaoEFJJxxE&lj=gd8&xcx=xl",
+      "status": "ok",
+      "questionCount": 15,
+      "optionCount": 7,
+      "hasScoring": true
+    }
+  ]
+}

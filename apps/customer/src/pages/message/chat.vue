@@ -74,7 +74,7 @@ async function init() {
   await loadSessionInfo();
   await loadMessages();
   await imApi.read(sessionId.value).catch(() => undefined);
-  void refreshMessageBadge();
+  await refreshMessageBadge();
   initialized.value = true;
   startPolling();
 }

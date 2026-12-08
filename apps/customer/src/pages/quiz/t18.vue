@@ -11,7 +11,7 @@
         </view>
         <view class="sec-title"><text class="bar"></text>搜索结果</view>
         <view class="listcard" v-for="item in results" :key="item.quizId" @tap="onQuiz(item)">
-          <view class="listcover" :style="{background: item.kind==='fun_image'?'#6E9083':item.kind==='scale'?'#4F7367':'#E8A87C'}">{{ item.kind==='fun_image'?'🧩':item.kind==='scale'?'🔬':'🌤️' }}</view>
+          <view class="listcover" :style="{backgroundColor: item.kind==='fun_image'?'#6E9083':item.kind==='scale'?'#4F7367':'#E8A87C'}">{{ item.kind==='fun_image'?'🧩':item.kind==='scale'?'🔬':'🌤️' }}</view>
           <view><view class="bold" style="font-size:24rpx">{{ item.name }}</view><view class="tiny">{{ item.kind==='scale'?'专业量表':'趣味' }} · {{ item.questionCount }}题</view></view>
         </view>
         <view v-if="searched && !results.length" class="tiny center" style="margin-top:40rpx">没有找到相关测试，换个关键词试试</view>

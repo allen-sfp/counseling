@@ -3,7 +3,8 @@
     <view class="q-hd">
       <text class="q-hd-back" @click="onBack">‹</text>
       <text class="q-hd-title">{{ quizName }}</text>
-      <text class="q-tiny" style="margin-left:auto">{{ answeredCount }}/{{ questions.length }}</text>
+      <text class="q-hd-home" @click="goHome">首页</text>
+      <text class="q-tiny">{{ answeredCount }}/{{ questions.length }}</text>
     </view>
 
     <!-- 进度条 -->
@@ -52,21 +53,20 @@
         </view>
       </view>
 
-      <text class="q-tiny hint">请根据真实感受作答，选项没有对错之分 · 作答完全免费</text>
+      <text class="q-tiny hint">请根据真实感受作答 · 选中后自动进入下一题</text>
     </template>
 
     <view class="bottom-bar">
-      <button class="q-btn-primary" :disabled="!selected || submitting" @click="next">
-        {{ isLast ? '提交并查看结果' : '下一题' }}
-      </button>
+      <button v-if="currentNo > 1" class="q-btn-ghost" :disabled="advancing || submitting" @click="prev">‹ 上一题</button>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { onLoad } from '@dcloudio/uni-app';
+import { onLoad, onUnload } from '@dcloudio/uni-app';
 import { quizApi, type PublicQuestion } from '../../api/quiz';
+import { goHome } from '../../utils/quiz-nav';
 
 const quizId = ref('');
 const quizName = ref('测评中');
@@ -77,7 +77,19 @@ const currentNo = ref(1);
 const selected = ref('');
 const loading = ref(true);
 const submitting = ref(false);
+const advancing = ref(false);
+/** 本地答案快照：支持「上一题」回退时恢复已选答案 */
+const answers = ref<Record<number, string>>({});
 const startAt = Date.now();
+const AUTO_ADVANCE_MS = 350;
+let advanceTimer: ReturnType<typeof setTimeout> | null = null;
+
+function cancelAdvance(): void {
+  if (advanceTimer) {
+    clearTimeout(advanceTimer);
+    advanceTimer = null;
+  }
+}
 
 const current = computed(() => questions.value.find((q) => q.no === currentNo.value));
 const isLast = computed(() => currentNo.value >= questions.value.length);
@@ -108,8 +120,22 @@ function imgUrl(path?: string): string {
   return `/api/static/quiz-images/${rel}`;
 }
 
-function choose(value: string) {
+function choose(value: string): void {
+  if (advancing.value || submitting.value) return;
   selected.value = value;
+  cancelAdvance();
+  advanceTimer = setTimeout(() => {
+    advanceTimer = null;
+    void advance();
+  }, AUTO_ADVANCE_MS);
+}
+
+function prev(): void {
+  if (advancing.value || submitting.value) return;
+  cancelAdvance();
+  if (currentNo.value <= 1) return;
+  currentNo.value -= 1;
+  selected.value = answers.value[currentNo.value] ?? '';
 }
 
 function onBack() {
@@ -134,8 +160,15 @@ async function init() {
         if (r.status === 'ongoing') {
           sessionId.value = r.sessionId;
           questions.value = r.questions;
+          const restored: Record<number, string> = {};
+          Object.entries(r.answers || {}).forEach(([key, value]) => {
+            const n = Number(key);
+            if (n > 0 && value?.option) restored[n] = value.option;
+          });
+          answers.value = restored;
           const answered = Object.keys(r.answers || {}).length;
           currentNo.value = Math.min(answered + 1, r.questions.length);
+          selected.value = restored[currentNo.value] ?? '';
           resumed = true;
         }
       } catch { /* 会话失效，重新创建 */ }
@@ -145,6 +178,8 @@ async function init() {
       sessionId.value = r.sessionId;
       questions.value = r.questions;
       currentNo.value = 1;
+      answers.value = {};
+      selected.value = '';
       uni.setStorageSync(`quiz_session_${quizId.value}`, r.sessionId);
     }
   } catch (e) {
@@ -154,31 +189,48 @@ async function init() {
   }
 }
 
+async function advance(): Promise<void> {
+  if (advancing.value || submitting.value || !selected.value) return;
+  advancing.value = true;
+  try {
+    await next();
+  } finally {
+    advancing.value = false;
+  }
+}
+
 async function next() {
   if (!selected.value || submitting.value) return;
   submitting.value = true;
+  const no = currentNo.value;
+  const option = selected.value;
   const durationMs = Math.min(Date.now() - startAt, 3_600_000);
   try {
-    const r = await quizApi.answer(sessionId.value, currentNo.value, selected.value, durationMs);
+    const r = await quizApi.answer(sessionId.value, no, option, durationMs);
     if (r.interrupt) {
       uni.removeStorageSync(`quiz_session_${quizId.value}`);
       uni.navigateTo({ url: `/pages/quiz/risk-interrupt?message=${encodeURIComponent(r.message || '')}` });
       return;
     }
-    selected.value = '';
+    // 后端 answer() 允许按题号覆盖答案，回退改答案后重新提交安全
+    answers.value[no] = option;
     if (isLast.value) {
       const score = await quizApi.submit(sessionId.value);
       uni.removeStorageSync(`quiz_session_${quizId.value}`);
       const q = encodeURIComponent(quizId.value);
       const n = encodeURIComponent(quizName.value);
+      // 不把 score 对象序列化进 URL：含整段类型解读文案，编码后可达数千字符，
+      // 超出小程序页面参数长度上限会被截断，导致结果页拿不到数据（v0.7.13）。
+      // 结果页用 reportId 调 /q/reports/:id 取完整数据（含 method/matchPercent/reading）。
       uni.redirectTo({
-        url: `/pages/quiz/result?reportId=${score.reportId || ''}&quizId=${q}&name=${n}&kind=${kind.value}&score=${encodeURIComponent(JSON.stringify(score))}`,
+        url: `/pages/quiz/result?reportId=${score.reportId || ''}&quizId=${q}&name=${n}&kind=${kind.value}`,
       });
     } else {
-      currentNo.value += 1;
+      currentNo.value = no + 1;
+      selected.value = answers.value[currentNo.value] ?? '';
     }
   } catch (e) {
-    // 错误已由请求层 toast
+    // 错误已由请求层 toast；保留当前题与选中态供重试
   } finally {
     submitting.value = false;
   }
@@ -194,9 +246,23 @@ onLoad((options) => {
   }
   void init();
 });
+
+onUnload(cancelAdvance);
 </script>
 
 <style scoped>
+.q-btn-ghost {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  color: #c26f42;
+  border: 3rpx solid #d98657;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.q-btn-ghost[disabled] { opacity: .5; }
 .progress { height: 12rpx; background: #ece5dc; border-radius: 12rpx; margin: 8rpx 4rpx 28rpx; overflow: hidden; }
 .progress-bar { height: 100%; background: linear-gradient(135deg, #d98657, #e4b46a); border-radius: 12rpx; transition: width .2s; }
 .question-card { min-height: 480rpx; }
@@ -223,6 +289,7 @@ onLoad((options) => {
 }
 .option-item.selected .opt-dot { background: #d98657; color: #fff; }
 .opt-label { font-size: 28rpx; line-height: 1.5; }
+.q-hd-home { font-size: 24rpx; color: #c26f42; padding: 6rpx 16rpx; border: 2rpx solid #e8d8c8; border-radius: 40rpx; margin-left: auto; }
 .hint { display: block; margin: 8rpx 12rpx 160rpx; line-height: 1.6; }
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0;

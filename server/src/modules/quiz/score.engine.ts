@@ -92,6 +92,7 @@ export class ScoreEngine {
     let total = 0;
     let totalMax = 0;
     const dimensionScores: Record<string, number> = {};
+    const dimensionMax: Record<string, number> = {};
     let riskHit = false;
     let riskHitSeq: number | null = null;
 
@@ -106,6 +107,7 @@ export class ScoreEngine {
       total += value;
       if (q.dimension) {
         dimensionScores[q.dimension] = (dimensionScores[q.dimension] ?? 0) + value;
+        dimensionMax[q.dimension] = (dimensionMax[q.dimension] ?? 0) + maxScore;
       }
       // 逐题实时风险：风险题命中且得分>0
       if (riskSeqs.has(q.no) && value > 0 && !riskHit) {
@@ -127,6 +129,7 @@ export class ScoreEngine {
         key,
         label: key,
         score,
+        max: dimensionMax[key],
       })),
       resultType: null,
       resultLabel: null,

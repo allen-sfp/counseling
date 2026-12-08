@@ -120,8 +120,6 @@ const notifications = ref<Notification[]>([]);
 const notificationPage = ref(1);
 const notificationTotal = ref(0);
 const listLoading = ref(false);
-const sessionsLoaded = ref(false);
-const notificationsLoaded = ref(false);
 
 const sessionUnread = ref(0);
 const notificationUnread = ref(0);
@@ -143,7 +141,6 @@ async function loadSessions() {
     const [list, unread] = await Promise.all([imApi.sessions(), imApi.unread()]);
     sessions.value = list;
     sessionUnread.value = unread.count;
-    sessionsLoaded.value = true;
   } catch {
     // 请求层已提示
   } finally {
@@ -165,7 +162,6 @@ async function loadNotifications(reset = false) {
       notifications.value = [...notifications.value, ...result.items];
     }
     notificationTotal.value = result.total;
-    notificationsLoaded.value = true;
     const unread = await notificationApi.unread();
     notificationUnread.value = unread.count;
   } catch {
@@ -189,8 +185,9 @@ async function refreshUnread() {
 
 function switchListTab(tab: 'sessions' | 'notifications') {
   listTab.value = tab;
-  if (tab === 'sessions' && !sessionsLoaded.value) void loadSessions();
-  if (tab === 'notifications' && !notificationsLoaded.value) void loadNotifications(true);
+  // 每次切换都以服务端状态为准重拉，避免本地已读状态被旧列表覆盖
+  if (tab === 'sessions') void loadSessions();
+  if (tab === 'notifications') void loadNotifications(true);
 }
 
 function loadMoreNotifications() {
@@ -213,7 +210,7 @@ async function openNotification(item: Notification) {
       await notificationApi.read(item.notificationId);
       item.readAt = new Date().toISOString();
       notificationUnread.value = Math.max(0, notificationUnread.value - 1);
-      void refreshMessageBadge();
+      await refreshMessageBadge();
     } catch {
       // 忽略已读失败
     }
@@ -235,6 +232,8 @@ async function openNotification(item: Notification) {
     uni.navigateTo({ url: `/pages/counselor/detail?counselorId=${refId}` });
   } else if (item.refType === 'assessment') {
     uni.navigateTo({ url: '/pages/assessment/index' });
+  } else {
+    uni.showToast({ title: '该消息暂无关联页面', icon: 'none' });
   }
 }
 
@@ -246,7 +245,7 @@ async function readAll() {
       readAt: item.readAt ?? new Date().toISOString(),
     }));
     notificationUnread.value = 0;
-    void refreshMessageBadge();
+    await refreshMessageBadge();
     uni.showToast({ title: '已全部标记为已读', icon: 'none' });
   } catch {
     // 请求层已提示
@@ -276,8 +275,9 @@ onShow(() => {
     void refreshMessageBadge();
     return;
   }
+  // 从其他 tab 切回来时，两个列表都按服务端状态刷新
   void loadSessions();
-  if (listTab.value === 'notifications') void loadNotifications(true);
+  void loadNotifications(true);
   startPolling();
 });
 

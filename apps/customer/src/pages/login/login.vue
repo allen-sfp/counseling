@@ -3,7 +3,7 @@
     <view class="ambient" />
 
     <view class="brand">
-      <view class="brand-mark">拾</view>
+      <view class="brand-mark"><image class="brand-logo" :src="BRAND_LOGO" mode="aspectFit" /></view>
       <text class="brand-name">拾光心理</text>
       <text class="brand-en">SEEKSOUL</text>
     </view>
@@ -32,6 +32,7 @@ import { ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import { customerAuthApi } from '../../api/auth';
 import { loadTokens } from '../../api/http';
+import { BRAND_LOGO } from '../../utils/brand-logo';
 
 const loading = ref(false);
 const redirect = ref('');
@@ -108,14 +109,15 @@ async function handleWxLogin() {
   width: 108rpx;
   height: 108rpx;
   border-radius: 30rpx;
-  background: linear-gradient(135deg, #48d6b6, #2fb99b);
-  color: #fff;
-  font-size: 56rpx;
-  font-weight: 700;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 16rpx 40rpx rgba(72, 214, 182, 0.35);
+}
+.brand-logo {
+  width: 96rpx;
+  height: 96rpx;
 }
 
 .brand-name {

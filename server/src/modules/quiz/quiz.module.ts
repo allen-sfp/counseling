@@ -7,6 +7,7 @@ import {
   BizQuizResult,
   BizQuota,
   BizRiskEvent,
+  BizDailyCheckin,
 } from '../../database/entities/miniapp-quiz.entities';
 import { BizScale, BizScaleQuestion } from '../../database/entities/business-assessment.entities';
 import { BizOrder, BizPayment } from '../../database/entities/business-order.entities';
@@ -37,6 +38,7 @@ import { QuizService } from './quiz.service';
       BizQuizResult,
       BizQuota,
       BizRiskEvent,
+      BizDailyCheckin,
       BizScale,
       BizScaleQuestion,
       BizOrder,

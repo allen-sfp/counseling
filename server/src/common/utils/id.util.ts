@@ -57,4 +57,6 @@ export const IdPrefix = {
   quizSession: 'qs_',
   quizResult: 'qr_',
   quizReport: 'qrp_',
+  // AI 助手（C 端）
+  aiSession: 'ais_',
 } as const;

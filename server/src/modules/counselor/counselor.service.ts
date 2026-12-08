@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { ErrorCode } from '../../common/constants/error-code';
@@ -45,6 +46,7 @@ export class CounselorService {
     private readonly audit: AuditService,
     private readonly crypto: CryptoService,
     private readonly notifications: NotificationService,
+    private readonly config: ConfigService,
   ) {}
 
   async myProfile(principal: AuthPrincipal): Promise<BizCounselor | null> {
@@ -565,8 +567,11 @@ export class CounselorService {
       rating: number;
       orderCount: number;
       intro: string | null;
+      /** 对接二维码：仅在总开关开启 + 已书面授权 + 已配置图片时下发，否则为 null */
+      contactQrUrl: string | null;
     }[]
   > {
+    const contactQrEnabled = this.config.get<boolean>('compliance.contactQr') ?? false;
     const rows = await this.counselors.find({
       where: { status: In(['active', 'approved']), isListed: true },
       order: { orderCount: 'DESC', rating: 'DESC' },
@@ -583,6 +588,8 @@ export class CounselorService {
       rating: row.rating,
       orderCount: row.orderCount,
       intro: row.intro,
+      contactQrUrl:
+        contactQrEnabled && row.contactQrConsent && row.contactQrUrl ? row.contactQrUrl : null,
     }));
   }
 

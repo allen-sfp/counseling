@@ -1,0 +1,15 @@
+# 构建上下文瘦身：排除无关目录与敏感文件
+.git
+node_modules
+**/node_modules
+**/dist
+**/.turbo
+**/dist/build
+需求
+资料
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

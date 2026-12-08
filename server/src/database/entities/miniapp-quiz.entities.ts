@@ -65,6 +65,10 @@ export class BizQuiz {
   @Column({ name: 'cover_url', type: 'varchar', length: 512, nullable: true })
   coverUrl: string | null;
 
+  /** 趣味文字题计分规则（服务端权威，不下发前端） */
+  @Column({ name: 'scoring_rule', type: 'json', nullable: true })
+  scoringRule: Record<string, unknown> | null;
+
   @Column({ type: 'varchar', length: 64, nullable: true })
   metric: string | null;
 
@@ -218,6 +222,10 @@ export class BizQuizResult {
   @Column({ name: 'result_type', type: 'varchar', length: 64, nullable: true })
   resultType: string | null;
 
+  /** 趣味题结果中文标签（提交时按 typeLabels 固化，避免刷新后丢失） */
+  @Column({ name: 'result_label', type: 'varchar', length: 128, nullable: true })
+  resultLabel: string | null;
+
   @Column({ type: 'json', nullable: true })
   dimensions: QuizDimension[] | null;
 
@@ -288,6 +296,34 @@ export class BizRiskEvent {
 
   @Column({ type: 'varchar', length: 64, nullable: true })
   action: string | null;
+
+  @CreateDateColumn({ name: 'created_at', type: 'datetime' })
+  createdAt: Date;
+}
+
+/** 每日一问打卡（v0.7.5）：每个用户每天一条，记录所选题号用于连续天数统计 */
+@Entity('biz_daily_checkin')
+export class BizDailyCheckin {
+  @PrimaryGeneratedColumn({ type: 'bigint', unsigned: true })
+  id: string;
+
+  @Column({ name: 'tenant_id', type: 'varchar', length: 32, default: 'platform' })
+  tenantId: string;
+
+  @Column({ name: 'checkin_id', type: 'varchar', length: 32, unique: true })
+  checkinId: string;
+
+  @Column({ name: 'user_id', type: 'varchar', length: 32 })
+  userId: string;
+
+  @Column({ name: 'check_date', type: 'varchar', length: 10 })
+  checkDate: string;
+
+  @Column({ name: 'question_id', type: 'varchar', length: 16 })
+  questionId: string;
+
+  @Column({ name: 'option_index', type: 'tinyint', default: 0 })
+  optionIndex: number;
 
   @CreateDateColumn({ name: 'created_at', type: 'datetime' })
   createdAt: Date;

@@ -1,70 +1,167 @@
 <template>
   <view class="quiz-page result">
-    <view class="result-hero">
-      <view class="rh-icon">✨</view>
-      <text class="rh-label">{{ score?.resultType || score?.level || '测评完成' }}</text>
-      <text class="rh-sub">{{ isFun ? '趣味测试结果' : '专业测评概览' }}</text>
+    <!-- 顶栏：返回 + 首页（去掉 emoji） -->
+    <view class="res-nav">
+      <view class="nav-circle" @click="goBack"><text class="nav-arrow">‹</text></view>
+      <text class="nav-title">测评结果</text>
+      <text class="nav-home" @click="goHome">首页</text>
     </view>
 
-    <!-- 分数/等级（免费） -->
-    <view class="q-card">
-      <view class="q-between">
-        <text class="q-bold">你的得分</text>
-        <text class="score-num">{{ score?.total ?? '--' }}<text class="score-den"> / {{ score?.totalMax ?? '--' }}</text></text>
-      </view>
-      <view v-if="score?.level" class="level-badge">结果等级：{{ score.level }}</view>
-    </view>
+    <!-- 结果封面：深色底 + 大字标题，和白色内容卡形成层次 -->
+    <view class="cover">
+      <view class="cover-glow g1" />
+      <view class="cover-glow g2" />
 
-    <!-- 维度分概览（免费） -->
-    <view class="q-card" v-if="dimensions.length">
-      <text class="q-bold">维度分析</text>
-      <view v-for="d in dimensions" :key="d.key" class="dim-row">
-        <view class="q-between">
-          <text class="q-muted">{{ d.label }}</text>
-          <text class="q-bold">{{ d.score }}<text class="q-tiny" v-if="d.max">/{{ d.max }}</text></text>
+      <view class="cover-head">
+        <image class="cover-logo" :src="BRAND_LOGO" mode="aspectFit" />
+        <view class="cover-brand">
+          <text class="cb-name">拾光心理</text>
+          <text class="cb-en">SEEKSOUL</text>
         </view>
-        <view class="dim-track">
-          <view class="dim-fill" :style="{ width: dimPercent(d) + '%' }" />
-        </view>
+        <text class="cover-kind">{{ isFun ? '趣味测试' : '专业测评' }}</text>
       </view>
-    </view>
 
-    <!-- 趣味层：完全免费，无付费墙 -->
-    <view v-if="isFun" class="q-card q-center">
-      <text class="q-muted">趣味测试完全免费，分享给朋友一起测测吧</text>
-      <button class="q-btn-ghost share-btn" open-type="share">分享给好友</button>
-      <button class="q-btn-primary retest-btn" @click="retest">再测一次</button>
-    </view>
+      <view class="cover-rule" />
 
-    <!-- 专业层：完整报告解锁区 -->
-    <view v-else class="q-card unlock-card">
-      <view class="unlock-head">
-        <text class="unlock-icon">📄</text>
-        <view>
-          <text class="q-bold">完整报告</text>
-          <text class="q-muted" style="display:block;margin-top:6rpx">维度深度解读 · 成因分析 · 可操作建议 · PDF</text>
+      <text class="cover-quiz">{{ name }}</text>
+      <text v-if="ready" class="cover-label">{{ headline }}</text>
+      <!-- 拉报告期间用骨架条占位，避免闪出「测评完成」这类兜底文案 -->
+      <view v-else class="cover-skel" />
+      <text v-if="isFun && tagline" class="cover-tagline">{{ tagline }}</text>
+
+      <!-- 趣味：类型匹配度 -->
+      <view v-if="isFun && matchPercent !== null" class="cover-metric">
+        <view class="cm-row">
+          <text class="cm-num">{{ matchPercent }}</text>
+          <text class="cm-unit">%</text>
+        </view>
+        <text class="cm-cap">类型匹配度</text>
+        <view class="cm-track">
+          <view class="cm-fill" :style="{ width: matchPercent + '%' }" />
         </view>
       </view>
-      <button class="q-btn-primary" @click="goUnlock">用免费额度 / 微信支付解锁</button>
-      <text class="q-tiny" style="display:block;margin-top:16rpx;text-align:center">作答与分数免费 · 每周 3 次免费额度 · 或 ¥9.9 买断</text>
+
+      <!-- 量表：总分 -->
+      <view v-else-if="!isFun && ready" class="cover-metric">
+        <view class="cm-row">
+          <text class="cm-num">{{ totalNum ?? '--' }}</text>
+          <text class="cm-unit">/ {{ totalMaxNum ?? '--' }}</text>
+        </view>
+        <text class="cm-cap">量表总分</text>
+      </view>
+
+      <text class="cover-slogan">看见自己，是改变的开始</text>
     </view>
 
-    <view class="q-card disclaimer">
-      <text class="q-tiny">{{ report?.disclaimer || '本报告为自我觉察工具，不作医学诊断，不能替代专业评估。' }}</text>
+    <!-- 报告未到前不渲染结果卡片，避免空卡片闪现 -->
+    <view v-if="!ready" class="loading">
+      <view class="loading-dot" />
+      <text class="loading-tx">正在生成结果…</text>
     </view>
 
-    <!-- 风险提示（medium） -->
-    <view v-if="score?.riskLevel === 'medium'" class="q-card risk-tip">
-      <text class="q-bold">温馨提醒</text>
-      <text class="q-muted">你的回答显示近期可能承受一定压力，若持续困扰，建议寻求专业心理咨询。</text>
-    </view>
+    <template v-if="ready">
+      <!-- ========== 趣味题：类型解读 ========== -->
+      <view v-if="isFun && reading" class="sec">
+        <view class="sec-hd">
+          <view class="sec-bar" />
+          <text class="sec-title">关于「{{ reading.label }}」</text>
+        </view>
+        <text class="sec-lead">{{ reading.summary }}</text>
+
+        <view v-if="reading.traits?.length" class="block">
+          <text class="block-kicker">常见表现</text>
+          <view v-for="(t, i) in reading.traits" :key="'t' + i" class="li">
+            <view class="li-dot" />
+            <text class="li-tx">{{ t }}</text>
+          </view>
+        </view>
+
+        <view v-if="reading.strengths?.length" class="block">
+          <text class="block-kicker">这份倾向带来的优势</text>
+          <view v-for="(s, i) in reading.strengths" :key="'s' + i" class="li">
+            <view class="li-dot" />
+            <text class="li-tx">{{ s }}</text>
+          </view>
+        </view>
+
+        <view v-if="reading.tips?.length" class="block">
+          <text class="block-kicker">可以试试</text>
+          <view v-for="(p, i) in reading.tips" :key="'p' + i" class="li">
+            <view class="li-dot" />
+            <text class="li-tx">{{ p }}</text>
+          </view>
+        </view>
+
+        <text class="sec-note">
+          匹配度＝与你所选答案相符的题数占比，反映本次作答的倾向，不是分数高低，也不代表能力好坏。以上为倾向性描述，供自我觉察参考，不构成任何诊断或评价。
+        </text>
+      </view>
+
+      <!-- ========== 量表：结论 ========== -->
+      <template v-if="!isFun">
+        <view v-if="conclusion" class="sec sec-conclusion">
+          <view class="sec-hd">
+            <view class="sec-bar" />
+            <text class="sec-title">测评结论</text>
+          </view>
+          <text class="sec-lead">{{ conclusion }}</text>
+        </view>
+
+        <!-- 维度分概览 -->
+        <view v-if="dimensions.length" class="sec">
+          <view class="sec-hd">
+            <view class="sec-bar" />
+            <text class="sec-title">维度分析</text>
+          </view>
+          <view v-for="d in dimensions" :key="d.key" class="dim">
+            <view class="dim-top">
+              <text class="dim-label">{{ d.label }}</text>
+              <text class="dim-score">{{ d.score }}<text class="dim-max" v-if="d.max"> / {{ d.max }}</text></text>
+            </view>
+            <view class="dim-track">
+              <view class="dim-fill" :style="{ width: dimPercent(d) + '%' }" />
+            </view>
+          </view>
+          <text class="sec-note">分数为量表各题得分累加，需结合等级区间解读，单看分数不代表严重程度。</text>
+        </view>
+
+        <!-- 完整报告入口 -->
+        <view v-if="reportId" class="entry" @click="goFullReport">
+          <view class="entry-main">
+            <text class="entry-t">查看完整报告</text>
+            <text class="entry-s">维度深度解读 · 成因分析 · 可操作建议</text>
+          </view>
+          <view class="entry-arrow"><text class="entry-arrow-tx">›</text></view>
+        </view>
+      </template>
+
+      <!-- ========== 分享 / 复测 ========== -->
+      <view class="act">
+        <button class="act-primary" @click="goPoster">生成分享海报</button>
+        <view class="act-row">
+          <button class="act-ghost" open-type="share">分享给好友</button>
+          <button class="act-ghost" @click="retest">再测一次</button>
+        </view>
+        <text class="act-note">海报仅含结果类型与品牌信息，不含作答明细与个人身份</text>
+      </view>
+
+      <!-- 风险提示（medium） -->
+      <view v-if="(score?.riskLevel || report?.riskLevel) === 'medium'" class="risk">
+        <text class="risk-t">温馨提醒</text>
+        <text class="risk-c">你的回答显示近期可能承受一定压力，若持续困扰，建议寻求专业心理咨询。</text>
+      </view>
+
+      <text class="foot">{{ report?.disclaimer || '本报告为自我觉察工具，不作医学诊断，不能替代专业评估。' }}</text>
+    </template>
   </view>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
-import { quizApi, type ScoreResult, type ReportDetail } from '../../api/quiz';
+import { quizApi, type FunTypeReading, type ScoreResult, type ReportDetail } from '../../api/quiz';
+import { goHome } from '../../utils/quiz-nav';
+import { BRAND_LOGO } from '../../utils/brand-logo';
 
 const reportId = ref('');
 const quizId = ref('');
@@ -72,8 +169,33 @@ const name = ref('测评结果');
 const kind = ref('');
 const score = ref<ScoreResult | null>(null);
 const report = ref<ReportDetail | null>(null);
+/** 从 reportId 拉报告期间为 true，避免先渲染一堆空卡片 */
+const loading = ref(false);
+const ready = computed(() => !loading.value);
 
-const isFun = computed(() => kind.value !== 'scale');
+/** 计分方法优先取接口下发，路由参数只作兜底（老数据没有 method 字段） */
+const method = computed(() => score.value?.method || report.value?.method || '');
+const isFun = computed(() => (method.value ? method.value === 'type_match' : kind.value !== 'scale'));
+
+const reading = computed<FunTypeReading | null>(() => score.value?.reading || report.value?.reading || null);
+const matchPercent = computed<number | null>(() => {
+  if (!isFun.value) return null;
+  const p = score.value?.matchPercent ?? report.value?.matchPercent;
+  return typeof p === 'number' ? Math.max(0, Math.min(100, p)) : null;
+});
+
+const headline = computed(() => {
+  if (isFun.value) {
+    return reading.value?.label || score.value?.resultLabel || report.value?.resultLabel || score.value?.level || report.value?.level || '你的类型';
+  }
+  return score.value?.level || report.value?.level || '测评完成';
+});
+const tagline = computed(() => reading.value?.tagline || '');
+const levelText = computed(() => score.value?.level || report.value?.level || '');
+const conclusion = computed(() => report.value?.suggestion || score.value?.suggestion || '');
+const totalNum = computed<number | null>(() => score.value?.total ?? report.value?.total ?? null);
+const totalMaxNum = computed<number | null>(() => score.value?.totalMax ?? report.value?.totalMax ?? null);
+
 const dimensions = computed(() => score.value?.dimensions || report.value?.dimensions || []);
 
 function dimPercent(d: { score: number; max?: number }): number {
@@ -81,14 +203,35 @@ function dimPercent(d: { score: number; max?: number }): number {
   return Math.max(0, Math.min(100, Math.round((d.score / max) * 100)));
 }
 
-function goUnlock() {
-  if (!reportId.value) {
-    uni.showToast({ title: '报告不存在', icon: 'none' });
-    return;
-  }
+function goBack() {
+  const pages = getCurrentPages();
+  if (pages.length > 1) uni.navigateBack();
+  else goHome();
+}
+
+function goFullReport() {
+  if (!reportId.value) return;
   uni.navigateTo({
-    url: `/pages/quiz/unlock?reportId=${reportId.value}&name=${encodeURIComponent(name.value)}`,
+    url: `/pages/quiz/report-full?reportId=${reportId.value}&name=${encodeURIComponent(name.value)}`,
   });
+}
+
+function goPoster() {
+  const params = [
+    `quizId=${encodeURIComponent(quizId.value)}`,
+    `name=${encodeURIComponent(name.value)}`,
+    `kind=${encodeURIComponent(kind.value)}`,
+    `label=${encodeURIComponent(headline.value)}`,
+    `tagline=${encodeURIComponent(tagline.value)}`,
+    `reportId=${encodeURIComponent(reportId.value)}`,
+  ];
+  if (isFun.value && matchPercent.value !== null) params.push(`percent=${matchPercent.value}`);
+  if (!isFun.value && levelText.value) params.push(`level=${encodeURIComponent(levelText.value)}`);
+  // 不再依赖路由里的 score，report 兜底（v0.7.13）
+  if (!isFun.value && totalNum.value !== null) {
+    params.push(`total=${totalNum.value}`, `totalMax=${totalMaxNum.value ?? ''}`);
+  }
+  uni.navigateTo({ url: `/pages/quiz/t08?${params.join('&')}` });
 }
 
 function retest() {
@@ -102,36 +245,194 @@ onLoad(async (options) => {
   name.value = options?.name || '测评结果';
   kind.value = options?.kind || '';
   reportId.value = options?.reportId || '';
+  // 兼容旧的深链/历史链接（曾把整个 score 序列化在 score 参数里）
   if (options?.score) {
     try { score.value = JSON.parse(options.score) as ScoreResult; } catch { /* ignore */ }
   }
   if (reportId.value) {
+    loading.value = !score.value;
     try { report.value = await quizApi.report(reportId.value); } catch { /* ignore */ }
+    loading.value = false;
   }
 });
 </script>
 
 <style scoped>
-.result-hero { text-align: center; padding: 40rpx 0 32rpx; }
-.rh-icon {
-  width: 120rpx; height: 120rpx; border-radius: 50%; margin: 0 auto 20rpx;
-  background: linear-gradient(135deg, #d98657, #e4b46a);
-  display: flex; align-items: center; justify-content: center; font-size: 60rpx;
-  box-shadow: 0 10rpx 30rpx rgba(217,134,87,.3);
+/* 页面：修复此前 q-card 贴屏幕左右边的满宽问题 */
+.result { padding: 0 28rpx 56rpx; }
+
+/* ---------- 顶栏 ---------- */
+.res-nav { display: flex; align-items: center; height: 96rpx; }
+.nav-circle {
+  width: 64rpx; height: 64rpx; border-radius: 50%;
+  background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(90, 70, 50, .08);
 }
-.rh-label { display: block; font-size: 40rpx; font-weight: 800; color: #c26f42; }
-.rh-sub { display: block; font-size: 24rpx; color: #a9a19a; margin-top: 8rpx; }
-.score-num { font-size: 52rpx; font-weight: 800; color: #d98657; }
-.score-den { font-size: 26rpx; color: #a9a19a; font-weight: 400; }
-.level-badge { margin-top: 20rpx; background: #f8ede3; color: #c26f42; padding: 12rpx 20rpx; border-radius: 14rpx; font-size: 26rpx; }
-.dim-row { margin-top: 20rpx; }
-.dim-track { height: 12rpx; background: #ece5dc; border-radius: 12rpx; margin-top: 10rpx; overflow: hidden; }
-.dim-fill { height: 100%; background: linear-gradient(135deg, #d98657, #e4b46a); border-radius: 12rpx; }
-.share-btn { margin-top: 24rpx; }
-.retest-btn { margin-top: 18rpx; }
-.unlock-head { display: flex; gap: 18rpx; align-items: center; margin-bottom: 24rpx; }
-.unlock-icon { font-size: 56rpx; }
-.unlock-card .q-btn-primary { width: 100%; }
-.disclaimer { margin-top: 8rpx; }
-.risk-tip .q-muted { display: block; margin-top: 10rpx; line-height: 1.6; }
+.nav-arrow { font-size: 44rpx; color: #6b625b; line-height: 1; margin-top: -6rpx; }
+.nav-title { font-size: 26rpx; color: #8c8378; margin-left: 20rpx; }
+.nav-home { font-size: 24rpx; color: #c26f42; margin-left: auto; }
+
+/* ---------- 封面 ---------- */
+.cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 40rpx;
+  padding: 40rpx 36rpx 28rpx;
+  background: linear-gradient(158deg, #cf8357 0%, #b3603b 56%, #96502f 100%);
+  box-shadow: 0 20rpx 48rpx rgba(150, 80, 47, .26);
+}
+.cover-glow { position: absolute; border-radius: 50%; }
+.cover-glow.g1 { width: 420rpx; height: 420rpx; right: -150rpx; top: -190rpx; background: rgba(255, 255, 255, .09); }
+.cover-glow.g2 { width: 300rpx; height: 300rpx; left: -120rpx; bottom: -140rpx; background: rgba(255, 255, 255, .06); }
+
+.cover-head { display: flex; align-items: center; }
+.cover-logo {
+  width: 52rpx; height: 52rpx; border-radius: 14rpx;
+  background: #fff; padding: 4rpx; flex: 0 0 52rpx;
+}
+.cover-brand { margin-left: 16rpx; }
+.cb-name { display: block; font-size: 24rpx; font-weight: 700; color: #fff; letter-spacing: 1rpx; line-height: 1.2; }
+.cb-en { display: block; font-size: 16rpx; color: rgba(255, 255, 255, .55); letter-spacing: 3rpx; margin-top: 2rpx; }
+.cover-kind {
+  margin-left: auto;
+  font-size: 20rpx; color: #fff;
+  background: rgba(255, 255, 255, .16);
+  padding: 8rpx 18rpx; border-radius: 28rpx;
+}
+.cover-rule { height: 1rpx; background: rgba(255, 255, 255, .18); margin: 26rpx 0 28rpx; }
+
+.cover-quiz {
+  display: block; font-size: 23rpx; color: rgba(255, 255, 255, .68);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.cover-label {
+  display: block; font-size: 58rpx; font-weight: 800; color: #fff;
+  line-height: 1.22; letter-spacing: 1rpx; margin-top: 10rpx;
+}
+.cover-tagline { display: block; font-size: 25rpx; color: rgba(255, 255, 255, .82); line-height: 1.62; margin-top: 12rpx; }
+.cover-skel {
+  width: 240rpx; height: 58rpx; border-radius: 14rpx;
+  background: rgba(255, 255, 255, .18); margin-top: 12rpx;
+}
+
+.cover-metric { margin-top: 30rpx; }
+.cm-row { display: flex; align-items: flex-end; }
+.cm-num { font-size: 76rpx; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -1rpx; }
+.cm-unit { font-size: 30rpx; color: rgba(255, 255, 255, .78); margin: 0 0 8rpx 10rpx; font-weight: 600; }
+.cm-cap { display: block; font-size: 21rpx; color: rgba(255, 255, 255, .62); letter-spacing: 2rpx; margin-top: 10rpx; }
+.cm-track {
+  height: 10rpx; border-radius: 10rpx; margin-top: 20rpx;
+  background: rgba(255, 255, 255, .16); overflow: hidden;
+}
+.cm-fill {
+  height: 100%; border-radius: 10rpx; background: #fff;
+  box-shadow: 0 0 16rpx rgba(255, 255, 255, .45);
+}
+.cover-slogan {
+  display: block; margin-top: 24rpx;
+  font-size: 20rpx; color: rgba(255, 255, 255, .5); letter-spacing: 5rpx;
+}
+
+/* ---------- 加载态 ---------- */
+.loading { display: flex; align-items: center; justify-content: center; padding: 80rpx 0; }
+.loading-dot {
+  width: 14rpx; height: 14rpx; border-radius: 50%; background: #d98657;
+  margin-right: 14rpx;
+}
+.loading-tx { font-size: 25rpx; color: #8c8378; }
+
+/* ---------- 内容卡 ---------- */
+.sec {
+  background: #fff; border-radius: 32rpx; padding: 34rpx 30rpx;
+  margin-top: 24rpx; box-shadow: 0 8rpx 30rpx rgba(90, 70, 50, .06);
+}
+.sec-hd { display: flex; align-items: center; margin-bottom: 22rpx; }
+.sec-bar { width: 6rpx; height: 26rpx; border-radius: 6rpx; background: #d98657; margin-right: 14rpx; }
+.sec-title { font-size: 29rpx; font-weight: 700; color: #3a3531; }
+.sec-lead { display: block; font-size: 27rpx; color: #5c554f; line-height: 1.82; }
+.sec-note {
+  display: block; margin-top: 24rpx; padding-top: 20rpx;
+  border-top: 1rpx solid #f2ece4;
+  font-size: 21rpx; color: #a9a19a; line-height: 1.7;
+}
+
+.block { margin-top: 30rpx; }
+.block-kicker {
+  display: block; font-size: 23rpx; font-weight: 700; color: #c26f42;
+  letter-spacing: 1rpx; margin-bottom: 12rpx;
+}
+.li { display: flex; margin-top: 14rpx; }
+.li-dot {
+  width: 10rpx; height: 10rpx; border-radius: 50%; background: #e2b58f;
+  margin: 14rpx 14rpx 0 0; flex: 0 0 10rpx;
+}
+.li-tx { flex: 1; font-size: 26rpx; color: #5c554f; line-height: 1.78; }
+
+/* 结论卡：左侧强调线 */
+.sec-conclusion { border-left: 8rpx solid #d98657; }
+
+/* 维度 */
+.dim { margin-top: 26rpx; }
+.dim:first-of-type { margin-top: 6rpx; }
+.dim-top { display: flex; align-items: baseline; justify-content: space-between; }
+.dim-label { font-size: 25rpx; color: #807870; }
+.dim-score { font-size: 28rpx; font-weight: 700; color: #c26f42; }
+.dim-max { font-size: 21rpx; color: #b3aaa2; font-weight: 400; }
+.dim-track { height: 10rpx; border-radius: 10rpx; background: #f0e9e0; margin-top: 12rpx; overflow: hidden; }
+.dim-fill { height: 100%; border-radius: 10rpx; background: linear-gradient(90deg, #e4b46a, #d98657); }
+
+/* 完整报告入口 */
+.entry {
+  display: flex; align-items: center;
+  background: #fff; border-radius: 32rpx; padding: 28rpx 30rpx;
+  margin-top: 24rpx; box-shadow: 0 8rpx 30rpx rgba(90, 70, 50, .06);
+}
+.entry-main { flex: 1; min-width: 0; }
+.entry-t { display: block; font-size: 28rpx; font-weight: 700; color: #3a3531; }
+.entry-s { display: block; font-size: 21rpx; color: #a9a19a; margin-top: 8rpx; }
+.entry-arrow {
+  width: 52rpx; height: 52rpx; border-radius: 50%; background: #f8ede3;
+  display: flex; align-items: center; justify-content: center; flex: 0 0 52rpx; margin-left: 20rpx;
+}
+.entry-arrow-tx { font-size: 32rpx; color: #c26f42; line-height: 1; margin-top: -4rpx; }
+
+/* ---------- 操作区 ---------- */
+.act {
+  background: #fff; border-radius: 32rpx; padding: 32rpx 30rpx 26rpx;
+  margin-top: 24rpx; box-shadow: 0 8rpx 30rpx rgba(90, 70, 50, .06);
+}
+.act-primary {
+  height: 92rpx; line-height: 92rpx; width: 100%;
+  border-radius: 24rpx; border: none;
+  background: linear-gradient(135deg, #d98657, #c26f42);
+  color: #fff; font-size: 30rpx; font-weight: 700;
+  box-shadow: 0 10rpx 24rpx rgba(217, 134, 87, .3);
+}
+.act-primary::after { border: none; }
+.act-row { display: flex; margin-top: 18rpx; }
+.act-ghost {
+  flex: 1; min-width: 0;
+  height: 84rpx; line-height: 84rpx; width: auto;
+  border-radius: 22rpx; border: 2rpx solid #efe3d5;
+  background: #fff; color: #8c8378; font-size: 26rpx; font-weight: 500;
+}
+.act-ghost::after { border: none; }
+.act-ghost + .act-ghost { margin-left: 18rpx; }
+.act-note {
+  display: block; text-align: center; font-size: 20rpx; color: #b3aaa2;
+  margin-top: 22rpx; line-height: 1.6;
+}
+
+/* ---------- 风险提示 ---------- */
+.risk {
+  background: #fbeae7; border-left: 8rpx solid #c15749;
+  border-radius: 24rpx; padding: 26rpx 28rpx; margin-top: 24rpx;
+}
+.risk-t { display: block; font-size: 26rpx; font-weight: 700; color: #a8483c; }
+.risk-c { display: block; font-size: 23rpx; color: #8a655e; line-height: 1.7; margin-top: 10rpx; }
+
+.foot {
+  display: block; text-align: center; font-size: 21rpx; color: #b3aaa2;
+  line-height: 1.7; padding: 30rpx 24rpx 0;
+}
 </style>

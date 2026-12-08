@@ -103,6 +103,17 @@ export class BizCounselor {
   @Column({ name: 'is_listed', type: 'tinyint', default: 0 })
   isListed: boolean;
 
+  /**
+   * 咨询师对接二维码（v0.7.7）：运营后台/迁移配置的工作微信二维码图片地址。
+   * 仅在平台总开关开启、且该咨询师已书面授权（contactQrConsent=true）时才会下发 C 端。
+   */
+  @Column({ name: 'contact_qr_url', type: 'varchar', length: 512, nullable: true })
+  contactQrUrl: string | null;
+
+  /** 是否已取得咨询师书面授权，可公开展示其对接二维码 */
+  @Column({ name: 'contact_qr_consent', type: 'tinyint', default: 0 })
+  contactQrConsent: boolean;
+
   @CreateDateColumn({ name: 'created_at', type: 'datetime' })
   createdAt: Date;
 

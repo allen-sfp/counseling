@@ -45,6 +45,7 @@ import {
   BizQuizResult,
   BizQuota,
   BizRiskEvent,
+  BizDailyCheckin,
 } from './entities/miniapp-quiz.entities';
 
 export const ENTITIES = [
@@ -97,6 +98,7 @@ export const ENTITIES = [
   BizQuizResult,
   BizQuota,
   BizRiskEvent,
+  BizDailyCheckin,
 ];
 
 /**

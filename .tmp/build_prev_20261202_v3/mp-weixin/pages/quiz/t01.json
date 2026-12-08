@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "首页·轻松测",
+  "navigationStyle": "custom",
+  "backgroundColor": "#F6F2EC",
+  "usingComponents": {
+    "tab-bar": "../../components/TabBar"
+  }
+}

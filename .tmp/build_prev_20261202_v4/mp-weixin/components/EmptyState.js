@@ -1,0 +1,1 @@
+"use strict";const t=require("../common/vendor.js"),e=t.defineComponent({__name:"EmptyState",props:{text:{},hint:{}},setup:e=>(e,n)=>t.e({a:t.t(e.text||"这里空空的哦"),b:e.hint},e.hint?{c:t.t(e.hint)}:{})}),n=t._export_sfc(e,[["__scopeId","data-v-c23a5b60"]]);wx.createComponent(n);

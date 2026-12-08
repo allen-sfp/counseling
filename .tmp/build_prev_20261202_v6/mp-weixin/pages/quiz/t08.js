@@ -1,0 +1,1 @@
+"use strict";const e=require("../../common/vendor.js"),n=require("../../utils/quiz-nav.js"),r=e.defineComponent({__name:"t08",setup:r=>(e.ref(-1),(r,o)=>({a:e.o(r=>e.unref(n.go)("T06"),"9f")}))});wx.createPage(r);

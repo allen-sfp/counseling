@@ -28,7 +28,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { go } from '@/utils/quiz-nav';
 import { quizStore } from '@/utils/quiz-store';
-import { quizApi, type QuotaData } from '@/api/quiz';
+import { quizApi, mockRewardReceipt, type QuotaData } from '@/api/quiz';
 
 const quizName = computed(() => quizStore.state.current?.name || '专业测评');
 const quota = ref<QuotaData>({ total: 3, used: 1, remain: 2, weekKey: '', rewardUsed: 0, dailyRewardCap: 2 });
@@ -59,12 +59,15 @@ async function onUnlockQuota(): Promise<void> {
 }
 
 function onReward(): void {
-  // mock：模拟看完视频后领取额度（receipt 为本地生成的观看凭证）
-  const receipt = `video_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  // mock：模拟看完视频后领取额度（凭证须符合后端 ad_/share_ 前缀校验）
+  const receipt = mockRewardReceipt('video');
   quizApi.rewardQuota(receipt, 'video').then((r) => {
     quota.value.remain = r.remain;
     quota.value.rewardUsed = r.rewardUsed;
     uni.showToast({ title: `+1 次额度，本周剩 ${r.remain} 次`, icon: 'success' });
-  }).catch((e) => console.error('[t09] reward failed', e));
+  }).catch((e) => {
+    console.error('[t09] reward failed', e);
+    uni.showToast({ title: e?.message || '领取失败，请重试', icon: 'none' });
+  });
 }
 </script>

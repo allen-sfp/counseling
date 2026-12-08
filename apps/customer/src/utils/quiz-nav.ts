@@ -33,8 +33,10 @@ const ROUTE: Record<string, string> = {
   T29: '/pages/quiz/t29',
   T30: '/pages/quiz/t30',
   T31: '/pages/quiz/t31',
+  T32: '/pages/quiz/t32',
+  T33: '/pages/quiz/t33',
 };
-const TAB = new Set(['T01', 'T02', 'T16', 'T11']);
+const TAB = new Set(['T01', 'T02', 'T32', 'T11']);
 
 /** 原型原始跳转：不带参数，数据从 quizStore 读 */
 export function go(id: string): void {
@@ -81,4 +83,37 @@ export function startPlay(kind?: QuizKind): void {
   go(quizStore.playTarget(kind));
 }
 
-export default { go, goWith, openQuiz, openScale, startPlay };
+/** 回到首页：清掉答题/结果页面栈，避免返回键回到已结束的流程 */
+export function goHome(): void {
+  quizStore.reset();
+  uni.reLaunch({ url: ROUTE.T01 });
+}
+
+/** 打开真实预约列表页（pages/appointment/index），而不是在 T11↔T14 间循环 */
+export function goAppointmentList(): void {
+  const url = '/pages/appointment/index';
+  uni.navigateTo({ url, fail: () => uni.reLaunch({ url }) });
+}
+
+/** 打开消息通知：原「消息」Tab 已改为 AI 助手，通知入口迁移到「我的」页 */
+export function goNotifications(): void {
+  const url = ROUTE.T16;
+  uni.navigateTo({ url, fail: () => uni.reLaunch({ url }) });
+}
+
+/** 返回咨询师列表：用 reLaunch 确保一定能跳转，避免 navigateTo 在深栈下静默失败 */
+export function goCounselorList(): void {
+  uni.reLaunch({ url: ROUTE.T12 });
+}
+
+export default {
+  go,
+  goWith,
+  openQuiz,
+  openScale,
+  startPlay,
+  goHome,
+  goAppointmentList,
+  goNotifications,
+  goCounselorList,
+};

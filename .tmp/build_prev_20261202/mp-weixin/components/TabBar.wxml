@@ -1,0 +1,1 @@
+<view class="tabbar"><view wx:for="{{a}}" wx:for-item="t" wx:key="d" class="{{['tab', t.e && 'active']}}" bindtap="{{t.f}}"><text class="ico tab-ico">{{t.a}}<text wx:if="{{t.b}}" class="dot"></text></text><text>{{t.c}}</text></view></view>

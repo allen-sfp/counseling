@@ -4,11 +4,21 @@
     <scroll-view class="screen-scroll" scroll-y>
       <view class="pg">
         <view style="font-size:120rpx">✅</view><view style="font-size:36rpx;font-weight:700;margin:28rpx 0 12rpx">{{ booked ? '预约已提交' : '预约确认' }}</view><view class="muted">{{ counselorName }} · {{ serviceTitle }} · {{ durationMin }}分钟</view>
-        <view class="card" style="text-align:left;margin-top:48rpx"><view class="between"><text class="muted">服务时间</text><text class="bold">{{ bookedTime || '待咨询师确认' }}</text></view><view class="between" style="margin-top:20rpx"><text class="muted">订单号</text><text class="bold tiny">{{ orderId || '待生成' }}</text></view><view class="between" style="margin-top:20rpx"><text class="muted">应付金额</text><text class="bold" style="color:var(--brand-deep)">¥{{ (priceCent/100).toFixed(2) }}</text></view></view>
-        <view class="info-box" style="text-align:left">💬 {{ booked ? '预约成功后，你将在「消息中心」收到确认提醒。' : '咨询师确认后，你将在「消息中心」收到提醒。请留意通知。' }}</view>
-        <view v-if="error" class="info-box" style="color:var(--alert)">{{ error }}</view>
-        <view class="btn btn-primary" @tap="go('T11')">查看我的预约</view>
-        <view class="btn btn-ghost" style="margin-top:16rpx" @tap="go('T12')">返回咨询师列表</view>
+        <!-- 个人主体瘦身版：不展示金额、不走真实下单，中性引导 -->
+        <template v-if="!canBook">
+          <view class="info-box" style="text-align:left;margin-top:48rpx">
+            当前版本暂不开放在线预约与付费。如需专业支持，可拨打全国 24 小时心理援助热线 12356，或先与 AI 助手聊聊。
+          </view>
+          <view class="disclaimer">本页信息仅供了解 · 不构成诊断或治疗建议</view>
+        </template>
+        <!-- 企业/个体户完整版：真实预约与订单 -->
+        <template v-else>
+          <view class="card" style="text-align:left;margin-top:48rpx"><view class="between"><text class="muted">服务时间</text><text class="bold">{{ bookedTime || '待咨询师确认' }}</text></view><view class="between" style="margin-top:20rpx"><text class="muted">订单号</text><text class="bold tiny">{{ orderId || '待生成' }}</text></view><view class="between" style="margin-top:20rpx"><text class="muted">应付金额</text><text class="bold" style="color:var(--brand-deep)">¥{{ (priceCent/100).toFixed(2) }}</text></view></view>
+          <view class="info-box" style="text-align:left">💬 {{ booked ? '预约成功后，你将在「消息中心」收到确认提醒。' : '咨询师确认后，你将在「消息中心」收到提醒。请留意通知。' }}</view>
+          <view v-if="error" class="info-box" style="color:var(--alert)">{{ error }}</view>
+          <view class="btn btn-primary" @tap="goAppointmentList">查看我的预约</view>
+        </template>
+        <view class="btn btn-ghost" style="margin-top:16rpx" @tap="goCounselorList">返回咨询师列表</view>
       </view>
     </scroll-view>
   </view>
@@ -17,9 +27,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
-import { go } from '@/utils/quiz-nav';
+import { goAppointmentList, goCounselorList } from '@/utils/quiz-nav';
 import { scheduleApi } from '@/api/business';
 import { ensureQuizLogin } from '@/utils/quiz-auth';
+import { canBook } from '@/utils/compliance';
 
 const counselorName = ref('咨询师');
 const serviceTitle = ref('倾听陪伴');
@@ -38,6 +49,8 @@ onLoad((options) => {
   priceCent.value = Number(options?.price || 19900);
   counselorId = options?.counselorId || '';
   offeringId = options?.offeringId || '';
+  // v0.7.6：个人主体下不走真实下单逻辑
+  if (!canBook.value) return;
   void tryBook();
 });
 
