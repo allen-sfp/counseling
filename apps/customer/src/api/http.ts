@@ -145,14 +145,16 @@ async function send<T>(options: RequestOptions): Promise<RawResult<T>> {
   }
 
   // v0.7.18：体验版/正式版走微信内网，不配服务器域名、不走公网
+  // send 本身是 async，直接 await 即可；不要在此处用 resolve/reject（那是下方 new Promise 回调的局部参数）
   if (useCloudContainer()) {
-    return callContainer<T>(options.url, options.method ?? 'GET', options.data, header)
-      .then((res) => resolve({ statusCode: res.statusCode, body: res.body as ApiEnvelope<T> | null }))
-      .catch((error: unknown) => {
-        const detail = error instanceof Error ? error.message : String(error);
-        console.error('[http] 内网请求失败', { url: options.url, detail });
-        reject(new ApiError(50000, '网络异常，请稍后重试'));
-      });
+    try {
+      const res = await callContainer<T>(options.url, options.method ?? 'GET', options.data, header);
+      return { statusCode: res.statusCode, body: res.body as ApiEnvelope<T> | null };
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      console.error('[http] 内网请求失败', { url: options.url, detail });
+      throw new ApiError(50000, '网络异常，请稍后重试');
+    }
   }
 
   return new Promise((resolve, reject) => {
