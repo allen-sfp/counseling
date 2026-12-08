@@ -3,8 +3,10 @@
     <view class="q-hd">
       <text class="q-hd-back" @click="onBack">‹</text>
       <text class="q-hd-title">{{ quizName }}</text>
-      <text class="q-hd-home" @click="goHome">首页</text>
-      <text class="q-tiny">{{ answeredCount }}/{{ questions.length }}</text>
+      <text class="q-hd-tail">
+        <text class="q-hd-home" @click="goHome">首页</text>
+        <text class="q-tiny">{{ answeredCount }}/{{ questions.length }}</text>
+      </text>
     </view>
 
     <!-- 进度条 -->
@@ -68,6 +70,7 @@ import { onLoad, onUnload } from '@dcloudio/uni-app';
 import { quizApi, type PublicQuestion } from '../../api/quiz';
 import { goHome } from '../../utils/quiz-nav';
 import { quizImgSrc } from '../../utils/quiz-image';
+import { safeDecodeParam } from '../../utils/param-decode';
 
 const quizId = ref('');
 const quizName = ref('测评中');
@@ -169,6 +172,7 @@ async function init() {
         if (r.status === 'ongoing') {
           sessionId.value = r.sessionId;
           questions.value = r.questions;
+          if (r.name) quizName.value = r.name;
           const restored: Record<number, string> = {};
           Object.entries(r.answers || {}).forEach(([key, value]) => {
             const n = Number(key);
@@ -186,7 +190,7 @@ async function init() {
       const r = await quizApi.start(quizId.value);
       sessionId.value = r.sessionId;
       questions.value = r.questions;
-      currentNo.value = 1;
+      if (r.name) quizName.value = r.name;
       answers.value = {};
       selected.value = '';
       uni.setStorageSync(`quiz_session_${quizId.value}`, r.sessionId);
@@ -246,9 +250,12 @@ async function next() {
 }
 
 onLoad((options) => {
-  quizId.value = options?.quizId || '';
-  quizName.value = options?.name || '测评中';
-  kind.value = options?.kind || '';
+  // v0.7.20：上游（square/guide/result）都会 encodeURIComponent(name)，
+  // 历史链路叠加后这里可能收到 %K10%20%E5%87%AF... 编码串（曾撑破顶部布局）。
+  // 先用容错解码兜底，init() 成功后会用接口返回的干净 name 覆盖。
+  quizId.value = safeDecodeParam(options?.quizId);
+  quizName.value = safeDecodeParam(options?.name) || '测评中';
+  kind.value = safeDecodeParam(options?.kind);
   if (!quizId.value) {
     uni.showToast({ title: '缺少测评参数', icon: 'none' });
     return;
@@ -298,7 +305,10 @@ onUnload(cancelAdvance);
 }
 .option-item.selected .opt-dot { background: #d98657; color: #fff; }
 .opt-label { font-size: 28rpx; line-height: 1.5; }
-.q-hd-home { font-size: 24rpx; color: #c26f42; padding: 6rpx 16rpx; border: 2rpx solid #e8d8c8; border-radius: 40rpx; margin-left: auto; }
+/* v0.7.20：标题 flex:1 省略号，尾部（首页+计数）固定不挤，杜绝长串撑破布局 */
+.q-hd-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.q-hd-tail { flex: 0 0 auto; display: flex; align-items: center; gap: 12rpx; }
+.q-hd-home { font-size: 24rpx; color: #c26f42; padding: 6rpx 16rpx; border: 2rpx solid #e8d8c8; border-radius: 40rpx; white-space: nowrap; }
 .hint { display: block; margin: 8rpx 12rpx 160rpx; line-height: 1.6; }
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0;

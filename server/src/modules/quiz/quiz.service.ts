@@ -489,6 +489,8 @@ export class QuizService {
       sessionId: session.sessionId,
       quizId: session.quizId,
       kind: session.kind,
+      // v0.7.20：返回干净 name，前端答题页用它覆盖 URL 传参编码串（%XX 乱码）
+      name: target?.name ?? '',
       status: session.status,
       currentNo: session.currentNo,
       answers: session.answers ?? {},

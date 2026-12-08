@@ -4,7 +4,7 @@
     <scroll-view class="screen-scroll" scroll-y>
       <view class="pg">
         <view class="hd"><view class="hd-back" @tap="onBack">‹</view><view class="hd-title">咨询师详情</view></view>
-        <view class="card" style="text-align:center"><view class="avatar" style="margin:0 auto 16rpx;width:128rpx;height:128rpx;font-size:60rpx">👩‍⚕️</view><view class="bold" style="font-size:30rpx">{{ counselor?.realName || '心理咨询师' }}</view><view class="c-title">{{ counselor?.title || '心理咨询师' }} · {{ counselor?.years || 0 }}年经验</view><view class="tiny" style="margin-top:16rpx;line-height:1.7">{{ counselor?.intro || '专注情绪与成长议题，善于倾听与陪伴。' }}</view></view>
+        <view class="card" style="text-align:center"><image v-if="counselorAvatar(counselor?.counselorId, counselor?.avatarUrl)" class="avatar avatar-img" style="margin:0 auto 16rpx;width:128rpx;height:128rpx" :src="counselorAvatar(counselor?.counselorId, counselor?.avatarUrl)" mode="aspectFill"/><view v-else class="avatar" style="margin:0 auto 16rpx;width:128rpx;height:128rpx;font-size:60rpx">👩‍⚕️</view><view class="bold" style="font-size:30rpx">{{ counselor?.realName || '心理咨询师' }}</view><view class="c-title">{{ counselor?.title || '心理咨询师' }} · {{ counselor?.years || 0 }}年经验</view><view class="tiny" style="margin-top:16rpx;line-height:1.7">{{ counselor?.intro || '专注情绪与成长议题，善于倾听与陪伴。' }}</view></view>
         <view class="card"><view class="bold" style="font-size:26rpx;margin-bottom:16rpx">服务方向</view>
           <view class="tiny" style="margin-bottom:16rpx">{{ canBook ? '已默认选中第一项，点其他卡片可切换' : '以下为咨询师专注的服务方向，供你了解' }}</view>
           <view class="opt" v-for="(s, i) in services" :key="s.offeringId" @tap="onPick(s)" :class="canBook && selectedOffering?.offeringId === s.offeringId ? 'sel' : ''">
@@ -52,6 +52,7 @@ import { goWith, goCounselorList } from '@/utils/quiz-nav';
 import { catalogApi, type CounselorCard, type Offering } from '@/api/business';
 import { quizStore } from '@/utils/quiz-store';
 import { canBook, canPay, canContactQr } from '@/utils/compliance';
+import { counselorAvatar } from '@/utils/counselor-avatar';
 
 const counselor = ref<CounselorCard | null>(null);
 const services = ref<Offering[]>([]);
@@ -113,3 +114,7 @@ onLoad((options) => {
   void load();
 });
 </script>
+
+<style scoped>
+.avatar-img { display: block; overflow: hidden; background: linear-gradient(135deg,#F8EDE3,#EAF2EE); }
+</style>

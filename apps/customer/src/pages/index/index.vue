@@ -90,7 +90,12 @@
         class="cc"
         @click="goCounselor(item)"
       >
-        <image v-if="item.avatarUrl" class="cc-avatar" :src="item.avatarUrl" mode="aspectFill" />
+        <image
+          v-if="counselorAvatar(item.counselorId, item.avatarUrl)"
+          class="cc-avatar"
+          :src="counselorAvatar(item.counselorId, item.avatarUrl)"
+          mode="aspectFill"
+        />
         <view v-else class="cc-avatar fallback">{{ (item.realName || '咨')[0] }}</view>
         <view class="cc-main">
           <view class="cc-head">
@@ -130,6 +135,7 @@ import {
 } from '../../api/business';
 import { money } from '../../utils/format';
 import { track } from '../../utils/track';
+import { counselorAvatar } from '../../utils/counselor-avatar';
 
 const CHANNEL_KEY = 'seeksoul.channelCode';
 const SEARCH_PLACEHOLDER = '情绪压力';
@@ -199,30 +205,64 @@ function originalOf(item: CounselorCard): number | null {
     : null;
 }
 
-async function loadScales() {
-  scalesLoading.value = true;
-  try {
-    const result = await assessmentApi.scales({ page: 1, pageSize: 3 });
-    scales.value = result.items;
-  } catch {
-    // 请求层已提示
-  } finally {
-    scalesLoading.value = false;
-  }
+/**
+ * 首页数据缓存（v0.7.19）。
+ * 四个 Tab 用 uni.reLaunch 切换会重建页面实例，onShow 每次都触发；
+ * 用模块级变量（小程序运行期内单例）+ TTL，避免每次切回都全量重拉 3 个接口。
+ * - TTL 内：直接回填缓存，页面秒开、零请求
+ * - TTL 外：静默刷新（有旧数据时不闪 loading），请求失败保留旧数据下次重试
+ */
+const HOME_TTL_MS = 60_000;
+interface HomeCache {
+  at: number;
+  scaleItems: Scale[];
+  cards: CounselorCard[];
+  services: Offering[];
+}
+let homeCache: HomeCache | null = null;
+let loadingHome = false;
+
+function applyHomeCache(): boolean {
+  if (!homeCache) return false;
+  scales.value = homeCache.scaleItems;
+  counselors.value = homeCache.cards;
+  offerings.value = homeCache.services;
+  return true;
 }
 
-async function loadCounselors() {
-  counselorsLoading.value = true;
+async function loadHomeData(force = false): Promise<void> {
+  const fresh = homeCache !== null && Date.now() - homeCache.at < HOME_TTL_MS;
+  if (!force && fresh) {
+    applyHomeCache();
+    return;
+  }
+  if (loadingHome) return;
+  loadingHome = true;
+  // 已有旧数据时静默刷新，避免骨架闪动；首次加载才显示 loading
+  if (!homeCache) {
+    scalesLoading.value = true;
+    counselorsLoading.value = true;
+  }
   try {
-    const [cards, services] = await Promise.all([
+    const [scaleResult, cards, services] = await Promise.all([
+      assessmentApi.scales({ page: 1, pageSize: 3 }),
       catalogApi.counselors(),
       catalogApi.services({ page: 1, pageSize: 100 }).catch(() => ({ items: [] as Offering[] })),
     ]);
+    scales.value = scaleResult.items;
     counselors.value = cards;
     offerings.value = services.items ?? [];
+    homeCache = {
+      at: Date.now(),
+      scaleItems: scaleResult.items,
+      cards,
+      services: services.items ?? [],
+    };
   } catch {
-    // 请求层已提示
+    // 请求层已提示；保留旧缓存，下次 onShow 可重试
   } finally {
+    loadingHome = false;
+    scalesLoading.value = false;
     counselorsLoading.value = false;
   }
 }
@@ -274,11 +314,12 @@ function goCounselor(item: CounselorCard) {
 onLoad((options) => {
   const code = options?.channelCode ?? options?.code ?? '';
   if (code) uni.setStorageSync(CHANNEL_KEY, decodeURIComponent(code));
+  void loadHomeData();
 });
 
 onShow(() => {
-  void loadScales();
-  void loadCounselors();
+  // reLaunch 切回首页会重走 onLoad + onShow，由 loadHomeData 的 TTL 去重
+  void loadHomeData();
   const code = (uni.getStorageSync(CHANNEL_KEY) as string) || '';
   if (code) {
     void growthApi

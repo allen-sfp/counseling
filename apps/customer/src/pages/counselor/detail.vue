@@ -4,11 +4,17 @@
     <template v-else-if="counselor">
       <view class="card hero">
         <view class="hero-main">
-          <image v-if="counselor.avatarUrl" class="avatar" :src="counselor.avatarUrl" mode="aspectFill" />
+          <image
+            v-if="counselorAvatar(counselor.counselorId, counselor.avatarUrl)"
+            class="avatar"
+            :src="counselorAvatar(counselor.counselorId, counselor.avatarUrl)"
+            mode="aspectFill"
+          />
           <view v-else class="avatar fallback">{{ (counselor.realName || '咨')[0] }}</view>
           <view class="hero-info">
             <text class="name">{{ counselor.realName }}</text>
             <text class="title">{{ counselor.title || '心理咨询师' }}</text>
+            <text v-if="isDemoAvatar(counselor.counselorId, counselor.avatarUrl)" class="avatar-note">形象示意</text>
             <view class="stats">
               <text class="stat">{{ counselor.years }} 年经验</text>
               <text class="stat">评分 {{ counselor.rating.toFixed(1) }}</text>
@@ -95,6 +101,7 @@ import {
 } from '../../api/business';
 import { loadTokens } from '../../api/http';
 import { formatClock, formatDay, idempotencyKey, money } from '../../utils/format';
+import { counselorAvatar, isDemoAvatar } from '../../utils/counselor-avatar';
 
 const counselorId = ref('');
 const counselor = ref<CounselorCard | null>(null);
@@ -269,6 +276,18 @@ onLoad((options) => {
   color: #2f9e85;
   font-size: 48rpx;
   font-weight: 700;
+}
+
+/* v0.7.20：示意头像合规标注——明示非真人本人 */
+.avatar-note {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 6rpx;
+  padding: 2rpx 12rpx;
+  font-size: 20rpx;
+  color: #a9855e;
+  background: #f7eee2;
+  border-radius: 20rpx;
 }
 
 .hero-info {

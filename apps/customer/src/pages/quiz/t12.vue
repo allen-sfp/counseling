@@ -6,7 +6,13 @@
         <view class="hd"><text class="hd-back" @tap="go('T01')">‹</text><view class="hd-title">找咨询师</view><view class="hd-sub">持证 · 专业 · 保密</view></view>
         <view class="entry-note">📍 入口：首页「找咨询师」卡片 · 专业报告底部 · 我的页「我的预约」· 高风险提示页（中性引导）。</view>
         <view class="counselor" v-for="c in counselors" :key="c.counselorId" @tap="onDetail(c)">
-          <view class="avatar">{{ c.avatarUrl ? '👤' : '👩‍⚕️' }}</view>
+          <image
+            v-if="counselorAvatar(c.counselorId, c.avatarUrl)"
+            class="avatar avatar-img"
+            :src="counselorAvatar(c.counselorId, c.avatarUrl)"
+            mode="aspectFill"
+          />
+          <view v-else class="avatar">{{ c.avatarUrl ? '👤' : '👩‍⚕️' }}</view>
           <view><view class="c-name">{{ c.realName }}</view><view class="c-title">{{ c.title || '心理咨询师' }} · {{ c.years }}年经验</view><view class="tiny">擅长：{{ (c.tags || ['情绪管理','自我成长']).join('、') }}</view><view class="c-tags"><text class="c-tag" v-for="t in (c.tags || ['倾听']).slice(0,3)" :key="t">{{ t }}</text></view></view>
         </view>
         <view v-if="!counselors.length" class="tiny center" style="margin-top:40rpx">暂无咨询师数据</view>
@@ -21,6 +27,7 @@ import { ref, onMounted } from 'vue';
 import { go, goWith } from '@/utils/quiz-nav';
 import { catalogApi, type CounselorCard } from '@/api/business';
 import { quizStore } from '@/utils/quiz-store';
+import { counselorAvatar } from '@/utils/counselor-avatar';
 
 const counselors = ref<CounselorCard[]>([]);
 
@@ -43,3 +50,7 @@ async function load(): Promise<void> {
 }
 onMounted(load);
 </script>
+
+<style scoped>
+.avatar-img { display: block; overflow: hidden; background: linear-gradient(135deg,#F8EDE3,#EAF2EE); }
+</style>

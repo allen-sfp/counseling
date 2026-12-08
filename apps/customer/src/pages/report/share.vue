@@ -38,6 +38,7 @@ import { ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import { assessmentApi, type SharedReport } from '../../api/business';
 import { formatTime } from '../../utils/format';
+import { safeDecodeParam } from '../../utils/param-decode';
 
 const loading = ref(true);
 const report = ref<SharedReport | null>(null);
@@ -51,7 +52,7 @@ onLoad(async (options) => {
     return;
   }
   try {
-    report.value = await assessmentApi.shared(decodeURIComponent(token));
+    report.value = await assessmentApi.shared(safeDecodeParam(token));
   } catch {
     // 请求层已提示
   } finally {

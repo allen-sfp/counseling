@@ -80,7 +80,13 @@
         <!-- 找咨询师 -->
         <view class="sec-title"><text class="bar"></text>找咨询师 <text class="sec-more" @tap="go('T12')">更多 ›</text></view>
         <view class="counselor" v-for="c in counselors" :key="c.counselorId" @tap="onCounselor(c)">
-          <view class="avatar">{{ c.realName[0] }}</view>
+          <image
+            v-if="counselorAvatar(c.counselorId, c.avatarUrl)"
+            class="avatar avatar-img"
+            :src="counselorAvatar(c.counselorId, c.avatarUrl)"
+            mode="aspectFill"
+          />
+          <view v-else class="avatar">{{ c.realName[0] }}</view>
           <view style="flex:1">
             <view class="c-name">{{ c.realName }}</view>
             <view class="c-title">{{ c.title || '心理咨询师' }} · {{ c.years }} 年经验</view>
@@ -108,6 +114,7 @@ import { ensureQuizLogin } from '@/utils/quiz-auth';
 import { quizIcon, audienceIcon } from '@/utils/quiz-icon';
 import { BRAND_LOGO } from '@/utils/brand-logo';
 import { canBook } from '@/utils/compliance';
+import { counselorAvatar } from '@/utils/counselor-avatar';
 
 const home = ref<HomeData | null>(null);
 const wantToTest = computed(() => home.value?.wantToTest ?? []);
@@ -161,3 +168,11 @@ async function load(): Promise<void> {
 }
 load();
 </script>
+
+<style scoped>
+.avatar-img {
+  display: block;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8ede3, #eaf2ee);
+}
+</style>

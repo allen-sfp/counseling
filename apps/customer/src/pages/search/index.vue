@@ -58,7 +58,12 @@
             class="cc"
             @click="goCounselor(item)"
           >
-            <image v-if="item.avatarUrl" class="cc-avatar" :src="item.avatarUrl" mode="aspectFill" />
+            <image
+              v-if="counselorAvatar(item.counselorId, item.avatarUrl)"
+              class="cc-avatar"
+              :src="counselorAvatar(item.counselorId, item.avatarUrl)"
+              mode="aspectFill"
+            />
             <view v-else class="cc-avatar fallback">{{ (item.realName || '咨')[0] }}</view>
             <view class="cc-main">
               <text class="cc-name">{{ item.realName }}</text>
@@ -92,6 +97,7 @@ import {
 } from '../../api/business';
 import { money } from '../../utils/format';
 import { track } from '../../utils/track';
+import { counselorAvatar } from '../../utils/counselor-avatar';
 
 const HOT_WORDS = ['情绪压力', '亲子教育', '婚姻情感', '睡眠改善', '焦虑', '失眠'];
 

@@ -67,6 +67,7 @@
 import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import { BRAND_LOGO } from '../../utils/brand-logo';
+import { safeDecodeParam } from '../../utils/param-decode';
 
 const CW = 600;
 const CH = 900;
@@ -101,11 +102,14 @@ function back() {
 
 onLoad((options) => {
   quizId.value = options?.quizId || '';
-  name.value = options?.name ? decodeURIComponent(options.name) : '心理测评';
-  kind.value = options?.kind ? decodeURIComponent(options.kind) : '';
-  label.value = options?.label ? decodeURIComponent(options.label) : '';
-  tagline.value = options?.tagline ? decodeURIComponent(options.tagline) : '';
-  level.value = options?.level ? decodeURIComponent(options.level) : '';
+  // v0.7.19：用容错解码替代裸 decodeURIComponent。
+  // 平台可能已自动解码一次，裸解会在文案含 % 时抛 URIError 中断整段赋值，
+  // 导致结论/标签显示成 %E4%BD%A0 编码串或整页数据丢失。
+  name.value = options?.name ? safeDecodeParam(options.name) : '心理测评';
+  kind.value = options?.kind ? safeDecodeParam(options.kind) : '';
+  label.value = options?.label ? safeDecodeParam(options.label) : '';
+  tagline.value = options?.tagline ? safeDecodeParam(options.tagline) : '';
+  level.value = options?.level ? safeDecodeParam(options.level) : '';
   total.value = options?.total || '';
   totalMax.value = options?.totalMax || '';
   const p = Number(options?.percent);

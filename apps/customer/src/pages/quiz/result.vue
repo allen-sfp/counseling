@@ -162,6 +162,7 @@ import { onLoad } from '@dcloudio/uni-app';
 import { quizApi, type FunTypeReading, type ScoreResult, type ReportDetail } from '../../api/quiz';
 import { goHome } from '../../utils/quiz-nav';
 import { BRAND_LOGO } from '../../utils/brand-logo';
+import { safeDecodeParam } from '../../utils/param-decode';
 
 const reportId = ref('');
 const quizId = ref('');
@@ -235,16 +236,20 @@ function goPoster() {
 }
 
 function retest() {
-  uni.navigateTo({
-    url: `/pages/quiz/play?quizId=${encodeURIComponent(quizId.value)}&name=${encodeURIComponent(name.value)}&kind=${kind.value}`,
+  // v0.7.20：redirectTo 而非 navigateTo，避免旧结果页残留在栈中（连点返回会出现重复结果页）。
+  // name 仍传给 play.vue 作首帧占位的容错解码兜底，权威名字由 start 接口返回覆盖。
+  uni.redirectTo({
+    url: `/pages/quiz/play?quizId=${encodeURIComponent(quizId.value)}&name=${encodeURIComponent(name.value)}&kind=${encodeURIComponent(kind.value)}`,
   });
 }
 
 onLoad(async (options) => {
-  quizId.value = options?.quizId || '';
-  name.value = options?.name || '测评结果';
-  kind.value = options?.kind || '';
-  reportId.value = options?.reportId || '';
+  // v0.7.19：上游传入的 name/kind/quizId 经过 encodeURIComponent，
+  // 平台已自动解码一次；这里用容错解码兜底，避免编码串残留或含 % 时解码抛错
+  quizId.value = safeDecodeParam(options?.quizId);
+  name.value = safeDecodeParam(options?.name) || '测评结果';
+  kind.value = safeDecodeParam(options?.kind);
+  reportId.value = safeDecodeParam(options?.reportId);
   // 兼容旧的深链/历史链接（曾把整个 score 序列化在 score 参数里）
   if (options?.score) {
     try { score.value = JSON.parse(options.score) as ScoreResult; } catch { /* ignore */ }

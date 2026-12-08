@@ -152,6 +152,8 @@ export interface ResumeResult {
   sessionId: string;
   quizId: string;
   kind: QuizKind;
+  /** v0.7.20：干净测评名，用于覆盖 URL 编码串标题 */
+  name: string;
   status: string;
   currentNo: number;
   answers: Record<string, { option: string; durationMs?: number }>;
