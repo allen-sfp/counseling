@@ -7,6 +7,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule, CONFIG_SOURCE } from './app.module';
 import { configureHttpApp } from './bootstrap/configure-http-app';
 import { preflightDeploymentEnv } from './bootstrap/preflight';
+import { ensureDatabaseExists } from './bootstrap/ensure-database';
 import { AppLogger, createPinoLogger } from './common/logger/app-logger';
 
 /** 是否运行在容器内（Docker 会创建 /.dockerenv） */
@@ -48,6 +49,10 @@ async function bootstrap(): Promise<void> {
   // 必须在 NestFactory.create 之前：这里会拦截容器内使用回环地址的数据库配置，
   // 并在未配置 Redis 时把 REDIS_ENABLED 改写为 false（配置模块随后读取该变量）。
   preflightDeploymentEnv();
+
+  // 首次部署（DB_AUTO_MIGRATE=true）时先确保业务库存在：云托管开通 MySQL 只建实例不建库，
+  // 库不存在时 TypeORM 会报 Unknown database 并反复重启。建库幂等，建完才进入迁移建表。
+  await ensureDatabaseExists();
 
   const env = process.env.NODE_ENV ?? 'development';
   const port = resolvePort();
@@ -106,7 +111,12 @@ bootstrap().catch((error: unknown) => {
   console.error(
     '[bootstrap] 排查顺序：① 云托管「服务端口」是否填 80；② DB_HOST/DB_PORT 是否为云托管内网可访问的地址' +
       '（本地 docker-compose 的 127.0.0.1:13306 在容器里必然连不上）；③ DB 账号是否允许该来源访问；' +
-      '④ REDIS_ENABLED=false 可先排除缓存依赖。',
+      '④ REDIS_ENABLED=false 可先排除缓存依赖；⑤ 首次部署 DB_AUTO_MIGRATE=true 时迁移是否失败。',
   );
-  process.exitCode = 1;
+  console.error('[bootstrap] 进程立即退出（平台会重启容器）。以上 console.error 之后的日志即为根因，请优先看第一段。');
+
+  // 必须显式退出：只设 process.exitCode 时，若 Redis 重连/定时器等句柄仍在，
+  // Node 进程会「活着但不监听 80」，平台探针持续 refused → Back-off restarting failed container。
+  // 延时 150ms 让日志刷新到云托管的日志采集管道后再退出。
+  setTimeout(() => process.exit(1), 150);
 });

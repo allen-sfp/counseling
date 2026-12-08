@@ -127,3 +127,17 @@ Error: InvalidParameter, 代码仓库中没有找到Dockerfile，请补充后重
 
 
 
+{
+  "DB_HOST": "10.37.101.115",
+  "DB_PORT": "3306",
+  "DB_USERNAME": "root",
+  "DB_PASSWORD": "AGvu8Erf",
+  "DB_DATABASE": "seeksoul",
+  "DB_AUTO_MIGRATE": "true",
+  "REDIS_ENABLED": "false",
+  "TZ": "Asia/Shanghai",
+  "JWT_ACCESS_SECRET": "dev_access_secret_change_me",
+  "JWT_REFRESH_SECRET": "dev_refresh_secret_change_me",
+  "DATA_ENCRYPTION_KEY": "dev-32-bytes-encryption-key-0001",
+  "DATA_HASH_SECRET": "dev_hash_secret_change_me"
+}  

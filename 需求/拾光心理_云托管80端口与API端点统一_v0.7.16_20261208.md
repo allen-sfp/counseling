@@ -206,7 +206,34 @@ WARN [RedisCacheStore] Redis 连接异常：connect ECONNREFUSED 127.0.0.1:6379
 - 模拟生产（`NODE_ENV=production DB_HOST=10.37.101.115`）：`configSource=cloud-env db=10.37.101.115:3306/seeksoul`，**证实未读取本地文件**；
 - `pnpm migration:show` 正常从 `.env.local` 读取连接信息并列出 13 条迁移。
 
-## 八、仍需处理
+## 八、补充：环境变量填写位置（用户反馈"不知道在哪里填"）
+
+经查微信云托管官方文档，环境变量是**按「环境 + 服务」两级隔离**的，且**在创建版本时锁定进版本**，运行中的旧版本不会读取新配置。手把手路径（已同步写入 README 6.4）：
+
+1. 控制台 https://cloud.weixin.qq.com/cloudrun → 微信扫码；
+2. 顶部选**环境**（多环境时必须在部署服务的那个环境里操作）；
+3. 左侧「服务」→ 点开服务名 → 服务详情；
+4.「服务设置」（或「服务配置」）→「环境变量」（部分版本在「基础信息」内）→ 新增/批量导入；
+5. 保存后**必须重新部署新版本**才生效；
+6. 内网地址取自控制台「MySQL」→ 实例 →「网络信息」，只填 IP 到 `DB_HOST`，端口单独填 `DB_PORT=3306`。
+
+**关键认知**：在 MySQL 实例页看地址/改账号，不会自动写入服务的环境变量——那个页面只做展示。本次用户声称"没填过"，正好吻合容器读到默认 `127.0.0.1` 的现象，属配置缺失而非代码问题。
+
+## 九、补充：Back-off restarting failed container（同日）
+
+报错 `Back-off restarting failed container` + 80 探针 refused = **容器进程反复崩溃重启**，与「配置没注入」不同类：本轮自检已通过（否则会打印 `数据库地址不可用`），崩在启动后段。
+
+修复的真实问题：`main.ts` 启动失败时原本只设 `process.exitCode = 1`，若 Redis 重连/定时器等句柄仍在，Node 进程会「活着但不监听 80」→ 探针持续 refused → 平台判不健康反复重启。改为 `setTimeout(() => process.exit(1), 150)`（延时让日志刷入采集管道）后立即退出。
+
+**仍崩溃时按容器日志第一段 `[bootstrap]` 之后的报错定位**：① DB 账号/密码错或主机未放行（Access denied）→ 账号主机填 `%`；② 库不存在（Unknown database）→ MySQL 控制台建 `seeksoul`；③ `DB_AUTO_MIGRATE=true` 但账号无建表权限/迁移脚本失败 → 看 TypeORM migration 报错；④ Joi 校验失败（如 `DATA_ENCRYPTION_KEY` 非 32 位、`JWT_*` 短于 16 位）→ 改密钥长度；⑤ 容器内存规格过小被 OOM kill → 升规格到 512MB。平台探针失败信息本身不含根因，**必须看服务日志页**（云托管控制台 → 服务 → 日志）。
+
+## 十、补充：Unknown database 'seeksoul'（同日）
+
+日志 `[bootstrap] env=production ... db=10.37.101.115:3306/seeksoul migrate=on` 之后报 `Error: Unknown database 'seeksoul'` → 配置已全部正确，**只缺业务库本身**：微信云托管开通 MySQL 只创建实例，不会自动建 `seeksoul` 库。
+
+修复：`server/src/bootstrap/ensure-database.ts` —— 仅当 `DB_AUTO_MIGRATE=true` 时，在 Nest 启动前用 mysql2 **不指定 database** 连到服务器，幂等执行 `CREATE DATABASE IF NOT EXISTS seeksoul CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`，成功后再进入 TypeORM 迁移建表。库名做白名单校验；失败时打印账号/主机/库名及「控制台 MySQL → 数据库管理 → 新建数据库」的兜底路径。默认开关关闭，不要求生产账号长期具备全局 CREATE DATABASE 权限。本地实测：已存在的库重复执行不报错；开关关闭时不尝试连库；`tsc` 编译通过。
+
+## 十一、仍需处理
 
 1. `cloudHost` 目前为空，部署拿到公网域名后**必须填写并重新构建**，否则体验版/正式版会回退到 `127.0.0.1:3100`（真机必然连不上）。
 2. 两个 Web 后台（`admin-web`/`counselor-web`）若要独立部署，需另配生产 API 地址与 Nginx 反代，本次未涉及。
