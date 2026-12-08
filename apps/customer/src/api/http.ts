@@ -148,7 +148,11 @@ async function send<T>(options: RequestOptions): Promise<RawResult<T>> {
   if (useCloudContainer()) {
     return callContainer<T>(options.url, options.method ?? 'GET', options.data, header)
       .then((res) => resolve({ statusCode: res.statusCode, body: res.body as ApiEnvelope<T> | null }))
-      .catch(() => reject(new ApiError(50000, '网络异常，请稍后重试')));
+      .catch((error: unknown) => {
+        const detail = error instanceof Error ? error.message : String(error);
+        console.error('[http] 内网请求失败', { url: options.url, detail });
+        reject(new ApiError(50000, '网络异常，请稍后重试'));
+      });
   }
 
   return new Promise((resolve, reject) => {

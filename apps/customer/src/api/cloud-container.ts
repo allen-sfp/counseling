@@ -61,18 +61,38 @@ export async function callContainer<T>(
 ): Promise<ContainerResponse<T>> {
   // #ifdef MP-WEIXIN
   initCloudContainer();
-  const res = await cloudApi().callContainer({
-    config: { env: API_ENDPOINT.cloudEnv },
+  const context = {
+    env: API_ENDPOINT.cloudEnv,
+    service: API_ENDPOINT.cloudService,
     path: `${CLOUD_API_PREFIX}${url}`,
-    method,
-    data,
-    header: {
-      'X-WX-SERVICE': API_ENDPOINT.cloudService,
-      'content-type': 'application/json',
-      ...(header ?? {}),
-    },
-    dataType: 'json',
-  });
+  };
+  let res: CloudContainerResult;
+  try {
+    res = await cloudApi().callContainer({
+      config: { env: API_ENDPOINT.cloudEnv },
+      path: `${CLOUD_API_PREFIX}${url}`,
+      method,
+      data,
+      header: {
+        'X-WX-SERVICE': API_ENDPOINT.cloudService,
+        'content-type': 'application/json',
+        ...(header ?? {}),
+      },
+      dataType: 'json',
+    });
+  } catch (error) {
+    // 真实失败原因（env/service 不存在、Cloud API 未启用、超时等）此前被上层吞掉，
+    // 这里显式打印，避免只能看到笼统的「网络异常」而无法定位。
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error('[callContainer] 调用失败', { ...context, detail });
+    throw error;
+  }
+  // 部分失败场景是 resolve 一个带 errMsg(:fail) 的对象而非 reject
+  const errMsg = res?.errMsg ?? '';
+  if (errMsg && /fail/i.test(errMsg)) {
+    console.error('[callContainer] 返回失败', { ...context, errMsg });
+    throw new Error(errMsg);
+  }
   return {
     statusCode: res.statusCode ?? 200,
     body: (res.data ?? null) as T | null,
