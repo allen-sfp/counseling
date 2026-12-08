@@ -264,12 +264,31 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 
 1. 代码推到 Git 仓库，云托管「新建服务 → 从代码仓库导入」，构建目录选**根目录**（必须能检测到根目录 `Dockerfile`；`docker-compose.yml` 不被识别）；
 2. **服务端口填 `80`**（与容器 `PORT` 一致，否则健康检查失败）；
-3. 健康检查路径 `/api/health`；
-4. 环境变量在控制台逐个配置（`DB_*`、`REDIS_*`、`JWT_*`、`AI_*`、`COMPLIANCE_MODE` 等），不要提交 `.env`；
+3. 健康检查路径建议填 `/api/health/live`（只验证端口在监听，不查数据库）；就绪/依赖状态看 `/api/health`；
+4. 环境变量在控制台逐个配置（见下表），不要提交 `.env`；
 5. 首次部署后执行 migration / seed：数据库托管版无法在容器内跑，需**本地连云数据库**执行 `pnpm db:migrate && pnpm db:seed`；
-6. 发布后确认 `https://<公网域名>/api/health` 返回 200，再把域名回填到 `CLOUD_API_HOST` 并重新构建小程序。
+6. 发布后确认 `https://<公网域名>/api/health` 返回 200，再把域名回填到 `api-endpoint.ts` 的 `cloudHost` 并重新构建小程序。
 
-本地开发仍是 3100：Windows 上 80 端口常被 Docker Desktop / IIS 占用，且绑定 80 需要管理员权限，因此本地端口与容器端口有意分离，由 `PORT` 环境变量决定。
+生产环境变量最小集：
+
+| 变量 | 说明 |
+| --- | --- |
+| `NODE_ENV=production` | 镜像已内置，控制台不要改成 development |
+| `PORT=80` | 镜像已内置，**若控制台写成 3100 会被强制纠正为 80 并告警** |
+| `DB_HOST` / `DB_PORT` / `DB_USERNAME` / `DB_PASSWORD` / `DB_DATABASE` | **必须是云托管内网可达的地址**；本地 `127.0.0.1:13306` 在容器里连不上 |
+| `REDIS_ENABLED` / `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` | 无 Redis 时先设 `REDIS_ENABLED=false` 排除依赖 |
+| `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` / `DATA_ENCRYPTION_KEY`（32 位）/ `DATA_HASH_SECRET` | 必换成随机长密钥 |
+| `WX_APP_ID` / `WX_APP_SECRET` / `WX_MOCK=false` | 正式小程序凭据 |
+| `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` | AI 陪伴，Key 只在服务端 |
+| `COMPLIANCE_MODE=personal｜business` | 主体能力开关 |
+
+**部署报 `Liveness probe failed: dial tcp <ip>:80: connect: connection refused`** 表示「80 端口上没有任何进程在监听」，只有三种原因，按顺序排查容器日志第一行：
+
+1. **端口不对**：控制台把 `PORT` 或 `NODE_ENV` 改错了（`NODE_ENV=development` + 无 `PORT` 会退回 3100）。现在容器内启动会打印 `[bootstrap] env=… port=… db=…`，port 不是 80 一眼可见；生产/容器环境已强制 80。
+2. **进程启动即崩溃**：最常见是**数据库连不上**（`DB_HOST` 仍指向本地、账号无权限、云数据库未放行内网）。日志会打印 `[bootstrap] 启动失败: connect ECONNREFUSED …` 加排查顺序提示。数据库连接已改为 3 次重试、8 秒超时，快速失败而不是长时间卡住。
+3. **镜像入口不对**：`pnpm deploy --prod /out` 后 `node dist/main.js` 找不到模块。日志会直接报 `Cannot find module '/app/dist/main.js'`。
+
+本地开发仍是 3100：Windows 上 80 端口常被 Docker Desktop / IIS 占用，且绑定 80 需要管理员权限，因此本地端口与容器端口有意分离——容器内（`/.dockerenv` 存在）或 `NODE_ENV=production` 时固定 80，可用 `ALLOW_NON_80_PORT=true` 例外放行。
 
 ---
 

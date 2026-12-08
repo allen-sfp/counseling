@@ -123,7 +123,10 @@ export const ENTITIES = [
         charset: 'utf8mb4',
         timezone: '+08:00',
         logging: config.get<boolean>('database.logging') ? ['query', 'error'] : ['error'],
-        extra: { connectionLimit: 10 },
+        // 云托管探针只等几十秒：数据库不可达时快速失败并打印原因，比长时间重试更有用
+        retryAttempts: 3,
+        retryDelay: 1000,
+        extra: { connectionLimit: 10, connectTimeout: 8000 },
       }),
     }),
   ],

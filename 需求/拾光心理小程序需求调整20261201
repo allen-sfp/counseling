@@ -121,5 +121,9 @@ Error: InvalidParameter, GetCloudBaseCodeRepoUrl failed, err={ "message": "Not F
 Error: InvalidParameter, 代码仓库中没有找到Dockerfile，请补充后重试. [Check Dockerfile error, please ensure you have Dockerfile in your project, other wise please contact us，err = describe git file failed with cRsp=&{ErrorCode:100003 ErrorMsg:{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"} RequestId:a9c69ead-302f-466c-bf13-7ff5b52756a6} ] (54c66875-a484-4384-bd73-11706eda7f31)
 
 
+用 本地上传：传完点新建 → 构建；再进部署发布 → 上线。不点就不动。
+用 Git 仓库 + 流水线 + 自动部署：push 自动构建部署，符合 Webhook/CI 习惯。
+用 镜像拉取：推镜像到仓库 → 新建版本选镜像 → 部署发布。
+
 
 

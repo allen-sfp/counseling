@@ -98,7 +98,41 @@ function cloudHost(): string {
 - `pnpm --filter @seeksoul/server build` 通过；实测配置函数：production 无 PORT → 80，development 无 PORT → 3100，显式 PORT=8080 → 8080；
 - 全仓已无 `127.0.0.1:3100` 源码引用（`apps/admin-web`、`counselor-web` 的 vite 代理仍指向 3100，属本地开发服务器，不影响云托管）。
 
-## 六、仍需处理
+## 六、部署失败实战：probe 报 connection refused（同日追加）
+
+部署时平台报：
+
+```
+check_eks_virtual_service : process, 部署版本失败：
+Liveness probe failed: dial tcp 10.37.10.131:80: connect: connection refused
+Readiness probe failed: dial tcp 10.37.10.131:80: connect: connection refused
+```
+
+**判读**：`connection refused` 不是"健康检查返回 503"，而是"80 端口上没有任何进程在监听"。也就是容器进程根本没跑到 `app.listen()`。只有三种原因：
+
+| 原因 | 表现 | 定位方法 |
+| --- | --- | --- |
+| 端口不是 80 | 进程 listen 3100，探针连 80 拒绝 | 启动日志第一行 `[bootstrap] … port=…` |
+| 启动期崩了 | 最常见是 DB 不可达（`DB_HOST` 还是 127.0.0.1、账号无权限、云库未放行内网） | 日志 `[bootstrap] 启动失败: connect ECONNREFUSED …` |
+| 镜像入口不对 | `node dist/main.js` 找不到模块 | 日志 `Cannot find module '/app/dist/main.js'` |
+
+**本轮加固（server 端）**
+
+1. `main.ts` 启动前先打印 `env / port / db=host:port/dbname / redis=…`，让日志第一行就能定性；
+2. 新增 `resolvePort()`：检测到容器（`/.dockerenv`）或 `NODE_ENV=production` 时**强制 80**，若控制台把 `PORT` 写成 3100 会打告警并纠正；确需自定义端口可设 `ALLOW_NON_80_PORT=true`；
+3. 启动失败时除堆栈外，再打印四步排查提示（端口 / DB 地址 / DB 账号 / 关 Redis 排除）；实测 EADDRINUSE 与 DB 拒绝都能给出可执行线索；
+4. `DatabaseModule` 改为 `retryAttempts: 3`、`retryDelay: 1000`、`connectTimeout: 8000`，数据库不可达时快速失败，不再让探针长时间面对"没监听"；
+5. 新增 `GET /api/health/live`：只返回进程存活，不查数据库/缓存，供平台存活探针使用；`/api/health` 仍保留依赖就绪语义（DBS/Redis 不可用返回 503）。避免数据库抖动导致平台反复重启容器。
+
+**实测**
+
+- `NODE_ENV=production PORT=3100` → 告警 + `port=80`；`NODE_ENV=production PORT=80` → `port=80`；`development` 无 PORT → `3100`；
+- 真实配置启动后 `/api/health/live` 与 `/api/health` 均 200（database/cache 均 up）；
+- 端口被占时日志输出 `[bootstrap] 启动失败: Error: listen EADDRINUSE …` + 排查顺序。
+
+**控制台自查清单**：服务端口填 80；`NODE_ENV=production`；`DB_HOST/DB_PORT` 改成云数据库内网地址；`REDIS_ENABLED=false` 先跑通；健康检查路径改 `/api/health/live`。
+
+## 七、仍需处理
 
 1. `cloudHost` 目前为空，部署拿到公网域名后**必须填写并重新构建**，否则体验版/正式版会回退到 `127.0.0.1:3100`（真机必然连不上）。
 2. 两个 Web 后台（`admin-web`/`counselor-web`）若要独立部署，需另配生产 API 地址与 Nginx 反代，本次未涉及。
