@@ -266,8 +266,10 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 2. **服务端口填 `80`**（与容器 `PORT` 一致，否则健康检查失败）；
 3. 健康检查路径建议填 `/api/health/live`（只验证端口在监听，不查数据库）；就绪/依赖状态看 `/api/health`；
 4. 环境变量在控制台逐个配置（见下表），不要提交 `.env`；
-5. 首次部署后执行 migration / seed：数据库托管版无法在容器内跑，需**本地连云数据库**执行 `pnpm db:migrate && pnpm db:seed`；
-6. 发布后确认 `https://<公网域名>/api/health` 返回 200，再把域名回填到 `api-endpoint.ts` 的 `cloudHost` 并重新构建小程序。
+5. **先准备云数据库**：在微信云托管控制台「数据库」页新建 MySQL（或使用已有腾讯云 MySQL），记录**内网地址、端口、账号、密码、库名**；本地 `docker-compose` 起的 MySQL 只供本机开发，云端容器连不到；
+6. **首次部署设置 `DB_AUTO_MIGRATE=true`**，启动时自动执行 pending 迁移建表（云数据库通常只允许内网访问，本地跑不了 `pnpm db:migrate`）；建表日志正常且探针通过后，可把该变量改回 `false`；种子数据仍需单独导入；
+7. 发布后确认 `https://<公网域名>/api/health/live` 返回 200、`/api/health` 返回 200（依赖均 up），再把域名回填到 `api-endpoint.ts` 的 `cloudHost` 并重新构建小程序；
+8. 首次初始化题库/管理员：云托管控制台进入实例终端（WebShell）执行 `node dist/database/seeds/run-seed.js`（幂等，量表与趣味题库都在这里）。**生产环境务必先覆盖 `SEED_ADMIN_PHONE` / `SEED_COUNSELOR_PHONE`，或导入后删除演示账号**。
 
 生产环境变量最小集：
 
@@ -275,8 +277,10 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 | --- | --- |
 | `NODE_ENV=production` | 镜像已内置，控制台不要改成 development |
 | `PORT=80` | 镜像已内置，**若控制台写成 3100 会被强制纠正为 80 并告警** |
-| `DB_HOST` / `DB_PORT` / `DB_USERNAME` / `DB_PASSWORD` / `DB_DATABASE` | **必须是云托管内网可达的地址**；本地 `127.0.0.1:13306` 在容器里连不上 |
-| `REDIS_ENABLED` / `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` | 无 Redis 时先设 `REDIS_ENABLED=false` 排除依赖 |
+| `DB_HOST` / `DB_PORT` / `DB_USERNAME` / `DB_PASSWORD` / `DB_DATABASE` | **必须是云托管内网可达的地址**；本地 `127.0.0.1:13306` 在容器里连不上。漏配或填回环地址会在启动自检阶段被拦截并打印配置清单。云托管 MySQL：控制台 → MySQL → 网络信息 → **内网地址**（别用外网地址），端口按其显示填写（通常 `3306`），数据库账号的「主机」填 `%` 允许云托管服务访问 |
+| `TZ=Asia/Shanghai` | 云托管容器默认 UTC，建议显式设置，避免业务时间戳比数据库时间（`+08:00`）晚 8 小时 |
+| `DB_AUTO_MIGRATE` | 首次部署设 `true`，容器启动阶段自动执行迁移建表；建完表建议置回 `false`（默认） |
+| `REDIS_ENABLED` / `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` | 无 Redis 时设 `REDIS_ENABLED=false`（进程内缓存）；**未配置 `REDIS_HOST` 时生产/容器环境会自动降级并告警** |
 | `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` / `DATA_ENCRYPTION_KEY`（32 位）/ `DATA_HASH_SECRET` | 必换成随机长密钥 |
 | `WX_APP_ID` / `WX_APP_SECRET` / `WX_MOCK=false` | 正式小程序凭据 |
 | `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` | AI 陪伴，Key 只在服务端 |
@@ -287,6 +291,8 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 1. **端口不对**：控制台把 `PORT` 或 `NODE_ENV` 改错了（`NODE_ENV=development` + 无 `PORT` 会退回 3100）。现在容器内启动会打印 `[bootstrap] env=… port=… db=…`，port 不是 80 一眼可见；生产/容器环境已强制 80。
 2. **进程启动即崩溃**：最常见是**数据库连不上**（`DB_HOST` 仍指向本地、账号无权限、云数据库未放行内网）。日志会打印 `[bootstrap] 启动失败: connect ECONNREFUSED …` 加排查顺序提示。数据库连接已改为 3 次重试、8 秒超时，快速失败而不是长时间卡住。
 3. **镜像入口不对**：`pnpm deploy --prod /out` 后 `node dist/main.js` 找不到模块。日志会直接报 `Cannot find module '/app/dist/main.js'`。
+
+**若日志出现 `Unable to connect to the database … ECONNREFUSED 127.0.0.1:13306`**：这不是数据库密码错误，而是**根本不存在这个地址**——容器内的 `127.0.0.1` 是容器自身。两种情况：① 控制台完全没配 `DB_*`，服务使用了 `.env` 默认值；② 把本机 `docker-compose` 的地址照抄上去了。到云托管控制台「数据库」创建/打开 MySQL，把**内网地址 + 账号 + 密码 + 库名**填进服务环境变量，首次部署加 `DB_AUTO_MIGRATE=true`，再重新部署。代码侧的部署自检现在会在启动时直接指出这一点，不再等 TypeORM 反复重试。
 
 本地开发仍是 3100：Windows 上 80 端口常被 Docker Desktop / IIS 占用，且绑定 80 需要管理员权限，因此本地端口与容器端口有意分离——容器内（`/.dockerenv` 存在）或 `NODE_ENV=production` 时固定 80，可用 `ALLOW_NON_80_PORT=true` 例外放行。
 
@@ -324,8 +330,10 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 | 分组 | 变量 | 说明 |
 | --- | --- | --- |
 | 服务 | `NODE_ENV`、`PORT`、`API_PREFIX` | 默认 development / 3100（production 默认 80，云托管固定 80）/ api |
-| 数据库 | `DB_HOST`、`DB_PORT`、`DB_USERNAME`、`DB_PASSWORD`、`DB_DATABASE`、`DB_LOGGING` | 本地默认连接 127.0.0.1:13306 |
-| Redis | `REDIS_ENABLED`、`REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`REDIS_DB`、`REDIS_PREFIX` | 本地默认 6379；关闭后退化为进程内缓存，仅限调试 |
+| 数据库 | `DB_HOST`、`DB_PORT`、`DB_USERNAME`、`DB_PASSWORD`、`DB_DATABASE`、`DB_LOGGING` | 本地默认连接 127.0.0.1:13306；容器内禁止回环地址（`ALLOW_LOOPBACK_DB=true` 可例外放行） |
+| 数据库迁移 | `DB_AUTO_MIGRATE` | `true` 时启动阶段执行 pending 迁移（云托管内网库首次建表用），默认 false |
+| 时区 | `TZ=Asia/Shanghai` | 云托管容器默认 UTC，部署时建议显式设置 |
+| Redis | `REDIS_ENABLED`、`REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`REDIS_DB`、`REDIS_PREFIX` | 本地默认 6379；关闭后退化为进程内缓存；容器内地址不可达时自动关闭并告警 |
 | JWT | `JWT_ACCESS_SECRET`、`JWT_ACCESS_TTL`、`JWT_REFRESH_SECRET`、`JWT_REFRESH_TTL` | 生产必须替换为随机长密钥 |
 | 加密 | `DATA_ENCRYPTION_KEY`、`DATA_HASH_SECRET` | 加密 Key 必须 32 位；生产走密钥管理 |
 | 微信 | `WX_APP_ID`、`WX_APP_SECRET`、`WX_MOCK` | 本地 mock；生产配置真实凭据并关闭 mock |

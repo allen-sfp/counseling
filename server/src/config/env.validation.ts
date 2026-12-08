@@ -18,6 +18,10 @@ export const envValidationSchema = Joi.object({
   DB_PASSWORD: Joi.string().allow('').default('seeksoul_dev_root'),
   DB_DATABASE: Joi.string().default('seeksoul'),
   DB_LOGGING: Joi.boolean().default(false),
+  // 首次部署自动建表：true 时容器启动阶段执行 pending 迁移，跑完可置回 false
+  DB_AUTO_MIGRATE: Joi.boolean().default(false),
+  // 放行「容器内使用回环地址连接数据库」的例外开关（仅容器内自带 MySQL 等特殊情况）
+  ALLOW_LOOPBACK_DB: Joi.boolean().default(false),
 
   REDIS_ENABLED: Joi.boolean().default(true),
   REDIS_HOST: Joi.string().default('127.0.0.1'),

@@ -13,6 +13,8 @@ export interface AppConfiguration {
     password: string;
     database: string;
     logging: boolean;
+    /** 启动时自动执行 pending 迁移（云数据库仅内网可达，本地无法跑迁移时用） */
+    autoMigrate: boolean;
   };
   redis: {
     enabled: boolean;
@@ -87,6 +89,7 @@ export default (): AppConfiguration => ({
     password: process.env.DB_PASSWORD ?? 'seeksoul_dev_root',
     database: process.env.DB_DATABASE ?? 'seeksoul',
     logging: process.env.DB_LOGGING === 'true',
+    autoMigrate: process.env.DB_AUTO_MIGRATE === 'true',
   },
   redis: {
     enabled: process.env.REDIS_ENABLED !== 'false',

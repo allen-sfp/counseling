@@ -85,7 +85,7 @@ function cloudHost(): string {
 1. 代码推仓库 → 云托管「新建服务 → 从代码仓库导入」，构建目录选**根目录**（必须检测到根目录 `Dockerfile`，`docker-compose.yml` 不被识别）；
 2. **服务端口填 `80`**；健康检查 `/api/health`；
 3. 环境变量逐项配置（`DB_*`、`REDIS_*`、`JWT_*`、`AI_*`、`COMPLIANCE_MODE`、`CONTACT_QR_ENABLED`），不要提交 `.env`；
-4. 首次部署后**本地连云数据库**跑 `pnpm db:migrate && pnpm db:seed`（容器内不跑迁移）；
+4. 在云托管控制台开通 MySQL，从「MySQL → 网络信息 → **内网地址**」取地址（不是外网地址，端口按其显示填，通常 3306 而非本地 13306；数据库账号的「主机」填 `%` 放行云托管服务），把内网地址/账号/密码/库名填进服务环境变量，另加 `TZ=Asia/Shanghai`；首次部署设 `DB_AUTO_MIGRATE=true` 自动建表，之后置回 false；题库种子在实例终端执行 `node dist/database/seeds/run-seed.js`（幂等）；
 5. 访问 `https://<公网域名>/api/health` 返回 200；
 6. 把该域名回填到 `api-endpoint.ts` 的 `cloudHost` → `pnpm build:mp-weixin` → 上传体验版；
 7. 微信公众平台「开发管理 → 服务器域名」把域名加入 request 合法域名。
@@ -131,6 +131,30 @@ Readiness probe failed: dial tcp 10.37.10.131:80: connect: connection refused
 - 端口被占时日志输出 `[bootstrap] 启动失败: Error: listen EADDRINUSE …` + 排查顺序。
 
 **控制台自查清单**：服务端口填 80；`NODE_ENV=production`；`DB_HOST/DB_PORT` 改成云数据库内网地址；`REDIS_ENABLED=false` 先跑通；健康检查路径改 `/api/health/live`。
+
+### 实战 2：日志出现 `ECONNREFUSED 127.0.0.1:13306` / `127.0.0.1:6379`（同日再追加）
+
+实际日志：
+
+```
+ERROR [TypeOrmModule] Unable to connect to the database. Retrying (1)...
+Error: connect ECONNREFUSED 127.0.0.1:13306
+WARN [RedisCacheStore] Redis 连接异常：connect ECONNREFUSED 127.0.0.1:6379
+```
+
+**根因**：控制台没有配置 `DB_*` / `REDIS_*`，服务使用了 `.env` 里的开发默认值。容器内的 `127.0.0.1` 指向容器自身，上面没有 MySQL 也没有 Redis——不是密码错，是地址根本不存在。这也正是上一轮 "80 refused" 的真正原因：TypeORM 反复重连后进程退出，一直没执行到 `app.listen()`。
+
+**本轮加固**
+
+1. 新增 `server/src/bootstrap/preflight.ts`，在 `NestFactory.create()` **之前**执行：
+   - 容器/生产环境若 `DB_HOST` 未配置或是回环地址（`127.0.0.1` / `localhost` / `::1` / `0.0.0.0`），直接抛错，错误信息含「为什么连不上 + 去哪里取地址 + 首次部署要开 `DB_AUTO_MIGRATE=true`」；本地 `NODE_ENV=development` 完全不校验，不误伤 docker-compose；
+   - Redis 地址是回环或未配置时，自动把 `REDIS_ENABLED` 改写为 `false` 并告警（内存缓存兜底），不再刷屏重连、也不阻塞启动；单实例部署可直接保持关闭。
+   - 例外开关 `ALLOW_LOOPBACK_DB=true`（容器内自带 MySQL 的情况）。
+2. 新增 `DB_AUTO_MIGRATE`：为 true 时 `migrationsRun=true`，容器启动阶段执行 pending 迁移。云数据库通常只允许内网访问，本地跑不了 `migration:run`，这是首次建表的可行路径；建完表建议置回 false。
+3. 启动日志加 `migrate=on|off` 与 `redis=off(内存缓存)`，一眼可见是否走了降级。
+4. `README.md` 6.4 部署流程改为「先创建云数据库 → 首次开自动迁移 → 实例终端跑 seed」，并补上 `ECONNREFUSED 127.0.0.1:13306` 的专条说明。
+
+**实测**：production 无 DB_HOST → 启动阶段被拦截并打印中文配置清单；production 有云库地址但无 Redis 主机 → 自动 `REDIS_ENABLED=false`；development 用 127.0.0.1 → 放行；`ALLOW_LOOPBACK_DB=true` → 放行；`nest build` 通过。
 
 ## 七、仍需处理
 

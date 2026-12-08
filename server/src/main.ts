@@ -6,6 +6,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { configureHttpApp } from './bootstrap/configure-http-app';
+import { preflightDeploymentEnv } from './bootstrap/preflight';
 import { AppLogger, createPinoLogger } from './common/logger/app-logger';
 
 /** 是否运行在容器内（Docker 会创建 /.dockerenv） */
@@ -44,6 +45,10 @@ function resolvePort(): number {
 }
 
 async function bootstrap(): Promise<void> {
+  // 必须在 NestFactory.create 之前：这里会拦截容器内使用回环地址的数据库配置，
+  // 并在未配置 Redis 时把 REDIS_ENABLED 改写为 false（配置模块随后读取该变量）。
+  preflightDeploymentEnv();
+
   const env = process.env.NODE_ENV ?? 'development';
   const port = resolvePort();
 
@@ -53,9 +58,10 @@ async function bootstrap(): Promise<void> {
   console.info(
     `[bootstrap] env=${env} port=${port} ` +
       `db=${process.env.DB_HOST ?? '127.0.0.1'}:${process.env.DB_PORT ?? '13306'}/${process.env.DB_DATABASE ?? 'seeksoul'} ` +
+      `migrate=${process.env.DB_AUTO_MIGRATE === 'true' ? 'on' : 'off'} ` +
       `redis=${
         process.env.REDIS_ENABLED === 'false'
-          ? 'off'
+          ? 'off(内存缓存)'
           : `${process.env.REDIS_HOST ?? '127.0.0.1'}:${process.env.REDIS_PORT ?? '6379'}`
       }`,
   );

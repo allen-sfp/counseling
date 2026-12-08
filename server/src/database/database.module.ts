@@ -119,7 +119,9 @@ export const ENTITIES = [
         entities: ENTITIES,
         migrations: [`${__dirname}/migrations/*{.ts,.js}`],
         synchronize: false,
-        migrationsRun: false,
+        // 默认不自动迁移；DB_AUTO_MIGRATE=true 时在容器启动阶段执行 pending 迁移
+        // （云托管数据库仅内网可达，本地跑不了 migration:run，首次部署靠这个建表）
+        migrationsRun: config.get<boolean>('database.autoMigrate') ?? false,
         charset: 'utf8mb4',
         timezone: '+08:00',
         logging: config.get<boolean>('database.logging') ? ['query', 'error'] : ['error'],
