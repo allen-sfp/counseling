@@ -38,16 +38,30 @@
 </template>
 
 <script setup lang="ts">
+import { reactive } from 'vue';
 import { go, goHome } from '@/utils/quiz-nav';
 import { useQuizPlay } from '@/utils/use-quiz-play';
-import { quizImgUrl } from '@/utils/quiz-image';
+import { quizImgSrc } from '@/utils/quiz-image';
 
 const {
   loading, current, currentNo, total, name, selected, progress, error,
   pick, prev, label,
 } = useQuizPlay();
 
+/** v0.7.18：体验版走内网 base64，异步解析后回填，模板 src 随响应式自动更新 */
+const imgSrcCache = reactive<Record<string, string>>({});
+const pendingImgs = new Set<string>();
+
 function imgUrl(path?: string): string {
-  return quizImgUrl(path);
+  if (!path) return '';
+  const hit = imgSrcCache[path];
+  if (hit) return hit;
+  if (!pendingImgs.has(path)) {
+    pendingImgs.add(path);
+    void quizImgSrc(path)
+      .then((src) => { imgSrcCache[path] = src; })
+      .catch(() => { pendingImgs.delete(path); });
+  }
+  return '';
 }
 </script>

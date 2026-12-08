@@ -5,8 +5,11 @@ import { onLaunch, onShow } from '@dcloudio/uni-app';
 import { refreshMessageBadge } from './utils/badge';
 import { warmupLogin } from './utils/quiz-auth';
 import { loadCompliance } from './utils/compliance';
+import { initCloudContainer } from './api/cloud-container';
 
 onLaunch(() => {
+  // v0.7.18：初始化微信云托管内网通道（仅小程序端生效，H5 为空操作）
+  initCloudContainer();
   // 启动即预热 mock 登录（WX_MOCK=true，无需真实授权码），确保测评 API 有 token
   warmupLogin();
   // v0.7.6：拉取主体合规模式能力开关（个人主体隐藏预约/付费/入驻）

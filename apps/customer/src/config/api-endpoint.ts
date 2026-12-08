@@ -28,6 +28,15 @@ export const API_ENDPOINT = {
   /** 本地联调后端（server/.env.local 的 PORT） */
   devHost: '127.0.0.1',
   devPort: 3100,
+
+  /**
+   * 微信云托管环境 ID + 服务名（v0.7.18 内网通道）。
+   * 小程序体验版/正式版用 wx.cloud.callContainer 走微信内网，
+   * 不消耗公网流量、无需配置服务器域名、天然免疫 DDoS。
+   * 这两个值对应云托管控制台「环境 ID」和服务详情页「服务名称」。
+   */
+  cloudEnv: 'prod-d5gjcma9sd74f73fb',
+  cloudService: 'seeksoul-016',
 };
 
 /** HTTP 直连（内网联调 / 未上 HTTPS 的临时入口），端口恒为 80 */
@@ -38,7 +47,7 @@ export function httpApiBase(host: string): string {
 type EnvVersion = 'develop' | 'trial' | 'release';
 
 /** 小程序运行版本：开发者工具 develop、体验版 trial、正式版 release */
-function envVersion(): EnvVersion {
+export function envVersion(): EnvVersion {
   try {
     const info = (uni as unknown as {
       getAccountInfoSync?: () => { miniProgram?: { envVersion?: EnvVersion } };
@@ -92,3 +101,20 @@ export function resolveApiBase(): string {
   return '/api';
   // #endif
 }
+
+/**
+ * 是否走微信云托管内网通道（callContainer）。
+ * 仅微信小程序体验版/正式版启用；开发者工具保留本地直连便于调试。
+ * 与 resolveApiBase 的分流条件严格一致，避免「地址解析走云端、请求走本地」的错配。
+ */
+export function useCloudContainer(): boolean {
+  // #ifdef MP-WEIXIN
+  return envVersion() !== 'develop';
+  // #endif
+  // #ifndef MP-WEIXIN
+  return false;
+  // #endif
+}
+
+/** callContainer 的接口路径前缀（对应 uni.request 基地址里的 /api） */
+export const CLOUD_API_PREFIX = '/api';

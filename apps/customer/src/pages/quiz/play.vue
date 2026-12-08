@@ -63,10 +63,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { onLoad, onUnload } from '@dcloudio/uni-app';
 import { quizApi, type PublicQuestion } from '../../api/quiz';
 import { goHome } from '../../utils/quiz-nav';
+import { quizImgSrc } from '../../utils/quiz-image';
 
 const quizId = ref('');
 const quizName = ref('测评中');
@@ -111,13 +112,21 @@ const imageOptions = computed(() => {
   );
 });
 
+/** v0.7.18：体验版走内网 base64，异步解析后回填，模板 src 随响应式自动更新 */
+const imgSrcCache = reactive<Record<string, string>>({});
+const pendingImgs = new Set<string>();
+
 function imgUrl(path?: string): string {
   if (!path) return '';
-  if (/^https?:\/\//.test(path)) return path;
-  // seed 路径形如「图片测评题库/01_图形序列/SEQ-001_stem.png」，
-  // 后端把 quiz_images 挂到 /api/static/quiz-images/，故去掉首层中文前缀并对分段编码。
-  const rel = path.replace(/^图片测评题库\//, '').split('/').map(encodeURIComponent).join('/');
-  return `/api/static/quiz-images/${rel}`;
+  const hit = imgSrcCache[path];
+  if (hit) return hit;
+  if (!pendingImgs.has(path)) {
+    pendingImgs.add(path);
+    void quizImgSrc(path)
+      .then((src) => { imgSrcCache[path] = src; })
+      .catch(() => { pendingImgs.delete(path); });
+  }
+  return '';
 }
 
 function choose(value: string): void {

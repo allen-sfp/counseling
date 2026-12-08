@@ -1,4 +1,15 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { existsSync, readFileSync } from 'fs';
+import { extname, join, sep } from 'path';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -71,6 +82,30 @@ export class QuizCatalogController {
   @ApiOperation({ summary: '分类页 v0.6：趣味8分类 + 专业5人群' })
   catalog() {
     return this.quiz.catalog();
+  }
+
+  /**
+   * 图片题资源内网通道（v0.7.18）。
+   * 小程序体验版/正式版走 wx.cloud.callContainer，image 组件无法直接加载内网响应，
+   * 故由此接口返回 base64，前端拼 data URI 显示。
+   * 路径相对 seeds/data/quiz_images，严格拒绝越权字符。
+   */
+  @Public()
+  @Get('quiz-image')
+  @ApiOperation({ summary: '图片题资源 base64（callContainer 内网通道专用）' })
+  quizImage(@Query('path') path: string): { mime: string; data: string } {
+    if (!path || path.includes('..') || path.includes('\0') || path.startsWith('/')) {
+      throw new BadRequestException('invalid image path');
+    }
+    const root = join(process.cwd(), 'src/database/seeds/data/quiz_images');
+    const file = join(root, path);
+    if (!file.startsWith(root + sep) || !existsSync(file)) {
+      throw new NotFoundException('image not found');
+    }
+    const ext = extname(file).toLowerCase();
+    const mime =
+      ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+    return { mime, data: readFileSync(file).toString('base64') };
   }
 }
 

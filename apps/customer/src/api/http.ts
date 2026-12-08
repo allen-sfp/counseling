@@ -1,9 +1,12 @@
-import { resolveApiBase } from '../config/api-endpoint';
+import { resolveApiBase, useCloudContainer } from '../config/api-endpoint';
+import { callContainer } from './cloud-container';
 
 /**
- * C 端请求层（uni.request）：统一响应解包、业务码判定、401 单次刷新重放。
- * 基地址统一由 config/api-endpoint.ts 解析：
- * H5 走 vite 代理 /api；小程序开发版走本地 3100，体验版/正式版走云托管 80。
+ * C 端请求层：统一响应解包、业务码判定、401 单次刷新重放。
+ * 传输层按环境分流（v0.7.18）：
+ *   · H5 走 vite 代理 /api
+ *   · 小程序开发版走本地 3100（uni.request）
+ *   · 小程序体验版/正式版走微信云托管内网（callContainer），无需服务器域名
  */
 export interface ApiEnvelope<T> {
   code: number;
@@ -139,6 +142,13 @@ async function send<T>(options: RequestOptions): Promise<RawResult<T>> {
   const header: Record<string, string> = {};
   if (needAuth && tokens) {
     header.Authorization = `Bearer ${tokens.accessToken}`;
+  }
+
+  // v0.7.18：体验版/正式版走微信内网，不配服务器域名、不走公网
+  if (useCloudContainer()) {
+    return callContainer<T>(options.url, options.method ?? 'GET', options.data, header)
+      .then((res) => resolve({ statusCode: res.statusCode, body: res.body as ApiEnvelope<T> | null }))
+      .catch(() => reject(new ApiError(50000, '网络异常，请稍后重试')));
   }
 
   return new Promise((resolve, reject) => {
