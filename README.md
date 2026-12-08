@@ -248,12 +248,12 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 | 运行版本 | `envVersion` | 实际请求地址 |
 | --- | --- | --- |
 | 开发者工具 | `develop` | `http://127.0.0.1:3100/api`（本地后端） |
-| 真机调试 | `develop` | 同上，需把 `DEV_API_HOST` 改成电脑局域网 IP，手机与电脑同一网络 |
-| 体验版 / 正式版 | `trial` / `release` | `https://<CLOUD_API_HOST>/api`（微信云托管） |
+| 真机调试 | `develop` | 同上，需把 `API_ENDPOINT.devHost` 改成电脑局域网 IP，手机与电脑同一网络 |
+| 体验版 / 正式版 | `trial` / `release` | `https://<API_ENDPOINT.cloudHost>/api`（微信云托管） |
 
 部署后只需两步：
 
-1. 把云托管控制台的**公网域名**（不带 `https://`、不带端口）填到 `CLOUD_API_HOST`；
+1. 把云托管控制台的**公网域名**（不带 `https://`、不带端口）填到 `API_ENDPOINT.cloudHost`；
 2. 在微信公众平台「开发管理 → 服务器域名」把该域名加入 **request 合法域名**。
 
 > **为什么正式地址不写端口**：微信云托管要求容器监听 **80**，平台对外用 HTTPS **443** 反向代理到容器 80。所以客户端写 `https://域名/api` 即可；若手动写成 `https://域名:80/api`，握手会失败。只有 HTTP 直连（内网联调）才用 `httpApiBase('192.168.x.x')`，它会自动补 `:80`。
@@ -589,6 +589,7 @@ H5 产物位于 `apps/customer/dist/build/h5`，小程序产物位于 `apps/cust
 | [`拾光心理测试小程序_技术方案_v1.0.md`](需求/拾光心理测试小程序_技术方案_v1.0.md) | C 端表结构、支付、埋点与改造方案 |
 | [`拾光心理测试小程序_测试方案_v1.0.md`](需求/拾光心理测试小程序_测试方案_v1.0.md) | 测试策略与用例 |
 | [`拾光心理测试小程序_部署方案_v1.0.md`](需求/拾光心理测试小程序_部署方案_v1.0.md) | Mock 演示 / 生产部署与生产化清单 |
+| [`拾光心理_云托管上线清单_v0.7.17_20261208.md`](需求/拾光心理_云托管上线清单_v0.7.17_20261208.md) | **现行**：云托管初始化后到小程序体验版的可勾选上线清单 |
 
 ### v0.6 ～ v0.7.10 实现说明
 
@@ -614,7 +615,7 @@ H5 产物位于 `apps/customer/dist/build/h5`，小程序产物位于 `apps/cust
 
 - [ ] 接入真实微信支付 v3（验签、回调、退款、对账），移除 mock 支付
 - [ ] 配置正式小程序 AppID、HTTPS 备案域名与微信合法域名
-- [ ] 云托管服务端口设为 `80`，并把公网域名回填到 `apps/customer/src/config/api-endpoint.ts` 的 `CLOUD_API_HOST`（唯一地址配置点，勿再改 `http.ts`）
+- [ ] 云托管服务端口设为 `80`、开启「允许公网访问」，并把公网域名回填到 `apps/customer/src/config/api-endpoint.ts` 的 `API_ENDPOINT.cloudHost`（唯一地址配置点，勿再改 `http.ts`）；同时在微信公众平台把该域名加入 request 合法域名
 - [ ] 替换全部 JWT、加密、数据库、Redis、微信、AI 密钥，关闭所有 mock 与验证码暴露
 - [ ] 图片资源迁移 OSS / CDN
 - [ ] 配置数据库备份、binlog、慢查询/内存告警、集中日志与审计
