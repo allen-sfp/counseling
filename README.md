@@ -271,7 +271,35 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 5. **先准备云数据库**：在微信云托管控制台「数据库」页新建 MySQL（或使用已有腾讯云 MySQL），记录**内网地址、端口、账号、密码、库名**；本地 `docker-compose` 起的 MySQL 只供本机开发，云端容器连不到；
 6. **首次部署设置 `DB_AUTO_MIGRATE=true`**，启动时自动执行 pending 迁移建表（云数据库通常只允许内网访问，本地跑不了 `pnpm db:migrate`）；建表日志正常且探针通过后，可把该变量改回 `false`；种子数据仍需单独导入；
 7. 发布后确认 `https://<公网域名>/api/health/live` 返回 200、`/api/health` 返回 200（依赖均 up），再把域名回填到 `api-endpoint.ts` 的 `cloudHost` 并重新构建小程序；
-8. 首次初始化题库/管理员：云托管控制台进入实例终端（WebShell）执行 `node dist/database/seeds/run-seed.js`（幂等，量表与趣味题库都在这里）。**生产环境务必先覆盖 `SEED_ADMIN_PHONE` / `SEED_COUNSELOR_PHONE`，或导入后删除演示账号**。
+8. 首次初始化题库/管理员：云托管控制台进入实例终端（WebShell）执行 `node dist/database/seeds/run-seed.js`（幂等，量表与趣味题库都在这里）。**生产环境务必先覆盖 `SEED_ADMIN_PHONE` / `SEED_COUNSELOR_PHONE`，或导入后删除演示账号**。详细步骤见下方专节。
+
+#### 云端怎么执行种子脚本（WebShell）
+
+服务部署成功（健康探针 200）后：
+
+1. 云托管控制台 → 你的服务 → 左侧「**实例部署**」/「**实例**」→ 点运行中的实例 →「**WebShell**」（实例终端）；
+2. 终端里工作目录已是 `/app`（即镜像 `WORKDIR`，里面有 `dist/`），直接执行：
+
+   ```bash
+   node dist/database/seeds/run-seed.js
+   ```
+
+3. 成功会打印题库数量与管理员/演示咨询师手机号；脚本**幂等**，重复执行不会重复插入（按 code / 手机号哈希去重）；
+4. 生产环境建议先带真实手机号执行（避免留下演示账号）：
+
+   ```bash
+   SEED_ADMIN_PHONE=你的手机号 SEED_COUNSELOR_PHONE=咨询师手机号 node dist/database/seeds/run-seed.js
+   ```
+
+5. 若 WebShell 里读不到环境变量（脚本报 `ECONNREFUSED 127.0.0.1:13306`），说明该终端没有继承服务变量，先在终端里 `export` 再执行：
+
+   ```bash
+   export DB_HOST=<内网地址> DB_PORT=3306 DB_USERNAME=<账号> DB_PASSWORD=<密码> DB_DATABASE=seeksoul
+   export DATA_ENCRYPTION_KEY=<32位密钥> DATA_HASH_SECRET=<随机长字符串>
+   node dist/database/seeds/run-seed.js
+   ```
+
+本地开发对应命令是 `pnpm db:seed`（读 `server/.env.local`）；云端用上面的 `node dist/...`（`NODE_ENV=production` 时不读任何 env 文件，只认注入变量）。
 
 #### 环境变量到底在哪里填（手把手）
 
