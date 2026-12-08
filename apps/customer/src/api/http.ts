@@ -1,6 +1,9 @@
+import { resolveApiBase } from '../config/api-endpoint';
+
 /**
  * C 端请求层（uni.request）：统一响应解包、业务码判定、401 单次刷新重放。
- * H5 走 vite 代理 /api → 本地 3100；小程序端上线时改为正式域名。
+ * 基地址统一由 config/api-endpoint.ts 解析：
+ * H5 走 vite 代理 /api；小程序开发版走本地 3100，体验版/正式版走云托管 80。
  */
 export interface ApiEnvelope<T> {
   code: number;
@@ -17,15 +20,8 @@ export interface StoredTokens {
 }
 
 const TOKENS_KEY = 'seeksoul.customer.tokens';
-/**
- * H5 由 vite 代理 /api；微信小程序不支持相对路径，需完整服务地址。
- * 本地联调：开发者工具勾选「不校验合法域名」；真机调试换成电脑局域网 IP；
- * 上线时替换为已配置 request 合法域名的 HTTPS 域名。
- */
-let BASE_URL = '/api';
-// #ifdef MP-WEIXIN
-BASE_URL = 'http://127.0.0.1:3100/api';
-// #endif
+/** 端点解析见 config/api-endpoint.ts（云托管容器端口 80）。 */
+const BASE_URL = resolveApiBase();
 
 export class ApiError extends Error {
   constructor(

@@ -241,15 +241,35 @@ pnpm --filter @seeksoul/customer build:mp-weixin
 
 ### 6.3 请求地址
 
-当前小程序端 `apps/customer/src/api/http.ts` 条件编译为：
+所有后端地址**只在一处配置**：`apps/customer/src/config/api-endpoint.ts`（`api/http.ts` 与 `utils/quiz-image.ts` 共用）。按小程序运行版本自动切换：
 
-```text
-http://127.0.0.1:3100/api
-```
+| 运行版本 | `envVersion` | 实际请求地址 |
+| --- | --- | --- |
+| 开发者工具 | `develop` | `http://127.0.0.1:3100/api`（本地后端） |
+| 真机调试 | `develop` | 同上，需把 `DEV_API_HOST` 改成电脑局域网 IP，手机与电脑同一网络 |
+| 体验版 / 正式版 | `trial` / `release` | `https://<CLOUD_API_HOST>/api`（微信云托管） |
 
-- 模拟器：直接可用；
-- 真机调试：需改成电脑的局域网 IP，并保证手机与电脑同一网络；
-- 正式上线：必须改为已备案、已配置微信 request 合法域名的 **HTTPS 地址**。
+部署后只需两步：
+
+1. 把云托管控制台的**公网域名**（不带 `https://`、不带端口）填到 `CLOUD_API_HOST`；
+2. 在微信公众平台「开发管理 → 服务器域名」把该域名加入 **request 合法域名**。
+
+> **为什么正式地址不写端口**：微信云托管要求容器监听 **80**，平台对外用 HTTPS **443** 反向代理到容器 80。所以客户端写 `https://域名/api` 即可；若手动写成 `https://域名:80/api`，握手会失败。只有 HTTP 直连（内网联调）才用 `httpApiBase('192.168.x.x')`，它会自动补 `:80`。
+
+### 6.4 微信云托管部署（端口 80）
+
+根目录 `Dockerfile` 已按云托管要求准备好：两阶段构建、`ENV PORT=80`、`EXPOSE 80`、`CMD node dist/main.js`，`.env` 不打进镜像。
+
+部署步骤：
+
+1. 代码推到 Git 仓库，云托管「新建服务 → 从代码仓库导入」，构建目录选**根目录**（必须能检测到根目录 `Dockerfile`；`docker-compose.yml` 不被识别）；
+2. **服务端口填 `80`**（与容器 `PORT` 一致，否则健康检查失败）；
+3. 健康检查路径 `/api/health`；
+4. 环境变量在控制台逐个配置（`DB_*`、`REDIS_*`、`JWT_*`、`AI_*`、`COMPLIANCE_MODE` 等），不要提交 `.env`；
+5. 首次部署后执行 migration / seed：数据库托管版无法在容器内跑，需**本地连云数据库**执行 `pnpm db:migrate && pnpm db:seed`；
+6. 发布后确认 `https://<公网域名>/api/health` 返回 200，再把域名回填到 `CLOUD_API_HOST` 并重新构建小程序。
+
+本地开发仍是 3100：Windows 上 80 端口常被 Docker Desktop / IIS 占用，且绑定 80 需要管理员权限，因此本地端口与容器端口有意分离，由 `PORT` 环境变量决定。
 
 ---
 
@@ -284,7 +304,7 @@ http://127.0.0.1:3100/api
 
 | 分组 | 变量 | 说明 |
 | --- | --- | --- |
-| 服务 | `NODE_ENV`、`PORT`、`API_PREFIX` | 默认 development / 3100 / api |
+| 服务 | `NODE_ENV`、`PORT`、`API_PREFIX` | 默认 development / 3100（production 默认 80，云托管固定 80）/ api |
 | 数据库 | `DB_HOST`、`DB_PORT`、`DB_USERNAME`、`DB_PASSWORD`、`DB_DATABASE`、`DB_LOGGING` | 本地默认连接 127.0.0.1:13306 |
 | Redis | `REDIS_ENABLED`、`REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`REDIS_DB`、`REDIS_PREFIX` | 本地默认 6379；关闭后退化为进程内缓存，仅限调试 |
 | JWT | `JWT_ACCESS_SECRET`、`JWT_ACCESS_TTL`、`JWT_REFRESH_SECRET`、`JWT_REFRESH_TTL` | 生产必须替换为随机长密钥 |
@@ -501,7 +521,7 @@ H5 产物位于 `apps/customer/dist/build/h5`，小程序产物位于 `apps/cust
 
 - [ ] 接入真实微信支付 v3（验签、回调、退款、对账），移除 mock 支付
 - [ ] 配置正式小程序 AppID、HTTPS 备案域名与微信合法域名
-- [ ] 将 `apps/customer/src/api/http.ts`、`utils/quiz-image.ts` 中的 `127.0.0.1:3100` 条件编译地址改为正式 HTTPS 域名
+- [ ] 云托管服务端口设为 `80`，并把公网域名回填到 `apps/customer/src/config/api-endpoint.ts` 的 `CLOUD_API_HOST`（唯一地址配置点，勿再改 `http.ts`）
 - [ ] 替换全部 JWT、加密、数据库、Redis、微信、AI 密钥，关闭所有 mock 与验证码暴露
 - [ ] 图片资源迁移 OSS / CDN
 - [ ] 配置数据库备份、binlog、慢查询/内存告警、集中日志与审计

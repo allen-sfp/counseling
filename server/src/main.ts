@@ -12,7 +12,8 @@ async function bootstrap(): Promise<void> {
 
   const config = app.get(ConfigService);
   const env = config.get<string>('env') ?? 'development';
-  const port = config.get<number>('port') ?? 3100;
+  // 生产（微信云托管）容器固定监听 80；开发默认 3100，均可用 PORT 覆盖
+  const port = config.get<number>('port') ?? (env === 'production' ? 80 : 3100);
   const prefix = config.get<string>('apiPrefix') ?? 'api';
 
   const logger = new AppLogger(createPinoLogger(env === 'production' ? 'info' : 'debug'));

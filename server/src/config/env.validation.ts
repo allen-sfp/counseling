@@ -6,7 +6,10 @@ import * as Joi from 'joi';
  */
 export const envValidationSchema = Joi.object({
   NODE_ENV: Joi.string().valid('development', 'test', 'production').default('development'),
-  PORT: Joi.number().port().default(3100),
+  // 微信云托管要求容器监听 80；本地开发沿用 3100
+  PORT: Joi.number()
+    .port()
+    .default(process.env.NODE_ENV === 'production' ? 80 : 3100),
   API_PREFIX: Joi.string().default('api'),
 
   DB_HOST: Joi.string().default('127.0.0.1'),

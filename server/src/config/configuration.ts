@@ -69,9 +69,16 @@ const toNumber = (value: string | undefined, fallback: number): number => {
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
+/**
+ * 微信云托管要求容器监听 80 端口，因此生产环境默认 80；
+ * 本地开发保留 3100（本机 80 常被 Docker Desktop / IIS 占用，且 Windows 绑定需管理员权限）。
+ * 显式设置 PORT 时始终以 PORT 为准。
+ */
+const defaultPort = process.env.NODE_ENV === 'production' ? 80 : 3100;
+
 export default (): AppConfiguration => ({
   env: process.env.NODE_ENV ?? 'development',
-  port: toNumber(process.env.PORT, 3100),
+  port: toNumber(process.env.PORT, defaultPort),
   apiPrefix: process.env.API_PREFIX ?? 'api',
   database: {
     host: process.env.DB_HOST ?? '127.0.0.1',

@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 # 拾光心理后端服务（@seeksoul/server，NestJS）— 用于微信云托管部署
-# 监听端口默认 80（可用环境变量 PORT 覆盖），数据库/Redis/AI 等配置全部通过环境变量注入，不打进镜像
+# 微信云托管要求容器监听 80 端口：镜像内 ENV PORT=80 / EXPOSE 80，
+# 云托管控制台的「服务端口」也必须填 80，否则健康检查失败。
+# 数据库/Redis/AI 等配置全部通过环境变量注入，不打进镜像。
 
 FROM node:20.11-alpine AS build
 WORKDIR /app

@@ -1,6 +1,9 @@
+import { resolveApiBase } from '../config/api-endpoint';
+
 /**
  * 图片题资源地址（后端 /api/static/quiz-images/* 静态挂载）。
  * seed 存储路径含中文前缀与子目录，需剥离前缀并逐段 URL 编码。
+ * 基地址与接口请求同源，统一由 config/api-endpoint.ts 解析（云托管端口 80）。
  */
 export function quizImgUrl(path?: string): string {
   if (!path) return '';
@@ -13,10 +16,5 @@ export function quizImgUrl(path?: string): string {
     .split('/')
     .map((seg) => encodeURIComponent(seg))
     .join('/');
-  // #ifdef MP-WEIXIN
-  return `http://127.0.0.1:3100/api/static/quiz-images/${encoded}`;
-  // #endif
-  // #ifndef MP-WEIXIN
-  return `/api/static/quiz-images/${encoded}`;
-  // #endif
+  return `${resolveApiBase()}/static/quiz-images/${encoded}`;
 }
