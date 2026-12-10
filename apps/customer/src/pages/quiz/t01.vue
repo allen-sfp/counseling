@@ -21,60 +21,25 @@
           </view>
         </view>
 
-        <!-- 每日一问：v0.7.5 瘦身为入口条，答题进独立页 T33 -->
-        <view class="daily-entry" @tap="go('T33')">
-          <view class="de-ic">🌿</view>
-          <view class="de-body">
-            <view class="de-hd"><text class="de-title">今日一问</text><text class="de-pill">1 分钟</text></view>
-            <view class="de-q">{{ dailyQuestion.q }}</view>
-          </view>
-          <text class="de-arrow">›</text>
-        </view>
-
-        <!-- 趣味测评 -->
-        <view class="sec-title"><text class="bar"></text>趣味测评 <text class="sec-more" @tap="go('T02')">全部 ›</text></view>
-        <view class="fun-chips">
-          <view class="fun-chip" v-for="c in funCategories" :key="c.code" @tap="onFunCategory(c)">
-            <view class="fc-ic" :style="{ backgroundColor: c.color }">{{ c.emoji }}</view>
-            <view class="fc-nm">{{ c.name }}</view>
-            <view class="fc-ct">{{ c.quizzes.length ? c.quizzes.length + ' 套' : '待补充' }}</view>
+        <!-- 情绪日记入口（v0.8.0）：首页主视觉 -->
+        <view class="journal-entry" @tap="go('T34')">
+          <view class="je-ic">🌿</view>
+          <view class="je-body">
+            <view class="je-hd"><text class="je-title">情绪日记</text><text class="je-pill">每天 1 分钟</text></view>
+            <view class="je-desc">记下此刻的心情，慢慢认识自己 · 不打分，不贴标签</view>
+            <view class="je-status" v-if="journalDone">今天已记录 · 已坚持 {{ journalStreak }} 天 ›</view>
+            <view class="je-status je-todo" v-else>今天还没记录，点这里写下第一笔 ›</view>
           </view>
         </view>
 
-        <!-- 专业量表 -->
-        <view class="sec-title"><text class="bar"></text>专业量表 <text class="pill pill-sage">科学量表</text></view>
-        <view class="stage-flow compact">
-          <view
-            class="stage-row"
-            v-for="(a, i) in audiences"
-            :key="a.name"
-            :class="{ last: i === audiences.length - 1 }"
-          >
-            <view class="sf-rail">
-              <view class="sf-line"></view>
-              <view class="sf-dot" :style="{ backgroundColor: a.tint, borderColor: a.color }">
-                <view class="sf-dot-in" :style="{ backgroundColor: a.color }"></view>
-              </view>
-            </view>
-            <view class="sf-card" @tap="onAudience(a)">
-              <view class="sf-ic sf-ic-img" :style="{ backgroundColor: a.tint }">
-                <image v-if="audienceIcon(a.name)" class="sf-ic-img-el" :src="audienceIcon(a.name)" mode="aspectFit" />
-                <text v-else>{{ a.icon }}</text>
-              </view>
-              <view class="sf-tx">
-                <view class="sf-top">
-                  <text class="sf-stage" :style="{ backgroundColor: a.tint, color: a.color }">{{ a.stage }}</text>
-                  <text class="sf-nm">{{ a.label }}</text>
-                </view>
-                <view class="sf-ds">{{ a.desc }}</view>
-                <view class="sf-meta">
-                  <text class="sf-primary">{{ a.primaryCount }} 个重点</text>
-                  <text class="sf-total">共 {{ a.scales.length }} 个量表</text>
-                </view>
-              </view>
-              <view class="sf-arrow" :style="{ color: a.color }">›</view>
-            </view>
+        <!-- 趣味图鉴入口（v1.0）：直达三套新测评 + 好友互测 + 图鉴勋章 -->
+        <view class="fun-entry" @tap="go('T38')">
+          <view class="fe-ic">🎈</view>
+          <view class="fe-body">
+            <view class="fe-hd"><text class="fe-title">趣味图鉴</text><text class="fe-pill">NEW</text></view>
+            <view class="fe-desc">考前体质 · 职场动物 · 好友互测，解锁你的专属勋章</view>
           </view>
+          <view class="fe-go">去玩 ›</view>
         </view>
 
         <!-- 找咨询师 -->
@@ -97,7 +62,7 @@
         </view>
         <view v-if="!counselors.length" class="tiny center" style="margin:20rpx 0">咨询师加载中…</view>
 
-        <view class="disclaimer">趣味测评仅供娱乐参考 · 专业量表为自我觉察工具 · 均不作医学诊断</view>
+        <view class="disclaimer">情绪日记为自我觉察工具 · 测评仅供娱乐参考 · 均不作医学诊断</view>
       </view>
     </scroll-view>
     <TabBar current="home" />
@@ -108,22 +73,21 @@
 import { ref, computed } from 'vue';
 import TabBar from '@/components/TabBar.vue';
 import { go, goWith, openQuiz, openScale } from '@/utils/quiz-nav';
-import { quizApi, type HomeData, type FunCategory, type AudienceGroup, type WantToTestItem } from '@/api/quiz';
+import { quizApi, type HomeData, type WantToTestItem } from '@/api/quiz';
 import { catalogApi, type CounselorCard } from '@/api/business';
 import { ensureQuizLogin } from '@/utils/quiz-auth';
-import { quizIcon, audienceIcon } from '@/utils/quiz-icon';
+import { quizIcon } from '@/utils/quiz-icon';
 import { BRAND_LOGO } from '@/utils/brand-logo';
 import { canBook } from '@/utils/compliance';
 import { counselorAvatar } from '@/utils/counselor-avatar';
 
 const home = ref<HomeData | null>(null);
 const wantToTest = computed(() => home.value?.wantToTest ?? []);
-const funCategories = computed(() => home.value?.funCategories ?? []);
-const audiences = computed(() => home.value?.audiences ?? []);
 // v0.6.5：与「更多」T12 完全同源（/api/c/counselors），不再用 home 里的硬编码演示数据
 const counselors = ref<CounselorCard[]>([]);
-// v0.7.5：每日一问只显示今日题干，答题进独立页 T33
-const dailyQuestion = computed(() => home.value?.daily ?? { q: '今天想和你好好聊一句', questionId: '', tag: '', options: [] });
+// v0.8.0：情绪日记今日状态（轻量展示，失败静默不影响首页）
+const journalDone = ref(false);
+const journalStreak = ref(0);
 /** v0.6.5：四宫格直达对应测评，不再统一跳分类页 */
 function onWant(w: WantToTestItem): void {
   if (!w.quiz) {
@@ -135,18 +99,6 @@ function onWant(w: WantToTestItem): void {
 }
 function onCounselor(c: CounselorCard): void {
   goWith('T13', { counselorId: c.counselorId });
-}
-/** v0.7.2：趣味分类直达分类页并自动展开该分类的测评列表 */
-function onFunCategory(c: FunCategory): void {
-  if (!c.quizzes.length) {
-    uni.showToast({ icon: 'none', title: `${c.name}：题库补充中` });
-    return;
-  }
-  goWith('T02', { sub: 'fun', cat: c.code });
-}
-/** v0.7.2：专业人群直达分类页并自动展开该人群的量表列表 */
-function onAudience(a: AudienceGroup): void {
-  goWith('T02', { sub: 'pro', aud: a.name });
 }
 
 async function load(): Promise<void> {
@@ -162,6 +114,12 @@ async function load(): Promise<void> {
   }
   try {
     await ensureQuizLogin();
+    // v0.8.0：日记今日状态（登录后才能查；失败静默，首页其余内容不受影响）
+    try {
+      const j = await quizApi.journalToday();
+      journalDone.value = !!j.journal;
+      journalStreak.value = j.streak || 0;
+    } catch { /* 日记状态获取失败不影响首页 */ }
   } catch (e) {
     console.error('[t01] login failed', e);
   }
@@ -175,4 +133,25 @@ load();
   overflow: hidden;
   background: linear-gradient(135deg, #f8ede3, #eaf2ee);
 }
+
+/* 情绪日记入口（首页主视觉） */
+.journal-entry {display:flex;align-items:center;gap:18rpx;background:#EAF2EE;border:2rpx solid #CFE3D8;border-radius:26rpx;padding:24rpx;margin:24rpx 0 28rpx;cursor:pointer}
+.je-ic {width:76rpx;height:76rpx;border-radius:22rpx;background:#fff;display:flex;align-items:center;justify-content:center;font-size:40rpx;flex:0 0 76rpx}
+.je-body {flex:1;min-width:0}
+.je-hd {display:flex;align-items:center;gap:12rpx;margin-bottom:8rpx}
+.je-title {font-size:28rpx;font-weight:800;color:#2F6B52}
+.je-pill {font-size:17rpx;color:#3E8565;background:#fff;border-radius:20rpx;padding:3rpx 12rpx}
+.je-desc {font-size:22rpx;color:#5A6B61;line-height:1.5}
+.je-status {font-size:21rpx;color:#2F6B52;margin-top:10rpx;font-weight:600}
+.je-todo {color:#8A9A90;font-weight:400}
+
+/* 趣味图鉴入口（v1.0 社交增长） */
+.fun-entry {display:flex;align-items:center;gap:18rpx;background:#FBF0E6;border:2rpx solid #F0DCC4;border-radius:26rpx;padding:24rpx;margin:0 0 28rpx;cursor:pointer}
+.fe-ic {width:76rpx;height:76rpx;border-radius:22rpx;background:#fff;display:flex;align-items:center;justify-content:center;font-size:40rpx;flex:0 0 76rpx}
+.fe-body {flex:1;min-width:0}
+.fe-hd {display:flex;align-items:center;gap:12rpx;margin-bottom:8rpx}
+.fe-title {font-size:28rpx;font-weight:800;color:#9A5B2E}
+.fe-pill {font-size:17rpx;color:#B26A38;background:#fff;border-radius:20rpx;padding:3rpx 12rpx;font-weight:700}
+.fe-desc {font-size:22rpx;color:#8A6B52;line-height:1.5}
+.fe-go {font-size:22rpx;color:#B26A38;white-space:nowrap;font-weight:600}
 </style>

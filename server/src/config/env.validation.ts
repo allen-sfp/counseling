@@ -60,4 +60,13 @@ export const envValidationSchema = Joi.object({
 
   // 主体合规模式：personal=个人主体瘦身版，business=企业/个体户完整版
   COMPLIANCE_MODE: Joi.string().valid('personal', 'business').default('personal'),
+
+  // 广告（流量主）：默认全关，UV 达标+开通流量主后才逐项开启；广告位 ID 由后台下发，不在代码硬编码
+  AD_ENABLED: Joi.boolean().default(false),
+  AD_REWARDED_ID: Joi.string().allow('').default(''),
+  AD_BANNER_ID: Joi.string().allow('').default(''),
+  AD_INTERSTITIAL_ID: Joi.string().allow('').default(''),
+
+  // 虚拟支付（企业/个体户专属）：默认关闭，个人主体下即使置 true 也不下发
+  VIRTUAL_PAY_ENABLED: Joi.boolean().default(false),
 });

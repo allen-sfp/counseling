@@ -1,0 +1,167 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-09",
+  "disclaimer": "本测评仅用于自我状态了解，不构成医学诊断。如有持续不适，请寻求专业帮助。",
+  "levels": [
+    { "min": 0, "max": 25, "level": "状态平稳", "recommend": "emotion_diary" },
+    { "min": 26, "max": 50, "level": "有些波动", "recommend": "ai_deep_report" },
+    { "min": 51, "max": 75, "level": "明显偏高", "recommend": "human_consult" },
+    { "min": 76, "max": 100, "level": "持续偏高", "recommend": "crisis_hotline" }
+  ],
+  "crisisCard": {
+    "title": "我们有点担心你",
+    "body": "你提到了一些令人担心的想法。请记住，你不是一个人在面对这些。",
+    "hotline": "12356",
+    "hotlineDesc": "全国心理援助热线（24 小时免费）",
+    "emergency": "110",
+    "emergencyDesc": "如果你现在处于危险中，请直接拨打 110",
+    "actions": ["告诉身边你信任的人", "前往学校心理咨询中心或医院精神科门诊"]
+  },
+  "commonOptions": {
+    "frequency": [
+      { "label": "完全没有", "score": 0 },
+      { "label": "偶尔", "score": 1 },
+      { "label": "经常", "score": 2 },
+      { "label": "几乎每天", "score": 3 }
+    ],
+    "frequencyReverse": [
+      { "label": "总是可以", "score": 0 },
+      { "label": "多数时候可以", "score": 1 },
+      { "label": "很少可以", "score": 2 },
+      { "label": "几乎不行", "score": 3 }
+    ],
+    "change": [
+      { "label": "没有变化", "score": 0 },
+      { "label": "轻微变化", "score": 1 },
+      { "label": "比较明显", "score": 2 },
+      { "label": "非常明显", "score": 3 }
+    ],
+    "crisis": [
+      { "label": "从未有过", "crisis": false },
+      { "label": "偶尔闪过", "crisis": true },
+      { "label": "有过几次", "crisis": true },
+      { "label": "经常有", "crisis": true }
+    ]
+  },
+  "assessments": [
+    {
+      "id": "stress_v1",
+      "title": "近期压力状态自评",
+      "subtitle": "看看最近这段时间，压力落在了哪些地方",
+      "category": "综合压力",
+      "target": "成年人通用",
+      "questionCount": 12,
+      "estimatedMinutes": 4,
+      "price": 0,
+      "freePreview": true,
+      "dimensions": [
+        { "key": "学业工作压力", "weight": 1.2 },
+        { "key": "人际压力", "weight": 1.0 },
+        { "key": "躯体反应", "weight": 1.0 },
+        { "key": "情绪消耗", "weight": 1.1 }
+      ],
+      "questions": [
+        { "qid": "q1", "dimension": "学业工作压力", "type": "single", "text": "最近两周，我觉得要做的事情总是做不完。", "options": "frequency" },
+        { "qid": "q2", "dimension": "学业工作压力", "type": "single", "text": "最近两周，我常常担心自己达不到要求或期待。", "options": "frequency" },
+        { "qid": "q3", "dimension": "学业工作压力", "type": "single", "text": "最近两周，我能合理安排时间，从容应对各项任务。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q4", "dimension": "人际压力", "type": "single", "text": "最近两周，我在与他人相处时感到有压力或需要小心翼翼。", "options": "frequency" },
+        { "qid": "q5", "dimension": "人际压力", "type": "single", "text": "最近两周，我觉得难以拒绝别人提出的请求。", "options": "frequency" },
+        { "qid": "q6", "dimension": "人际压力", "type": "single", "text": "最近两周，遇到烦心事时我有人可以倾诉。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q7", "dimension": "躯体反应", "type": "single", "text": "最近两周，我感到肩颈或后背持续紧绷酸痛。", "options": "frequency" },
+        { "qid": "q8", "dimension": "躯体反应", "type": "single", "text": "最近两周，我出现头痛、胃部不适等身体反应。", "options": "frequency" },
+        { "qid": "q9", "dimension": "躯体反应", "type": "single", "text": "最近两周，我感到疲惫，休息后也难以恢复。", "options": "frequency" },
+        { "qid": "q10", "dimension": "情绪消耗", "type": "single", "text": "最近两周，我容易烦躁或情绪失控。", "options": "frequency" },
+        { "qid": "q11", "dimension": "情绪消耗", "type": "single", "text": "最近两周，我对原本喜欢的事情失去了兴趣。", "options": "frequency" },
+        { "qid": "q12", "dimension": "情绪消耗", "type": "crisis", "text": "最近两周，你是否出现过「活着没意思」或「想伤害自己」的念头？", "options": "crisis", "scored": false }
+      ]
+    },
+    {
+      "id": "sleep_v1",
+      "title": "睡眠质量与作息自评",
+      "subtitle": "4 分钟看清你的睡眠到底卡在哪一环",
+      "category": "睡眠",
+      "target": "成年人通用",
+      "questionCount": 10,
+      "estimatedMinutes": 3,
+      "price": 9.9,
+      "dimensions": [
+        { "key": "入睡困难", "weight": 1.1 },
+        { "key": "睡眠维持", "weight": 1.0 },
+        { "key": "日间精力", "weight": 1.1 },
+        { "key": "作息规律", "weight": 1.0 }
+      ],
+      "questions": [
+        { "qid": "q1", "dimension": "入睡困难", "type": "single", "text": "最近两周，我躺下后需要超过 30 分钟才能睡着。", "options": "frequency" },
+        { "qid": "q2", "dimension": "入睡困难", "type": "single", "text": "最近两周，躺下后脑子停不下来，总在想事情。", "options": "frequency" },
+        { "qid": "q3", "dimension": "入睡困难", "type": "single", "text": "最近两周，我一般躺下后很快就能入睡。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q4", "dimension": "睡眠维持", "type": "single", "text": "最近两周，我夜间会醒来 2 次以上。", "options": "frequency" },
+        { "qid": "q5", "dimension": "睡眠维持", "type": "single", "text": "最近两周，我早上醒得比预期早很多，之后难以再睡。", "options": "frequency" },
+        { "qid": "q6", "dimension": "日间精力", "type": "single", "text": "最近两周，白天我感到困倦、注意力难以集中。", "options": "frequency" },
+        { "qid": "q7", "dimension": "日间精力", "type": "single", "text": "最近两周，早晨醒来后我感觉休息充分、精力恢复。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q8", "dimension": "作息规律", "type": "single", "text": "最近两周，我的上床和起床时间相差超过 1 小时。", "options": "frequency" },
+        { "qid": "q9", "dimension": "作息规律", "type": "single", "text": "最近两周，我睡前 1 小时仍在使用手机或看屏幕。", "options": "frequency" },
+        { "qid": "q10", "dimension": "作息规律", "type": "crisis", "text": "最近两周，你是否出现过「活着没意思」或「想伤害自己」的念头？", "options": "crisis", "scored": false }
+      ]
+    },
+    {
+      "id": "postpartum_v1",
+      "title": "产后情绪状态自评",
+      "subtitle": "成为妈妈之后，你的感受同样重要",
+      "category": "孕产",
+      "target": "产后 0-12 个月女性",
+      "questionCount": 12,
+      "estimatedMinutes": 4,
+      "price": 19.9,
+      "dimensions": [
+        { "key": "情绪状态", "weight": 1.2 },
+        { "key": "育儿压力", "weight": 1.1 },
+        { "key": "支持系统", "weight": 1.0 },
+        { "key": "睡眠疲劳", "weight": 1.1 }
+      ],
+      "questions": [
+        { "qid": "q1", "dimension": "情绪状态", "type": "single", "text": "最近两周，我感到情绪低落，即使有开心的事也提不起劲。", "options": "frequency" },
+        { "qid": "q2", "dimension": "情绪状态", "type": "single", "text": "最近两周，我会因为小事掉眼泪或情绪失控。", "options": "frequency" },
+        { "qid": "q3", "dimension": "情绪状态", "type": "single", "text": "最近两周，我对未来感到迷茫或没有期待。", "options": "frequency" },
+        { "qid": "q4", "dimension": "育儿压力", "type": "single", "text": "最近两周，我担心自己没能成为一个好妈妈。", "options": "frequency" },
+        { "qid": "q5", "dimension": "育儿压力", "type": "single", "text": "最近两周，照顾宝宝让我感到力不从心、被消耗。", "options": "frequency" },
+        { "qid": "q6", "dimension": "育儿压力", "type": "single", "text": "最近两周，我对宝宝的哭声感到烦躁甚至害怕。", "options": "frequency" },
+        { "qid": "q7", "dimension": "支持系统", "type": "single", "text": "最近两周，有人能真正帮我分担照顾宝宝的工作。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q8", "dimension": "支持系统", "type": "single", "text": "最近两周，我能对家人说出自己的疲惫和需要。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q9", "dimension": "支持系统", "type": "single", "text": "最近两周，我身边有可以聊这些感受的人（伴侣、朋友或妈妈群）。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q10", "dimension": "睡眠疲劳", "type": "single", "text": "最近两周，我每晚的连续睡眠常常不足 3 小时。", "options": "frequency" },
+        { "qid": "q11", "dimension": "睡眠疲劳", "type": "single", "text": "最近两周，我几乎没有属于自己的时间。", "options": "frequency" },
+        { "qid": "q12", "dimension": "情绪状态", "type": "crisis", "text": "最近两周，你是否出现过「活着没意思」「不想照顾宝宝」或「想伤害自己/宝宝」的念头？", "options": "crisis", "scored": false }
+      ]
+    },
+    {
+      "id": "workplace_v1",
+      "title": "职场内耗状态自评",
+      "subtitle": "分清是工作太累，还是消耗太多",
+      "category": "职场",
+      "target": "在职人群",
+      "questionCount": 12,
+      "estimatedMinutes": 4,
+      "price": 9.9,
+      "dimensions": [
+        { "key": "职业倦怠", "weight": 1.2 },
+        { "key": "边界模糊", "weight": 1.0 },
+        { "key": "人际消耗", "weight": 1.1 },
+        { "key": "价值感", "weight": 1.1 }
+      ],
+      "questions": [
+        { "qid": "q1", "dimension": "职业倦怠", "type": "single", "text": "最近两周，一想到要上班我就感到疲惫或抗拒。", "options": "frequency" },
+        { "qid": "q2", "dimension": "职业倦怠", "type": "single", "text": "最近两周，工作一天后我感到被榨干，什么都不想做。", "options": "frequency" },
+        { "qid": "q3", "dimension": "职业倦怠", "type": "single", "text": "最近两周，我对工作仍有热情和投入感。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q4", "dimension": "边界模糊", "type": "single", "text": "最近两周，我在下班后仍需处理工作消息或任务。", "options": "frequency" },
+        { "qid": "q5", "dimension": "边界模糊", "type": "single", "text": "最近两周，我难以拒绝额外的工作安排。", "options": "frequency" },
+        { "qid": "q6", "dimension": "边界模糊", "type": "single", "text": "最近两周，周末我也能真正休息，不被工作打扰。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q7", "dimension": "人际消耗", "type": "single", "text": "最近两周，我在职场关系中需要反复揣测别人的想法。", "options": "frequency" },
+        { "qid": "q8", "dimension": "人际消耗", "type": "single", "text": "最近两周，我担心说错话或做错事被评价。", "options": "frequency" },
+        { "qid": "q9", "dimension": "价值感", "type": "single", "text": "最近两周，我觉得自己做的事没有意义或没有被看见。", "options": "frequency" },
+        { "qid": "q10", "dimension": "价值感", "type": "single", "text": "最近两周，我看不到自己在工作中的成长空间。", "options": "frequency" },
+        { "qid": "q11", "dimension": "价值感", "type": "single", "text": "最近两周，我清楚自己工作的价值所在。", "options": "frequencyReverse", "reverse": true },
+        { "qid": "q12", "dimension": "职业倦怠", "type": "crisis", "text": "最近两周，你是否出现过「活着没意思」或「想伤害自己」的念头？", "options": "crisis", "scored": false }
+      ]
+    }
+  ]
+}

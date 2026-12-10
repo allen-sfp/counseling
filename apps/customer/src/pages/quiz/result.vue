@@ -1,5 +1,8 @@
 <template>
   <view class="quiz-page result">
+    <!-- v1.0 勋章解锁浮层：本次提交有解锁时自动弹出 -->
+    <BadgeUnlockToast :keys="quizStore.state.newBadges" />
+
     <!-- 顶栏：返回 + 首页（去掉 emoji） -->
     <view class="res-nav">
       <view class="nav-circle" @click="goBack"><text class="nav-arrow">‹</text></view>
@@ -23,6 +26,7 @@
 
       <view class="cover-rule" />
 
+      <view v-if="isFun && reading?.emoji" class="cover-avatar">{{ reading.emoji }}</view>
       <text class="cover-quiz">{{ name }}</text>
       <text v-if="ready" class="cover-label">{{ headline }}</text>
       <!-- 拉报告期间用骨架条占位，避免闪出「测评完成」这类兜底文案 -->
@@ -135,6 +139,15 @@
         </view>
       </template>
 
+      <!-- v1.0 好友互测入口（自愿，不强制分享） -->
+      <view v-if="isFun && canPair" class="pair-entry" @click="startPairing">
+        <view class="pe-main">
+          <text class="pe-t">🤝 邀请好友，看看你们有多合</text>
+          <text class="pe-s">两人各答一遍，生成专属对比卡 · 不分享也能看自己的结果</text>
+        </view>
+        <text class="pe-arrow">›</text>
+      </view>
+
       <!-- ========== 分享 / 复测 ========== -->
       <view class="act">
         <button class="act-primary" @click="goPoster">生成分享海报</button>
@@ -160,9 +173,12 @@
 import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import { quizApi, type FunTypeReading, type ScoreResult, type ReportDetail } from '../../api/quiz';
-import { goHome } from '../../utils/quiz-nav';
+import { go, goHome } from '../../utils/quiz-nav';
+import { quizStore } from '../../utils/quiz-store';
+import BadgeUnlockToast from '@/components/BadgeUnlockToast.vue';
 import { BRAND_LOGO } from '../../utils/brand-logo';
 import { safeDecodeParam } from '../../utils/param-decode';
+import { showInterstitialAd } from '../../utils/ads';
 
 const reportId = ref('');
 const quizId = ref('');
@@ -204,7 +220,32 @@ function dimPercent(d: { score: number; max?: number }): number {
   return Math.max(0, Math.min(100, Math.round((d.score / max) * 100)));
 }
 
+/** v1.0 接入互测的题显示入口；游客无需登录即可发起（create 接口需登录，先静默登录）
+ *  v1.1：星座/智商/游戏三套 type_match 题已补齐 16 组互测对照，一并接入 */
+const PAIR_QUIZZES: Record<string, 'type_match' | 'perspective'> = {
+  exam_constitution: 'type_match',
+  workplace_animal: 'type_match',
+  exam_state_dim: 'perspective',
+  constellation_vibe: 'type_match',
+  iq_style: 'type_match',
+  game_persona: 'type_match',
+};
+const canPair = computed(() => !!PAIR_QUIZZES[quizId.value]);
+
+async function startPairing() {
+  const mode = PAIR_QUIZZES[quizId.value];
+  if (!mode) return;
+  try {
+    const res = await quizApi.pairingCreate(quizId.value, mode);
+    uni.navigateTo({ url: `/pages/quiz/t35?token=${res.token}&role=self` });
+  } catch (e) {
+    uni.showToast({ title: (e as Error)?.message || '发起失败', icon: 'none' });
+  }
+}
+
 function goBack() {
+  // v0.9：广告全开后，在测评流程终点（返回）触发一次插屏；adsReady 内置危机会话禁投保护
+  showInterstitialAd();
   const pages = getCurrentPages();
   if (pages.length > 1) uni.navigateBack();
   else goHome();
@@ -306,6 +347,12 @@ onLoad(async (options) => {
 }
 .cover-rule { height: 1rpx; background: rgba(255, 255, 255, .18); margin: 26rpx 0 28rpx; }
 
+.cover-avatar {
+  width: 120rpx; height: 120rpx; border-radius: 32rpx;
+  background: rgba(255, 255, 255, .18); border: 2rpx solid rgba(255, 255, 255, .3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 76rpx; line-height: 1; margin: 8rpx 0 20rpx;
+}
 .cover-quiz {
   display: block; font-size: 23rpx; color: rgba(255, 255, 255, .68);
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
@@ -400,6 +447,18 @@ onLoad(async (options) => {
   display: flex; align-items: center; justify-content: center; flex: 0 0 52rpx; margin-left: 20rpx;
 }
 .entry-arrow-tx { font-size: 32rpx; color: #c26f42; line-height: 1; margin-top: -4rpx; }
+
+/* v1.0 好友互测入口 */
+.pair-entry {
+  display: flex; align-items: center;
+  background: linear-gradient(135deg, #fff8f0, #fdefe0);
+  border: 2rpx solid #f0d8bf; border-radius: 32rpx;
+  padding: 28rpx 30rpx; margin-top: 24rpx;
+}
+.pe-main { flex: 1; min-width: 0; }
+.pe-t { display: block; font-size: 28rpx; font-weight: 700; color: #8a5a36; }
+.pe-s { display: block; font-size: 21rpx; color: #b08e72; margin-top: 8rpx; line-height: 1.5; }
+.pe-arrow { font-size: 40rpx; color: #c26f42; margin-left: 16rpx; }
 
 /* ---------- 操作区 ---------- */
 .act {

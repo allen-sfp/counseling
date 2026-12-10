@@ -257,6 +257,46 @@
       }
     },
     {
+      "path": "pages/quiz/t34",
+      "style": {
+        "navigationBarTitleText": "情绪日记",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t35",
+      "style": {
+        "navigationBarTitleText": "好友互测",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t36",
+      "style": {
+        "navigationBarTitleText": "对比报告",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t37",
+      "style": {
+        "navigationBarTitleText": "我的图鉴",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t38",
+      "style": {
+        "navigationBarTitleText": "趣味图鉴",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
       "path": "pages/index/index",
       "style": {
         "navigationBarTitleText": "拾光心理",

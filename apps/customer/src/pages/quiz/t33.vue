@@ -1,5 +1,7 @@
 <template>
   <view class="proto-page">
+    <!-- v1.0 连续打卡勋章解锁浮层 -->
+    <BadgeUnlockToast :keys="quizStore.state.newBadges" />
     <view class="statusbar"><text>9:41</text><text class="sb-r">●●● 📶 ▰</text></view>
     <scroll-view class="screen-scroll" scroll-y>
       <view class="pg">
@@ -57,6 +59,7 @@ import { go, goWith } from '@/utils/quiz-nav';
 import { ensureQuizLogin } from '@/utils/quiz-auth';
 import { quizStore } from '@/utils/quiz-store';
 import { quizApi, type DailyDetail } from '@/api/quiz';
+import BadgeUnlockToast from '@/components/BadgeUnlockToast.vue';
 
 const loading = ref(true);
 const detail = ref<DailyDetail | null>(null);
@@ -100,7 +103,9 @@ async function onSubmit(): Promise<void> {
       echo: r.echo,
       streak: r.streak,
     };
-    uni.showToast({ icon: 'success', title: `已打卡 · 连续 ${r.streak} 天` });
+    // v1.0：有勋章解锁时存 store 弹浮层；否则保留普通打卡提示
+    if (r.unlockedBadges?.length) quizStore.state.newBadges = r.unlockedBadges;
+    else uni.showToast({ icon: 'success', title: `已打卡 · 连续 ${r.streak} 天` });
   } catch (e) {
     console.error('[t33] checkin failed', e);
     uni.showToast({ icon: 'none', title: '提交失败，请重试' });

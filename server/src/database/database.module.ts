@@ -46,6 +46,12 @@ import {
   BizQuota,
   BizRiskEvent,
   BizDailyCheckin,
+  BizEmotionJournal,
+  BizQuizPairing,
+  BizQuizAnswerGuest,
+  BizPairingReport,
+  BizBadgeDef,
+  BizUserBadge,
 } from './entities/miniapp-quiz.entities';
 
 export const ENTITIES = [
@@ -99,6 +105,12 @@ export const ENTITIES = [
   BizQuota,
   BizRiskEvent,
   BizDailyCheckin,
+  BizEmotionJournal,
+  BizQuizPairing,
+  BizQuizAnswerGuest,
+  BizPairingReport,
+  BizBadgeDef,
+  BizUserBadge,
 ];
 
 /**

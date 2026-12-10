@@ -69,8 +69,10 @@ import { computed, reactive, ref } from 'vue';
 import { onLoad, onUnload } from '@dcloudio/uni-app';
 import { quizApi, type PublicQuestion } from '../../api/quiz';
 import { goHome } from '../../utils/quiz-nav';
+import { quizStore } from '../../utils/quiz-store';
 import { quizImgSrc } from '../../utils/quiz-image';
 import { safeDecodeParam } from '../../utils/param-decode';
+import { markSessionCrisis } from '../../utils/ads';
 
 const quizId = ref('');
 const quizName = ref('测评中');
@@ -221,6 +223,8 @@ async function next() {
   try {
     const r = await quizApi.answer(sessionId.value, no, option, durationMs);
     if (r.interrupt) {
+      // G-23 危机：本次会话起不再展示任何广告（合规硬约束）
+      markSessionCrisis();
       uni.removeStorageSync(`quiz_session_${quizId.value}`);
       uni.navigateTo({ url: `/pages/quiz/risk-interrupt?message=${encodeURIComponent(r.message || '')}` });
       return;
@@ -229,6 +233,8 @@ async function next() {
     answers.value[no] = option;
     if (isLast.value) {
       const score = await quizApi.submit(sessionId.value);
+      // v1.0：把本次新解锁勋章存入 store，供结果页展示即时解锁条
+      quizStore.state.newBadges = score.unlockedBadges ?? [];
       uni.removeStorageSync(`quiz_session_${quizId.value}`);
       const q = encodeURIComponent(quizId.value);
       const n = encodeURIComponent(quizName.value);

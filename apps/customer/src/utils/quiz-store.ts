@@ -30,6 +30,8 @@ export interface QuizFlowState {
   interrupted: boolean;
   /** 支付中的订单号 */
   outTradeNo: string | null;
+  /** v1.0：本次提交新解锁的勋章 badgeKey（结果页展示即时解锁条） */
+  newBadges: string[];
 }
 
 const state = reactive<QuizFlowState>({
@@ -41,6 +43,7 @@ const state = reactive<QuizFlowState>({
   scaleId: null,
   interrupted: false,
   outTradeNo: null,
+  newBadges: [],
 });
 
 export const quizStore = {
@@ -54,6 +57,7 @@ export const quizStore = {
     state.score = null;
     state.report = null;
     state.interrupted = false;
+    state.newBadges = [];
   },
 
   /** 按 quizId 设置当前测评（只有 id 时） */
@@ -69,6 +73,7 @@ export const quizStore = {
     state.score = null;
     state.report = null;
     state.interrupted = false;
+    state.newBadges = [];
   },
 
   setSession(session: StartResult | ResumeResult): void {
@@ -79,6 +84,7 @@ export const quizStore = {
     state.score = score;
     state.reportId = score.reportId ?? null;
     state.interrupted = !!score.interrupt || score.riskLevel === 'high';
+    state.newBadges = score.unlockedBadges ?? [];
   },
 
   setReport(report: ReportDetail): void {
@@ -109,6 +115,7 @@ export const quizStore = {
     state.scaleId = null;
     state.interrupted = false;
     state.outTradeNo = null;
+    state.newBadges = [];
   },
 };
 

@@ -18,6 +18,7 @@ import { AuthPrincipal } from '../../common/types/auth-principal';
 import {
   AnswerDto,
   DailyCheckinDto,
+  EmotionJournalSaveDto,
   QuizListQueryDto,
   RewardQuotaDto,
   StartSessionDto,
@@ -38,6 +39,14 @@ export interface RuntimeFeatures {
   onboarding: boolean;
   /** 咨询师详情页对接二维码（总开关；具体咨询师仍需已书面授权且配置了二维码） */
   contactQr: boolean;
+  /** v0.9 流量主广告总开关（需 UV≥500 且已开通流量主，默认关） */
+  adsEnabled: boolean;
+  /** 各广告位 ID；为空表示该形式未配置，前端不得创建实例 */
+  adRewardedId: string;
+  adBannerId: string;
+  adInterstitialId: string;
+  /** v0.9 虚拟支付开关：仅 business 主体且已开通虚拟支付商户号才可能为 true */
+  virtualPayEnabled: boolean;
 }
 
 @ApiTags('小程序 · 测试广场（T-01～T-05/T-39～T-44/T-63～T-66）')
@@ -54,12 +63,25 @@ export class QuizCatalogController {
   runtime(): RuntimeFeatures {
     const mode = this.config.get<'personal' | 'business'>('compliance.mode') ?? 'personal';
     const business = mode === 'business';
+    // v0.9 广告：总开关开 AND 至少配了一个广告位 ID 才下发（避免前端拿到空 ID 创建实例报错）
+    const adsConfigured = this.config.get<{ enabled: boolean; rewardedId: string; bannerId: string; interstitialId: string }>('ads');
+    const adsEnabled = !!adsConfigured?.enabled && !!(
+      adsConfigured.rewardedId || adsConfigured.bannerId || adsConfigured.interstitialId
+    );
+    // v0.9 虚拟支付：个人主体强制关闭，即使 env 误开也不下发（合规硬闸）
+    const virtualPayEnabled = business && (this.config.get<boolean>('virtualPay.enabled') ?? false);
+
     return {
       mode,
       booking: business,
       payment: business,
       onboarding: business,
       contactQr: this.config.get<boolean>('compliance.contactQr') ?? false,
+      adsEnabled,
+      adRewardedId: adsEnabled ? adsConfigured.rewardedId ?? '' : '',
+      adBannerId: adsEnabled ? adsConfigured.bannerId ?? '' : '',
+      adInterstitialId: adsEnabled ? adsConfigured.interstitialId ?? '' : '',
+      virtualPayEnabled,
     };
   }
 
@@ -163,6 +185,30 @@ export class QuizAnswerController {
   @ApiOperation({ summary: 'v0.7.5 每日一问打卡（幂等，返回连续天数）' })
   dailyCheckin(@Body() dto: DailyCheckinDto, @CurrentUser() principal: AuthPrincipal) {
     return this.quiz.dailyCheckin(dto, principal);
+  }
+
+  @Get('journal/today')
+  @ApiOperation({ summary: 'v0.8.0 情绪日记今日数据（日记+每日一问合并）' })
+  journalToday(@CurrentUser() principal: AuthPrincipal) {
+    return this.quiz.journalToday(principal);
+  }
+
+  @Post('journal/save')
+  @ApiOperation({ summary: 'v0.8.0 保存今日情绪日记（幂等覆盖，命中危机词走 G-23）' })
+  journalSave(@Body() dto: EmotionJournalSaveDto, @CurrentUser() principal: AuthPrincipal) {
+    return this.quiz.journalSave(dto, principal);
+  }
+
+  @Get('journal/history')
+  @ApiOperation({ summary: 'v0.8.0 情绪日记历史（供日历回看）' })
+  journalHistory(@Query('days') days: string, @CurrentUser() principal: AuthPrincipal) {
+    return this.quiz.journalHistory(principal, days ? Number(days) : 30);
+  }
+
+  @Get('journal/insight')
+  @ApiOperation({ summary: 'v0.8.0 情绪洞察（近 N 天分布，只描述不诊断）' })
+  journalInsight(@Query('days') days: string, @CurrentUser() principal: AuthPrincipal) {
+    return this.quiz.journalInsight(principal, days ? Number(days) : 7);
   }
 
   @Get('reports')

@@ -328,3 +328,198 @@ export class BizDailyCheckin {
   @CreateDateColumn({ name: 'created_at', type: 'datetime' })
   createdAt: Date;
 }
+
+/** 情绪日记（v0.8.0）：每用户每天一条，唯一索引幂等覆盖 */
+@Entity('biz_emotion_journal')
+export class BizEmotionJournal {
+  @PrimaryGeneratedColumn({ type: 'bigint', unsigned: true })
+  id: string;
+
+  @Column({ name: 'tenant_id', type: 'varchar', length: 32, default: 'platform' })
+  tenantId: string;
+
+  @Column({ name: 'journal_id', type: 'varchar', length: 32, unique: true })
+  journalId: string;
+
+  @Column({ name: 'user_id', type: 'varchar', length: 32 })
+  userId: string;
+
+  @Column({ name: 'journal_date', type: 'varchar', length: 10 })
+  journalDate: string;
+
+  @Column({ type: 'varchar', length: 16 })
+  emotion: string;
+
+  @Column({ type: 'tinyint', default: 1 })
+  intensity: number;
+
+  @Column({ type: 'text', nullable: true })
+  content: string | null;
+
+  @Column({ type: 'varchar', length: 255, default: '[]' })
+  tags: string;
+
+  @CreateDateColumn({ name: 'created_at', type: 'datetime' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at', type: 'datetime' })
+  updatedAt: Date;
+}
+
+// ==================== v1.0 趣味玩法与社交增长 ====================
+
+/** 互测配对关系（initiator 发起，partner 可为游客；claim 后回填 partner_id） */
+@Entity('biz_quiz_pairing')
+export class BizQuizPairing {
+  @PrimaryGeneratedColumn({ type: 'bigint', unsigned: true })
+  id: string;
+
+  @Column({ name: 'tenant_id', type: 'varchar', length: 32, default: 'platform' })
+  tenantId: string;
+
+  @Column({ name: 'pairing_id', type: 'varchar', length: 32, unique: true })
+  pairingId: string;
+
+  @Column({ name: 'quiz_id', type: 'varchar', length: 64 })
+  quizId: string;
+
+  /** 玩法：type_match 好友互测 / perspective 换位思考（维度题 sum 方法） */
+  @Column({ type: 'varchar', length: 24, default: 'type_match' })
+  mode: 'type_match' | 'perspective';
+
+  @Column({ name: 'initiator_id', type: 'varchar', length: 32 })
+  initiatorId: string;
+
+  @Column({ name: 'partner_id', type: 'varchar', length: 32, nullable: true })
+  partnerId: string | null;
+
+  @Column({ type: 'varchar', length: 48, unique: true })
+  token: string;
+
+  @Column({ type: 'varchar', length: 16, default: 'pending' })
+  status: 'pending' | 'completed';
+
+  @CreateDateColumn({ name: 'created_at', type: 'datetime' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at', type: 'datetime' })
+  updatedAt: Date;
+}
+
+/** 游客/好友答案（不依赖登录；role=self|partner） */
+@Entity('biz_quiz_answer_guest')
+export class BizQuizAnswerGuest {
+  @PrimaryGeneratedColumn({ type: 'bigint', unsigned: true })
+  id: string;
+
+  @Column({ name: 'tenant_id', type: 'varchar', length: 32, default: 'platform' })
+  tenantId: string;
+
+  @Column({ name: 'answer_id', type: 'varchar', length: 32, unique: true })
+  answerId: string;
+
+  @Column({ name: 'pairing_id', type: 'varchar', length: 32 })
+  pairingId: string;
+
+  @Column({ name: 'user_id', type: 'varchar', length: 32, nullable: true })
+  userId: string | null;
+
+  @Column({ type: 'varchar', length: 16 })
+  role: 'self' | 'partner';
+
+  @Column({ name: 'answers_json', type: 'json', comment: '题号 -> 选项 value（字符串）' })
+  answersJson: Record<string, string>;
+
+  @Column({ name: 'result_type', type: 'varchar', length: 64, nullable: true })
+  resultType: string | null;
+
+  @Column({ name: 'dimension_scores', type: 'json', nullable: true })
+  dimensionScores: QuizDimension[] | null;
+
+  @CreateDateColumn({ name: 'created_at', type: 'datetime' })
+  createdAt: Date;
+}
+
+/** 互测对比报告（仅配对双方可见） */
+@Entity('biz_pairing_report')
+export class BizPairingReport {
+  @PrimaryGeneratedColumn({ type: 'bigint', unsigned: true })
+  id: string;
+
+  @Column({ name: 'tenant_id', type: 'varchar', length: 32, default: 'platform' })
+  tenantId: string;
+
+  @Column({ name: 'report_id', type: 'varchar', length: 32, unique: true })
+  reportId: string;
+
+  @Column({ name: 'pairing_id', type: 'varchar', length: 32 })
+  pairingId: string;
+
+  @Column({ type: 'varchar', length: 24 })
+  mode: 'type_match' | 'perspective';
+
+  @Column({ name: 'comparison_json', type: 'json', nullable: true })
+  comparisonJson: Record<string, unknown> | null;
+
+  @Column({ name: 'radar_json', type: 'json', nullable: true })
+  radarJson: Record<string, unknown> | null;
+
+  @CreateDateColumn({ name: 'created_at', type: 'datetime' })
+  createdAt: Date;
+}
+
+/** 勋章定义（运营可配置，只作参与纪念） */
+@Entity('biz_badge_def')
+export class BizBadgeDef {
+  @PrimaryGeneratedColumn({ type: 'bigint', unsigned: true })
+  id: string;
+
+  @Column({ name: 'tenant_id', type: 'varchar', length: 32, default: 'platform' })
+  tenantId: string;
+
+  @Column({ name: 'badge_key', type: 'varchar', length: 64, unique: true })
+  badgeKey: string;
+
+  @Column({ type: 'varchar', length: 64 })
+  name: string;
+
+  @Column({ type: 'varchar', length: 16, nullable: true })
+  emoji: string | null;
+
+  @Column({ type: 'varchar', length: 32, nullable: true })
+  category: string | null;
+
+  @Column({ name: 'event_type', type: 'varchar', length: 48 })
+  eventType: string;
+
+  @Column({ name: 'need_count', type: 'int', default: 1 })
+  needCount: number;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  description: string | null;
+
+  @Column({ type: 'int', default: 0 })
+  sort: number;
+}
+
+/** 用户勋章（user_id + badge_key 唯一，幂等解锁） */
+@Entity('biz_user_badge')
+export class BizUserBadge {
+  @PrimaryGeneratedColumn({ type: 'bigint', unsigned: true })
+  id: string;
+
+  @Column({ name: 'tenant_id', type: 'varchar', length: 32, default: 'platform' })
+  tenantId: string;
+
+  @Column({ name: 'user_id', type: 'varchar', length: 32 })
+  userId: string;
+
+  @Column({ name: 'badge_key', type: 'varchar', length: 64 })
+  badgeKey: string;
+
+  @Column({ name: 'source_event', type: 'varchar', length: 64, nullable: true })
+  sourceEvent: string | null;
+
+  @Column({ name: 'unlocked_at', type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
+  unlockedAt: Date;
+}

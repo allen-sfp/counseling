@@ -17,19 +17,25 @@
         </view>
         <view v-if="!counselors.length" class="tiny center" style="margin-top:40rpx">暂无咨询师数据</view>
         <view class="info-box">🛡️ 所有咨询师资质已核验 · 遵循心理咨询伦理规范 · 你的对话内容加密存储</view>
+        <!-- v0.9 广告占位：仅在开关开启且配置广告位时由原生 Banner 覆盖，平时不占高度 -->
+        <view v-if="showBannerSpace" class="ad-banner-space"></view>
       </view>
     </scroll-view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { go, goWith } from '@/utils/quiz-nav';
 import { catalogApi, type CounselorCard } from '@/api/business';
 import { quizStore } from '@/utils/quiz-store';
 import { counselorAvatar } from '@/utils/counselor-avatar';
+import { showBannerAd } from '@/utils/ads';
+import { runtime } from '@/utils/compliance';
 
 const counselors = ref<CounselorCard[]>([]);
+const showBannerSpace = ref(false);
+let destroyBanner: (() => void) | null = null;
 
 function onDetail(c: CounselorCard): void {
   quizStore.state.current = {
@@ -48,9 +54,21 @@ async function load(): Promise<void> {
     console.error('[t12] counselors load failed', e);
   }
 }
-onMounted(load);
+onMounted(() => {
+  load();
+  // v0.9 Banner：仅开启且配置了广告位时创建；失败静默降级
+  if (runtime.value.adsEnabled && runtime.value.adBannerId) {
+    showBannerSpace.value = true;
+    destroyBanner = showBannerAd('bottom');
+  }
+});
+onUnmounted(() => {
+  destroyBanner?.();
+  destroyBanner = null;
+});
 </script>
 
 <style scoped>
 .avatar-img { display: block; overflow: hidden; background: linear-gradient(135deg,#F8EDE3,#EAF2EE); }
+.ad-banner-space { height: 220rpx; }
 </style>

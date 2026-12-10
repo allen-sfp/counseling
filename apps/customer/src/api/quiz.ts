@@ -100,6 +100,45 @@ export interface DailyCheckinResult {
   echo: string | null;
   streak: number;
   duplicate: boolean;
+  /** v1.0：本次解锁勋章 badgeKey（如连续7天达成） */
+  unlockedBadges?: string[];
+}
+
+/** v0.8.0 情绪日记条目 */
+export interface JournalEntry {
+  journalId: string;
+  date: string;
+  emotion: string;
+  intensity: number;
+  content: string;
+  tags: string[];
+}
+
+/** v0.8.0 情绪日记今日数据（含内嵌的每日一问） */
+export interface JournalToday {
+  date: string;
+  journal: JournalEntry | null;
+  streak: number;
+  daily: DailyDetail;
+}
+
+/** v0.8.0 保存日记结果（命中危机词时 blocked=true，不写入正文） */
+export interface JournalSaveResult {
+  blocked: boolean;
+  crisis: boolean;
+  message?: string;
+  hotline?: string;
+  journal?: JournalEntry;
+  /** v1.0：本次解锁勋章 badgeKey（如累计7篇） */
+  unlockedBadges?: string[];
+}
+
+/** v0.8.0 情绪洞察（只描述，不诊断） */
+export interface JournalInsight {
+  days: number;
+  total: number;
+  distribution: { emotion: string; count: number }[];
+  topTags: { tag: string; count: number }[];
 }
 
 export interface HomeData {
@@ -178,6 +217,104 @@ export interface FunTypeReading {
   traits: string[];
   strengths: string[];
   tips: string[];
+  /** v1.0 结果卡主视觉 */
+  emoji?: string;
+  themeColor?: string;
+  coverPrompt?: string;
+}
+
+// ---------------- v1.0 好友互测 / 换位思考 / 图鉴 ----------------
+export type PairingMode = 'type_match' | 'perspective';
+
+export interface PairingQuestion {
+  no: number;
+  type: 'scenario' | 'likert';
+  dimension?: string | null;
+  text?: string;
+  options: { label?: string; value?: string }[];
+}
+
+export interface PairingDetail {
+  token: string;
+  quizId: string;
+  mode: PairingMode;
+  name: string;
+  questionCount: number;
+  dimensionLabels: Record<string, string> | null;
+  questions: PairingQuestion[];
+  disclaimer: string;
+}
+
+export interface PairingAnswerResult {
+  interrupt: boolean;
+  level?: 'high';
+  message?: string;
+  role?: 'self' | 'partner';
+  resultType?: string | null;
+  resultLabel?: string | null;
+  dimensions?: { key: string; label: string; score: number; max?: number }[];
+  reading?: FunTypeReading | null;
+  bothDone?: boolean;
+  reportId?: string | null;
+  needClaim?: boolean;
+  /** v1.0：本次解锁勋章 badgeKey（双方答完时才有） */
+  unlockedBadges?: string[];
+}
+
+export interface RadarDim {
+  key: string;
+  label: string;
+  self: number;
+  partner: number;
+  max: number;
+}
+
+export interface RadarDiff {
+  key: string;
+  label: string;
+  self: number;
+  partner: number;
+  diff: number;
+  scene: string;
+  copy: string;
+}
+
+export interface PairingReport {
+  reportId: string;
+  mode: PairingMode;
+  comparison: {
+    selfType?: string;
+    partnerType?: string;
+    selfLabel?: string;
+    partnerLabel?: string;
+    selfReading?: FunTypeReading | null;
+    partnerReading?: FunTypeReading | null;
+    reading?: string | null;
+  } | null;
+  radar: {
+    dimensions: RadarDim[];
+    diffs: RadarDiff[];
+    maxDiffCopy: string;
+    minDiffCopy: string;
+  } | null;
+  disclaimer: string;
+}
+
+export interface BadgeItem {
+  badgeKey: string;
+  name: string;
+  emoji: string | null;
+  category: string | null;
+  description: string | null;
+  needCount: number;
+  unlocked: boolean;
+  unlockedAt: string | null;
+}
+
+export interface BadgeData {
+  items: BadgeItem[];
+  unlocked: number;
+  total: number;
 }
 
 export interface ScoreResult {
@@ -199,6 +336,8 @@ export interface ScoreResult {
   riskLevel: 'low' | 'medium' | 'high' | null;
   reportId: string | null;
   unlocked: boolean;
+  /** v1.0：本次提交新解锁的勋章 badgeKey 列表（可为空） */
+  unlockedBadges?: string[];
 }
 
 /** v0.6.6 最近测评列表项（后端按当前用户从库里查） */
@@ -322,6 +461,21 @@ export const quizApi = {
       data: { questionId, optionIndex },
     }),
 
+  /** v0.8.0 情绪日记今日数据（日记+每日一问合并） */
+  journalToday: () => request<JournalToday>({ url: '/q/journal/today' }),
+
+  /** v0.8.0 保存今日情绪日记（命中危机词走 G-23） */
+  journalSave: (data: { emotion: string; intensity: number; content?: string; tags?: string[] }) =>
+    request<JournalSaveResult>({ url: '/q/journal/save', method: 'POST', data }),
+
+  /** v0.8.0 情绪日记历史 */
+  journalHistory: (days = 30) =>
+    request<{ items: JournalEntry[] }>({ url: '/q/journal/history', data: { days } }),
+
+  /** v0.8.0 情绪洞察（近 N 天分布） */
+  journalInsight: (days = 7) =>
+    request<JournalInsight>({ url: '/q/journal/insight', data: { days } }),
+
   /** v0.6.6 最近测评列表（当前用户真实历史，需登录） */
   myReports: (limit = 20) =>
     request<{ items: MyReportItem[]; total: number }>({
@@ -331,6 +485,33 @@ export const quizApi = {
 
   /** T-15/T-16 报告详情（未解锁仅概览） */
   report: (reportId: string) => request<ReportDetail>({ url: `/q/reports/${reportId}` }),
+
+  /** v1.0 P-01 发起互测 */
+  pairingCreate: (quizId: string, mode: PairingMode) =>
+    request<{ pairingId: string; token: string; mode: PairingMode; quizId: string; sharePath: string; disclaimer: string }>({
+      url: '/q/pairing/create',
+      method: 'POST',
+      data: { quizId, mode },
+    }),
+
+  /** v1.0 P-02 游客拉题（无需登录） */
+  pairingDetail: (token: string) =>
+    request<PairingDetail>({ url: '/q/pairing/detail', data: { token }, auth: false }),
+
+  /** v1.0 P-02 提交互测答案（游客可答） */
+  pairingAnswer: (data: { token: string; role: 'self' | 'partner'; answers: Record<string, string>; deviceId?: string }) =>
+    request<PairingAnswerResult>({ url: '/q/pairing/answer', method: 'POST', data, auth: false }),
+
+  /** v1.0 P-03 登录后归属答案 */
+  pairingClaim: (data: { token: string; role: 'self' | 'partner'; deviceId?: string }) =>
+    request<{ claimed: boolean; role: string; unlockedBadges?: string[] }>({ url: '/q/pairing/claim', method: 'POST', data }),
+
+  /** v1.0 P-04 对比报告（双方可见） */
+  pairingReport: (reportId: string) =>
+    request<PairingReport>({ url: `/q/pairing/report/${reportId}` }),
+
+  /** v1.0 B-02 图鉴列表 */
+  badges: () => request<BadgeData>({ url: '/q/badges' }),
 
   /** T-54 查询本周额度 */
   quota: () => request<QuotaData>({ url: '/q/quota' }),

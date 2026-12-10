@@ -64,6 +64,17 @@ export interface AppConfiguration {
     /** 咨询师对接二维码总开关：默认关闭，需显式开启且咨询师已书面授权才下发 */
     contactQr: boolean;
   };
+  /** v0.9 流量主广告：默认全关；广告位 ID 由后台下发，不硬编码 */
+  ads: {
+    enabled: boolean;
+    rewardedId: string;
+    bannerId: string;
+    interstitialId: string;
+  };
+  /** v0.9 虚拟支付：企业/个体户专属，默认关闭 */
+  virtualPay: {
+    enabled: boolean;
+  };
 }
 
 const toNumber = (value: string | undefined, fallback: number): number => {
@@ -139,5 +150,16 @@ export default (): AppConfiguration => ({
     mode: process.env.COMPLIANCE_MODE === 'business' ? 'business' : 'personal',
     // 咨询师对接二维码默认关闭；即使开启，仍需该咨询师 contactQrConsent=true 才下发
     contactQr: process.env.CONTACT_QR_ENABLED === 'true',
+  },
+  /** v0.9 流量主广告：默认全关；广告位 ID 从后台下发，代码不硬编码 */
+  ads: {
+    enabled: process.env.AD_ENABLED === 'true',
+    rewardedId: process.env.AD_REWARDED_ID ?? '',
+    bannerId: process.env.AD_BANNER_ID ?? '',
+    interstitialId: process.env.AD_INTERSTITIAL_ID ?? '',
+  },
+  /** v0.9 虚拟支付：企业/个体户专属，默认关闭 */
+  virtualPay: {
+    enabled: process.env.VIRTUAL_PAY_ENABLED === 'true',
   },
 });

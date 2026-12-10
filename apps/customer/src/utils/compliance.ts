@@ -21,6 +21,14 @@ export interface RuntimeFeatures {
   onboarding: boolean;
   /** 咨询师详情页对接二维码（总开关；具体咨询师仍需已书面授权且配置了二维码） */
   contactQr: boolean;
+  /** v0.9 流量主广告总开关（默认关，UV≥500 且开通流量主后才开） */
+  adsEnabled: boolean;
+  /** 各广告位 ID；为空表示未配置，前端不得创建实例 */
+  adRewardedId: string;
+  adBannerId: string;
+  adInterstitialId: string;
+  /** v0.9 虚拟支付开关：仅 business 主体且开通虚拟支付商户号才可能为 true */
+  virtualPayEnabled: boolean;
 }
 
 /** 安全默认值：接口拉取前按个人主体处理，避免短暂暴露付费入口 */
@@ -30,6 +38,11 @@ const SAFE_DEFAULT: RuntimeFeatures = {
   payment: false,
   onboarding: false,
   contactQr: false,
+  adsEnabled: false,
+  adRewardedId: '',
+  adBannerId: '',
+  adInterstitialId: '',
+  virtualPayEnabled: false,
 };
 
 export const runtime = ref<RuntimeFeatures>({ ...SAFE_DEFAULT });
@@ -44,6 +57,10 @@ export const canPay = computed(() => runtime.value.payment);
 export const canOnboard = computed(() => runtime.value.onboarding);
 /** 是否可展示咨询师对接二维码（总开关；具体咨询师仍需后端下发 contactQrUrl） */
 export const canContactQr = computed(() => runtime.value.contactQr);
+/** v0.9 是否可展示广告（总开关；各形式还需对应广告位 ID 非空） */
+export const canShowAds = computed(() => runtime.value.adsEnabled);
+/** v0.9 是否可走虚拟支付（仅企业/个体户，默认关） */
+export const canVirtualPay = computed(() => runtime.value.virtualPayEnabled);
 
 let loaded = false;
 
@@ -69,5 +86,7 @@ export default {
   canPay,
   canOnboard,
   canContactQr,
+  canShowAds,
+  canVirtualPay,
   loadCompliance,
 };

@@ -31,6 +31,58 @@ export class StartSessionDto {
   deviceId?: string;
 }
 
+/** v1.0 发起互测（mode=perspective 为换位思考维度雷达） */
+export class PairingCreateDto {
+  @ApiProperty({ description: '测评业务ID（趣味图鉴 / 维度自评）' })
+  @IsString()
+  @Length(2, 64)
+  quizId: string;
+
+  @ApiProperty({ description: '玩法：type_match 好友互测 / perspective 换位思考' })
+  @IsIn(['type_match', 'perspective'])
+  mode: 'type_match' | 'perspective';
+}
+
+/** v1.0 提交互测答案（游客可答，无需登录） */
+export class PairingAnswerDto {
+  @ApiProperty({ description: '分享令牌' })
+  @IsString()
+  @Length(8, 48)
+  token: string;
+
+  @ApiProperty({ description: '角色：self 发起人本人 / partner 好友' })
+  @IsIn(['self', 'partner'])
+  role: 'self' | 'partner';
+
+  @ApiProperty({ description: '答案：题号 -> 选项 value（维度题为 1~5 分字符串）', type: Object })
+  @IsObject()
+  answers: Record<string, string>;
+
+  @ApiPropertyOptional({ description: '游客设备号（claim 时用）' })
+  @IsOptional()
+  @IsString()
+  @Length(8, 64)
+  deviceId?: string;
+}
+
+/** v1.0 登录后把游客答案归属到账号 */
+export class PairingClaimDto {
+  @ApiProperty({ description: '分享令牌' })
+  @IsString()
+  @Length(8, 48)
+  token: string;
+
+  @ApiProperty({ description: '角色' })
+  @IsIn(['self', 'partner'])
+  role: 'self' | 'partner';
+
+  @ApiPropertyOptional({ description: '游客设备号' })
+  @IsOptional()
+  @IsString()
+  @Length(8, 64)
+  deviceId?: string;
+}
+
 /** 单题作答 */
 export class AnswerDto {
   @ApiProperty({ description: '题号（从 1 开始）' })
@@ -112,4 +164,30 @@ export class DailyCheckinDto {
   @Min(0)
   @Max(3)
   optionIndex: number;
+}
+
+/** v0.8.0 情绪日记保存：每用户每天一条，重复保存覆盖 */
+export class EmotionJournalSaveDto {
+  @ApiProperty({ description: '情绪 key（如 happy/calm/anxious 等 8 类）' })
+  @IsString()
+  @Length(1, 16)
+  emotion: string;
+
+  @ApiProperty({ description: '强度 1-5', minimum: 1, maximum: 5 })
+  @IsInt()
+  @Min(1)
+  @Max(5)
+  intensity: number;
+
+  @ApiPropertyOptional({ description: '一句话记录（可空）' })
+  @IsOptional()
+  @IsString()
+  @Length(0, 500)
+  content?: string;
+
+  @ApiPropertyOptional({ description: '标签数组（最多 6 个）' })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  tags?: string[];
 }

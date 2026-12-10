@@ -12,9 +12,13 @@ import {
   BizQuizResult,
   BizRiskEvent,
   BizDailyCheckin,
+  BizEmotionJournal,
   QuizAnswer,
   QuizDimension,
 } from '../../database/entities/miniapp-quiz.entities';
+import { ComplianceService } from '../../common/compliance/compliance.service';
+import { NotificationService } from '../shared/notification.service';
+import { AuditService } from '../audit/audit.service';
 import {
   BizScale,
   BizScaleQuestion,
@@ -29,6 +33,7 @@ import {
   WANT_TO_TEST,
 } from './v06-catalog';
 import { pickDaily, guideQuizIdFor } from './daily-bank';
+import { SocialGrowthService } from './social-growth.service';
 
 /** 题库维度中文标签（与 scales_v2.0.json / manifest 一致），用于图片题维度分展示 */
 const IMAGE_DIMENSION_LABELS: Record<string, string> = {
@@ -83,11 +88,17 @@ export class QuizService {
     private readonly riskEvents: Repository<BizRiskEvent>,
     @InjectRepository(BizDailyCheckin)
     private readonly dailyCheckins: Repository<BizDailyCheckin>,
+    @InjectRepository(BizEmotionJournal)
+    private readonly journals: Repository<BizEmotionJournal>,
     @InjectRepository(BizScale)
     private readonly scales: Repository<BizScale>,
     @InjectRepository(BizScaleQuestion)
     private readonly scaleQuestions: Repository<BizScaleQuestion>,
+    private readonly compliance: ComplianceService,
+    private readonly notifications: NotificationService,
+    private readonly audit: AuditService,
     private readonly dataSource: DataSource,
+    private readonly social: SocialGrowthService,
   ) {}
 
   // ---------------- 列表与首页 ----------------
@@ -359,6 +370,8 @@ export class QuizService {
       throw e;
     }
 
+    // v1.0：连续打卡勋章（daily_checkin，连续7天）在成功打卡后触发解锁
+    const unlockedBadges = await this.social.unlockBadges(principal.sub, 'daily_checkin');
     return {
       checkinId,
       date: picked.dateStr,
@@ -367,6 +380,7 @@ export class QuizService {
       echo: q.options[idx].echo,
       streak: await this.dailyStreak(principal.sub, picked.dateStr),
       duplicate: false,
+      unlockedBadges,
     };
   }
 
@@ -377,6 +391,194 @@ export class QuizService {
       take: 400,
     });
     return this.calcStreak(rows.map((r) => r.checkDate), todayStr);
+  }
+
+  // ---------------- 情绪日记（v0.8.0） ----------------
+
+  /** 今天日期串：与每日一问共用同一口径（pickDaily 基于本地自然日） */
+  private todayStr(): string {
+    return pickDaily().dateStr;
+  }
+
+  /** 情绪日记今日数据：合并每日一问，前端一页拿全 */
+  async journalToday(principal?: AuthPrincipal) {
+    const dateStr = this.todayStr();
+    let journal: Record<string, unknown> | null = null;
+    let streak = 0;
+    if (principal?.sub) {
+      const mine = await this.journals.findOne({
+        where: { userId: principal.sub, journalDate: dateStr },
+      });
+      if (mine) journal = this.journalView(mine);
+      const rows = await this.journals.find({
+        where: { userId: principal.sub },
+        order: { journalDate: 'DESC' },
+        take: 400,
+      });
+      streak = this.calcStreak(rows.map((r) => r.journalDate), dateStr);
+    }
+    // 复用每日一问详情，内嵌为「今天的小问题」
+    const daily = await this.dailyDetail(principal);
+    return { date: dateStr, journal, streak, daily };
+  }
+
+  /** 保存今日日记：每用户每天一条，重复保存覆盖；命中危机词走 G-23（只留痕不存原文） */
+  async journalSave(
+    dto: { emotion: string; intensity: number; content?: string; tags?: string[] },
+    principal: AuthPrincipal,
+  ) {
+    const dateStr = this.todayStr();
+    const emotion = String(dto.emotion || '').slice(0, 16);
+    const intensity = Number(dto.intensity);
+    if (!emotion || !Number.isInteger(intensity) || intensity < 1 || intensity > 5) {
+      throw new BusinessException(ErrorCode.PARAM_INVALID, '情绪或强度无效', 400);
+    }
+    const content = typeof dto.content === 'string' ? dto.content.slice(0, 500) : '';
+    const tags = Array.isArray(dto.tags) ? dto.tags.slice(0, 6).map((t) => String(t).slice(0, 16)) : [];
+
+    // G-23：自由文本命中危机词 → 硬中断（不保存日记正文）+ 中性求助入口 + 通知 + 审计
+    const crisis = this.compliance.detectCrisis(content);
+    if (crisis.level === 'high') {
+      await this.recordJournalCrisis(principal, dateStr, crisis.hits);
+      return {
+        blocked: true,
+        crisis: true,
+        message:
+          '我看到你写下了让自己担心的内容。先别一个人扛着——请联系身边可信的人，或拨打全国心理援助热线 12356，紧急时拨打 110 / 120。',
+        hotline: '12356',
+      };
+    }
+
+    const existing = await this.journals.findOne({
+      where: { userId: principal.sub, journalDate: dateStr },
+    });
+    const journalId = existing?.journalId || generateId('ej_');
+    await this.journals.save(
+      this.journals.create({
+        id: existing?.id,
+        journalId,
+        tenantId: principal.tid || 'platform',
+        userId: principal.sub,
+        journalDate: dateStr,
+        emotion,
+        intensity,
+        content: content || null,
+        tags: JSON.stringify(tags),
+      } as Partial<BizEmotionJournal>),
+    );
+    // v1.0：情绪记录勋章（journal_save，7篇）在保存后触发解锁
+    const unlockedBadges = await this.social.unlockBadges(principal.sub, 'journal_save');
+    return {
+      blocked: false,
+      crisis: false,
+      unlockedBadges,
+      journal: {
+        journalId,
+        date: dateStr,
+        emotion,
+        intensity,
+        content,
+        tags,
+      },
+    };
+  }
+
+  /** 日记历史：按用户隔离，供日历回看 */
+  async journalHistory(principal: AuthPrincipal, days = 30) {
+    const take = Math.min(Math.max(Number(days) || 30, 1), 90);
+    const since = new Date();
+    since.setDate(since.getDate() - (take - 1));
+    const sinceStr = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, '0')}-${String(since.getDate()).padStart(2, '0')}`;
+    const rows = await this.journals.find({
+      where: { userId: principal.sub },
+      order: { journalDate: 'DESC' },
+      take,
+    });
+    return { items: rows.filter((r) => r.journalDate >= sinceStr).map((r) => this.journalView(r)) };
+  }
+
+  /** 情绪洞察：近 N 天分布与高频标签，只做客观描述、不推断心理状态 */
+  async journalInsight(principal: AuthPrincipal, days = 7) {
+    const take = Math.min(Math.max(Number(days) || 7, 1), 30);
+    const since = new Date();
+    since.setDate(since.getDate() - (take - 1));
+    const sinceStr = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, '0')}-${String(since.getDate()).padStart(2, '0')}`;
+    const rows = (await this.journals.find({
+      where: { userId: principal.sub },
+      order: { journalDate: 'DESC' },
+      take,
+    })).filter((r) => r.journalDate >= sinceStr);
+
+    const emotionCount: Record<string, number> = {};
+    const tagCount: Record<string, number> = {};
+    for (const r of rows) {
+      emotionCount[r.emotion] = (emotionCount[r.emotion] || 0) + 1;
+      let tags: string[] = [];
+      try { tags = JSON.parse(r.tags || '[]'); } catch { tags = []; }
+      for (const t of tags) tagCount[t] = (tagCount[t] || 0) + 1;
+    }
+    const distribution = Object.entries(emotionCount)
+      .map(([emotion, count]) => ({ emotion, count }))
+      .sort((a, b) => b.count - a.count);
+    const topTags = Object.entries(tagCount)
+      .map(([tag, count]) => ({ tag, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 3);
+    return { days: take, total: rows.length, distribution, topTags };
+  }
+
+  private journalView(r: BizEmotionJournal) {
+    let tags: string[] = [];
+    try { tags = JSON.parse(r.tags || '[]'); } catch { tags = []; }
+    return {
+      journalId: r.journalId,
+      date: r.journalDate,
+      emotion: r.emotion,
+      intensity: r.intensity,
+      content: r.content || '',
+      tags,
+    };
+  }
+
+  /** 情绪日记危机留痕：复用 biz_risk_event + 通知 + 审计，不写日记原文（G-23） */
+  private async recordJournalCrisis(
+    principal: AuthPrincipal,
+    dateStr: string,
+    hits: string[],
+  ): Promise<void> {
+    const refId = `journal_${dateStr}`;
+    try {
+      await this.riskEvents.save(
+        this.riskEvents.create({
+          tenantId: principal.tid || 'platform',
+          sessionId: refId.slice(0, 64),
+          userId: principal.sub,
+          quizId: null,
+          triggerRule: 'journal.crisis_detected',
+          level: 'high',
+          action: 'show_hotline',
+        } as Partial<BizRiskEvent>),
+      );
+      await this.notifications.push({
+        userId: principal.sub,
+        tenantId: principal.tid || undefined,
+        type: 'journal_crisis',
+        title: '来自情绪日记的一条提醒',
+        content: '你今天写下的内容让我们有些担心你。若需要支持，请联系咨询师或拨打 12356。',
+        refType: 'emotion_journal',
+        refId,
+      });
+      await this.audit.record({
+        actor: principal.sub,
+        action: 'journal.crisis_detected',
+        result: 'success',
+        tenantId: principal.tid || '',
+        target: refId,
+        after: { hits, action: 'show_hotline', date: dateStr },
+      });
+    } catch (error) {
+      this.logger.warn(`情绪日记危机留痕失败 user=${principal.sub}：${(error as Error).message}`);
+    }
   }
 
   /** 分类页 v0.6：两分区数据（趣味8分类 + 专业5人群），一次返回 */
@@ -589,7 +791,7 @@ export class QuizService {
       scoring.rule,
       scoring.questions,
       answers,
-      IMAGE_DIMENSION_LABELS,
+      scoring.dimensionLabels ?? IMAGE_DIMENSION_LABELS,
     );
     if (scored.riskHit) {
       // 兜底：一次性提交路径同样硬中断
@@ -632,9 +834,17 @@ export class QuizService {
     });
     await this.results.save(result);
 
+    // v1.0 图鉴勋章：测评提交触发（含按 quizId 的收藏家勋章）
+    const unlockedBadges = await this.social.unlockBadges(session.userId ?? '', 'quiz_submit');
+    const collectionBadges = await this.social.unlockBadges(
+      session.userId ?? '',
+      `quiz_submit_${session.quizId}`,
+    );
+
     return {
       interrupt: false,
       ...this.toClientScore(scored, result, session.quizId, scoring.rule.method),
+      unlockedBadges: [...unlockedBadges, ...collectionBadges],
     };
   }
 
@@ -764,11 +974,13 @@ export class QuizService {
     questions: ScoreQuestion[];
     rule: ScoreRule;
     raw: unknown[];
+    dimensionLabels?: Record<string, string>;
   }> {
     const scale = await this.scales.findOne({ where: { code: quizId } });
     let questions: ScoreQuestion[] = [];
     let rule: ScoreRule = { method: 'sum' };
     let raw: unknown[] = [];
+    let dimensionLabels: Record<string, string> | undefined;
 
     if (scale) {
       const rows = await this.scaleQuestions.find({
@@ -803,21 +1015,27 @@ export class QuizService {
           order: { no: 'ASC' },
         });
         raw = rows;
+        // v1.0：fun_text 也承载维度自评（exam_state_dim，sum 方法），需透传 dimension/reverse，
+        // 否则 sum 引擎按 key 累加时所有题落到同一桶，雷达图失效。
         questions = rows.map((r) => ({
           no: r.no,
           type: r.type as ScoreQuestion['type'],
+          dimension: r.dimension,
+          reverse: r.reverse,
           options: r.options,
         }));
         const sr = (pack.scoringRule ?? {}) as {
           method?: ScoreRule['method'];
           typeLabels?: Record<string, string>;
           bands?: ScoreBand[];
+          dimensionLabels?: Record<string, string>;
         };
         rule = {
           method: sr.method ?? 'type_match',
           typeLabels: sr.typeLabels,
           bands: sr.bands,
         };
+        if (sr.dimensionLabels) dimensionLabels = sr.dimensionLabels;
       } else {
         const dimensions = pack ? PACK_DIMENSIONS[pack.quizId] : undefined;
         let rows = await this.quizQuestions.find({
@@ -854,7 +1072,7 @@ export class QuizService {
       }
     }
 
-    return { questions, rule, raw };
+    return { questions, rule, raw, dimensionLabels };
   }
 
   private toClientScore(

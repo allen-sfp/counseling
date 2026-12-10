@@ -31,6 +31,14 @@ export const FUN_QUIZ_TAGS: Record<string, FunCategoryCode[]> = {
   love_temperature: ['relationship', 'single'],
   social_battery: ['relationship', 'personality'],
   career_style: ['personality', 'fun'],
+  // v1.0 趣味图鉴 v2：三套新测评补分类标签，否则首页/分类页按 tag 过滤时永远看不到
+  exam_constitution: ['fun', 'health'],
+  workplace_animal: ['fun', 'personality'],
+  exam_state_dim: ['health', 'fun'],
+  // v1.1 增补：星座 / 智商 / 游戏三套（正好填满原本「敬请期待」的三个分类）
+  constellation_vibe: ['star', 'fun', 'personality'],
+  iq_style: ['iq', 'fun', 'personality'],
+  game_persona: ['game', 'fun', 'personality'],
 };
 
 /**

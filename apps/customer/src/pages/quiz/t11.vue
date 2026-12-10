@@ -9,6 +9,7 @@
           <view class="me-cell" @tap="onMyReports"><view class="ic">📄</view><view class="lb">我的报告</view></view>
           <view class="me-cell" v-if="canBook" @tap="goAppointmentList"><view class="ic">📅</view><view class="lb">我的预约</view></view>
           <view class="me-cell" @tap="onFav"><view class="ic">⭐</view><view class="lb">收藏</view></view>
+          <view class="me-cell" @tap="go('T37')"><view class="ic">🏅</view><view class="lb">我的图鉴</view></view>
           <view class="me-cell" @tap="go('T17')"><view class="ic">🛡️</view><view class="lb">关于与合规</view></view>
         </view>
         <view class="sec-title"><text class="bar"></text>最近测评</view>

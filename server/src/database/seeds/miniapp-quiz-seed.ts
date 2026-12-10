@@ -4,7 +4,7 @@ import {
   BizScale,
   BizScaleQuestion,
 } from '../entities/business-assessment.entities';
-import { BizQuiz, BizQuizQuestion } from '../entities/miniapp-quiz.entities';
+import { BizBadgeDef, BizQuiz, BizQuizQuestion } from '../entities/miniapp-quiz.entities';
 import {
   SCALE_SEED_ROWS,
   QUIZ_PACK_SEED_ROWS,
@@ -15,6 +15,11 @@ import {
   FUN_TEXT_QUESTION_SEED_ROWS,
 } from './data/fun-text-quiz-seed';
 import { canonicalQuizCategory, QUIZ_CATEGORY } from './data/quiz-category-map';
+import {
+  FUN_V2_PACK_SEED_ROWS,
+  FUN_V2_QUESTION_SEED_ROWS,
+  BADGE_SEED_ROWS,
+} from './data/fun-quiz-v2-seed';
 
 /**
  * 测试小程序题库种子（v1.4 / T-37 / T-70）。
@@ -29,6 +34,7 @@ export async function seedMiniappQuiz(dataSource: DataSource): Promise<void> {
   const questions = dataSource.getRepository(BizScaleQuestion);
   const quizzes = dataSource.getRepository(BizQuiz);
   const quizQuestions = dataSource.getRepository(BizQuizQuestion);
+  const badges = dataSource.getRepository(BizBadgeDef);
 
   // ---------- 量表（21 个，按 code 幂等）----------
   for (const row of SCALE_SEED_ROWS) {
@@ -167,6 +173,47 @@ export async function seedMiniappQuiz(dataSource: DataSource): Promise<void> {
     );
   }
 
+  // ---------- 趣味玩法 v1.0：考前体质 / 职场动物 / 备考状态维度题 ----------
+  for (const pack of FUN_V2_PACK_SEED_ROWS) {
+    const existing = await quizzes.findOne({
+      where: { tenantId: 'platform', quizId: pack.quizId },
+    });
+    const payload = {
+      name: pack.name,
+      category: canonicalQuizCategory(pack.category),
+      kind: 'fun_text' as const,
+      questionCount: pack.questionCount,
+      estimatedMinutes: pack.estimatedMinutes,
+      status: 'online' as const,
+      scoringRule: pack.scoringRule as Record<string, unknown>,
+    };
+    if (existing) {
+      await quizzes.update({ id: existing.id }, payload as Parameters<typeof quizzes.update>[1]);
+      continue;
+    }
+    await quizzes.save(quizzes.create({ tenantId: 'platform', quizId: pack.quizId, sort: 30, ...payload }));
+  }
+
+  for (const q of FUN_V2_QUESTION_SEED_ROWS) {
+    const existing = await quizQuestions.findOne({
+      where: { tenantId: 'platform', quizId: q.quizId, no: q.no },
+    });
+    const payload = {
+      type: q.type,
+      text: q.text,
+      options: q.options,
+      dimension: q.dimension ?? null,
+      reverse: q.reverse ?? false,
+    };
+    if (existing) {
+      await quizQuestions.update({ id: existing.id }, payload);
+      continue;
+    }
+    await quizQuestions.save(
+      quizQuestions.create({ tenantId: 'platform', quizId: q.quizId, no: q.no, ...payload }),
+    );
+  }
+
   // ---------- 图片题全集（52 题，quiz_id = IMAGE_ALL）----------
   const imageAllCount = await quizQuestions.count({
     where: { tenantId: 'platform', quizId: 'IMAGE_ALL' },
@@ -188,7 +235,27 @@ export async function seedMiniappQuiz(dataSource: DataSource): Promise<void> {
     await quizQuestions.save(rows);
   }
 
+  // ---------- 勋章定义（v1.0，只作参与纪念，无等级/排名）----------
+  for (let i = 0; i < BADGE_SEED_ROWS.length; i += 1) {
+    const b = BADGE_SEED_ROWS[i];
+    const existing = await badges.findOne({ where: { badgeKey: b.badgeKey } });
+    const payload = {
+      name: b.name,
+      emoji: b.emoji,
+      category: b.category,
+      eventType: b.eventType,
+      needCount: b.needCount,
+      description: b.description,
+      sort: i,
+    };
+    if (existing) {
+      await badges.update({ id: existing.id }, payload);
+      continue;
+    }
+    await badges.save(badges.create({ tenantId: 'platform', badgeKey: b.badgeKey, ...payload }));
+  }
+
   console.log(
-    `  题库种子：量表 ${SCALE_SEED_ROWS.length} 个、图片合辑 ${QUIZ_PACK_SEED_ROWS.length} 个、图片题 ${IMAGE_QUESTION_SEED_ROWS.length} 道、趣味文字题 ${FUN_TEXT_PACK_SEED_ROWS.length} 套/${FUN_TEXT_QUESTION_SEED_ROWS.length} 道（版权闸门按 launch_status 生效）`,
+    `  题库种子：量表 ${SCALE_SEED_ROWS.length} 个、图片合辑 ${QUIZ_PACK_SEED_ROWS.length} 个、图片题 ${IMAGE_QUESTION_SEED_ROWS.length} 道、趣味文字题 ${FUN_TEXT_PACK_SEED_ROWS.length} 套/${FUN_TEXT_QUESTION_SEED_ROWS.length} 道、趣味玩法v1 ${FUN_V2_PACK_SEED_ROWS.length} 套/${FUN_V2_QUESTION_SEED_ROWS.length} 道、勋章 ${BADGE_SEED_ROWS.length} 枚（版权闸门按 launch_status 生效）`,
   );
 }

@@ -47,6 +47,12 @@ import {
   BizQuota,
   BizRiskEvent,
   BizDailyCheckin,
+  BizEmotionJournal,
+  BizQuizPairing,
+  BizQuizAnswerGuest,
+  BizPairingReport,
+  BizBadgeDef,
+  BizUserBadge,
 } from './entities/miniapp-quiz.entities';
 
 // CLI（typeorm-ts-node-commonjs）与 seed 脚本共用此 DataSource。
@@ -114,6 +120,12 @@ export default new DataSource({
     BizQuota,
     BizRiskEvent,
     BizDailyCheckin,
+    BizEmotionJournal,
+    BizQuizPairing,
+    BizQuizAnswerGuest,
+    BizPairingReport,
+    BizBadgeDef,
+    BizUserBadge,
   ],
   migrations: [resolve(__dirname, 'migrations/*{.ts,.js}')],
   synchronize: false,

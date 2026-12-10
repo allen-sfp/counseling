@@ -82,12 +82,17 @@ export class ScoreEngine {
         return this.typeMatch(rule, questions, answers);
       case 'sum':
       default:
-        return this.sum(rule, questions, answers);
+        return this.sum(rule, questions, answers, dimensionLabels);
     }
   }
 
   /** 累加计分：PHQ-9 / GAD-7 / PSS-10 / K10 等自陈量表 */
-  private sum(rule: ScoreRule, questions: ScoreQuestion[], answers: Record<string, ScoreAnswer>): ScoreResult {
+  private sum(
+    rule: ScoreRule,
+    questions: ScoreQuestion[],
+    answers: Record<string, ScoreAnswer>,
+    dimensionLabels?: Record<string, string>,
+  ): ScoreResult {
     const riskSeqs = new Set(rule.riskQuestionSeqs ?? []);
     let total = 0;
     let totalMax = 0;
@@ -127,7 +132,7 @@ export class ScoreEngine {
       suggestion: band?.suggestion ?? band?.action ?? null,
       dimensions: Object.entries(dimensionScores).map(([key, score]) => ({
         key,
-        label: key,
+        label: dimensionLabels?.[key] ?? key,
         score,
         max: dimensionMax[key],
       })),
