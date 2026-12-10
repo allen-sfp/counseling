@@ -91,9 +91,14 @@ export class AnswerDto {
   @Min(1)
   no: number;
 
-  @ApiProperty({ description: '选项：文字题用 value（如 0/1/A），图片题用字母 A-D' })
+  @ApiProperty({
+    description:
+      '选项：文字题用 value（量表为 1~5 短值；type_match 趣味题是类型 key，可达 20 字符，如 logic_deconstructor），图片题用字母 A-D',
+  })
   @IsString()
-  @Length(1, 16)
+  // 上限须覆盖趣味题库最长的 type key（logic_deconstructor=19），否则 class-validator
+  // 会在进入 service 前直接返回 400，表现为「点某个选项没反应」。
+  @Length(1, 64)
   option: string;
 
   @ApiPropertyOptional({ description: '本题作答耗时（毫秒）' })

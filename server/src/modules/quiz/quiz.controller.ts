@@ -15,6 +15,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Public } from '../../common/decorators/public.decorator';
 import { AuthPrincipal } from '../../common/types/auth-principal';
+import { resolveQuizImageDir } from '../../common/utils/quiz-image-dir';
 import {
   AnswerDto,
   DailyCheckinDto,
@@ -119,7 +120,7 @@ export class QuizCatalogController {
     if (!path || path.includes('..') || path.includes('\0') || path.startsWith('/')) {
       throw new BadRequestException('invalid image path');
     }
-    const root = join(process.cwd(), 'src/database/seeds/data/quiz_images');
+    const root = resolveQuizImageDir();
     const file = join(root, path);
     if (!file.startsWith(root + sep) || !existsSync(file)) {
       throw new NotFoundException('image not found');

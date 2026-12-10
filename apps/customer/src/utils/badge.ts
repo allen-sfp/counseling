@@ -2,7 +2,7 @@ import { ref } from 'vue';
 import { imApi, notificationApi } from '../api/business';
 import { loadTokens } from '../api/http';
 
-/** 「我的」Tab 在底栏中的下标（首页 / 分类 / AI助手 / 我的）；通知红点迁移到这里 */
+/** 「我的」Tab 在底栏中的下标（首页 / 分类 / AI倾听 / 我的）；通知红点迁移到这里 */
 export const MESSAGE_TAB_INDEX = 3;
 
 /**

@@ -1,9 +1,8 @@
-import { join } from 'path';
-import { existsSync } from 'fs';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { TraceIdMiddleware } from '../common/middleware/trace-id.middleware';
+import { resolveQuizImageDir } from '../common/utils/quiz-image-dir';
 
 /**
  * HTTP 层统一装配：main.ts 与 e2e 共用同一套中间件/管道/权限前缀，
@@ -22,10 +21,8 @@ export function configureHttpApp(app: NestExpressApplication): void {
 
   // 图片脑力测静态资源（T-11）：mock 阶段由本地目录提供，生产应替换为 CDN/COS。
   // seed 落库路径形如「图片测评题库/01_图形序列/SEQ-001_stem.png」，挂载根为其上级 quiz_images。
-  const imageDir = join(process.cwd(), 'src/database/seeds/data/quiz_images');
-  if (existsSync(imageDir)) {
-    app.useStaticAssets(imageDir, { prefix: `/${prefix}/static/quiz-images/` });
-  }
+  const imageDir = resolveQuizImageDir();
+  app.useStaticAssets(imageDir, { prefix: `/${prefix}/static/quiz-images/` });
   app.enableCors({
     origin: true,
     credentials: true,

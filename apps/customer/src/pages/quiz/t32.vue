@@ -6,7 +6,7 @@
       <view class="ai-hd-main">
         <image class="head-logo" :src="BRAND_LOGO" mode="aspectFit" />
         <view class="ai-hd-tx">
-          <view class="hd-title">AI 助手 <text class="ai-online">在线</text></view>
+          <view class="hd-title">AI 倾听 <text class="ai-online">在线</text></view>
           <view class="hd-sub">心理与情感陪伴 · 不评判，慢慢说</view>
         </view>
       </view>
@@ -83,7 +83,7 @@ interface ChatMessage extends AiChatMessage {
   blocked?: boolean;
 }
 
-const disclaimer = 'AI 助手仅提供心理与情感支持，不做诊断、不开药、不替代专业咨询。遇到紧急情况请及时求助。';
+const disclaimer = 'AI 倾听仅提供心理与情感支持，不做诊断、不开药、不替代专业咨询。遇到紧急情况请及时求助。';
 const quicks = ['最近总是有点焦虑', '和伴侣沟通很累', '睡不着，脑子停不下来', '想梳理一下情绪'];
 
 const messages = ref<ChatMessage[]>([]);

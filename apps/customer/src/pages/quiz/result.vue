@@ -179,6 +179,7 @@ import BadgeUnlockToast from '@/components/BadgeUnlockToast.vue';
 import { BRAND_LOGO } from '../../utils/brand-logo';
 import { safeDecodeParam } from '../../utils/param-decode';
 import { showInterstitialAd } from '../../utils/ads';
+import { onShareAppMessage } from '@dcloudio/uni-app';
 
 const reportId = ref('');
 const quizId = ref('');
@@ -300,6 +301,26 @@ onLoad(async (options) => {
     try { report.value = await quizApi.report(reportId.value); } catch { /* ignore */ }
     loading.value = false;
   }
+});
+
+/**
+ * v1.1 修复：转发弹窗 %E4%BD%A0 乱码。
+ * 之前本页有「分享给好友」按钮(open-type=share)却没定义 onShareAppMessage，
+ * 微信转发弹窗拿不到自定义标题，退回用原始路由参数（含编码串）当标题/path，
+ * 于是好友看到 %E4%BD%A0 这类乱码。
+ * 现在明确：标题用页面内已解码的中文状态；path 只带 reportId（落地页凭它取权威数据，
+ * 不塞任何 encodeURIComponent 过的中文参数），彻底避开编码串。
+ */
+onShareAppMessage(() => {
+  const cleanTitle = headline.value
+    ? `${name.value} · ${headline.value}`
+    : `${name.value} · 我的测评结果`;
+  return {
+    title: cleanTitle,
+    path: reportId.value
+      ? `/pages/quiz/result?reportId=${reportId.value}`
+      : '/pages/quiz/t01',
+  };
 });
 </script>
 

@@ -27,5 +27,7 @@ ENV NODE_ENV=production \
     PORT=80
 WORKDIR /app
 COPY --from=build /out /app
+# 图片题资源：pnpm deploy 只带 dist + node_modules，需显式把 seed 图片放进镜像
+COPY --from=build /app/server/src/database/seeds/data/quiz_images /app/assets/quiz_images
 EXPOSE 80
 CMD ["node", "dist/main.js"]

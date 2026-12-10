@@ -81,6 +81,12 @@ const router = createRouter({
           component: () => import('@/views/xhs/XhsView.vue'),
           meta: { title: '小红书运营', perm: 'menu:xhs', menuCode: 'admin:xhs' },
         },
+        {
+          path: '/feedback',
+          name: 'feedback',
+          component: () => import('@/views/feedback/FeedbackView.vue'),
+          meta: { title: '用户反馈', perm: 'menu:feedback', menuCode: 'admin:feedback' },
+        },
         { path: '/system', redirect: '/system/users' },
         {
           path: '/system/users',

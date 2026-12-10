@@ -374,7 +374,7 @@ page {
 .proto-page .free-banner .fb-ic {font-size:36rpx}
 .proto-page .free-banner .fb-tx {font-size:23rpx;font-weight:700;color:#534AB7;line-height:1.4}
 .proto-page .free-banner .fb-tx .sm {font-size:19rpx;color:#8E86B8;font-weight:400}
-/* v0.7 AI 助手 */
+/* v0.7 AI 倾听 */
 .proto-page .ai-page {display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .proto-page .ai-hd {display:flex;align-items:center;justify-content:space-between;padding:8rpx 32rpx 18rpx}
 .proto-page .ai-hd .hd-title {font-size:32rpx;font-weight:800}
@@ -439,7 +439,7 @@ page {
 .proto-page .greeting-tx {flex:1;min-width:0}
 /* 分类：标题左侧（.hd 为 20+ 页通用类，用专属修饰类隔离，不改通用样式） */
 .proto-page .hd-brand {--logo-size:44rpx}
-/* AI 助手：标题左侧 */
+/* AI 倾听：标题左侧 */
 .proto-page .ai-hd {--logo-size:44rpx}
 .proto-page .ai-hd-main {display:flex;align-items:center;gap:16rpx;flex:1;min-width:0}
 .proto-page .ai-hd-tx {min-width:0}

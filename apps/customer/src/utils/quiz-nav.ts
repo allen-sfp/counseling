@@ -40,6 +40,7 @@ const ROUTE: Record<string, string> = {
   T36: '/pages/quiz/t36',
   T37: '/pages/quiz/t37',
   T38: '/pages/quiz/t38',
+  T39: '/pages/quiz/t39',
 };
 const TAB = new Set(['T01', 'T02', 'T32', 'T11']);
 
@@ -100,7 +101,7 @@ export function goAppointmentList(): void {
   uni.navigateTo({ url, fail: () => uni.reLaunch({ url }) });
 }
 
-/** 打开消息通知：原「消息」Tab 已改为 AI 助手，通知入口迁移到「我的」页 */
+/** 打开消息通知：原「消息」Tab 已改为 AI 倾听，通知入口迁移到「我的」页 */
 export function goNotifications(): void {
   const url = ROUTE.T16;
   uni.navigateTo({ url, fail: () => uni.reLaunch({ url }) });

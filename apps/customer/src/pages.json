@@ -243,7 +243,7 @@
     {
       "path": "pages/quiz/t32",
       "style": {
-        "navigationBarTitleText": "AI助手",
+        "navigationBarTitleText": "AI倾听",
         "navigationStyle": "custom",
         "backgroundColor": "#F6F2EC"
       }
@@ -292,6 +292,14 @@
       "path": "pages/quiz/t38",
       "style": {
         "navigationBarTitleText": "趣味图鉴",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
+      "path": "pages/quiz/t39",
+      "style": {
+        "navigationBarTitleText": "问题反馈",
         "navigationStyle": "custom",
         "backgroundColor": "#F6F2EC"
       }

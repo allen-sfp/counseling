@@ -65,7 +65,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { onLoad } from '@dcloudio/uni-app';
+import { onLoad, onShareAppMessage } from '@dcloudio/uni-app';
 import { BRAND_LOGO } from '../../utils/brand-logo';
 import { safeDecodeParam } from '../../utils/param-decode';
 
@@ -101,7 +101,7 @@ function back() {
 }
 
 onLoad((options) => {
-  quizId.value = options?.quizId || '';
+  quizId.value = options?.quizId ? safeDecodeParam(options.quizId) : '';
   // v0.7.19：用容错解码替代裸 decodeURIComponent。
   // 平台可能已自动解码一次，裸解会在文案含 % 时抛 URIError 中断整段赋值，
   // 导致结论/标签显示成 %E4%BD%A0 编码串或整页数据丢失。
@@ -115,6 +115,18 @@ onLoad((options) => {
   const p = Number(options?.percent);
   percent.value = Number.isFinite(p) && options?.percent !== undefined && options?.percent !== '' ? p : null;
 });
+
+/**
+ * v1.1 修复：转发弹窗 %E4%BD%A0 乱码。
+ * 海报页跳转时 URL 带了一堆 encodeURIComponent 中文参数，
+ * 本页虽有「分享给好友」按钮却没定义 onShareAppMessage，微信转发弹窗退回用
+ * 原始路由参数当标题/path → 好友看到编码串乱码。
+ * 现在标题用已解码的 label/name，path 回首页（海报页依赖参数，转发回本页会丢数据）。
+ */
+onShareAppMessage(() => ({
+  title: label.value ? `${name.value} · ${label.value}` : `${name.value} · 来测一测`,
+  path: '/pages/quiz/t01',
+}));
 
 /* ---------------- canvas 绘制工具 ---------------- */
 

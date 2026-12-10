@@ -530,6 +530,29 @@ export const xhsAdminApi = {
   deleteScript: (scriptId: string) => request<{ ok: true }>({ url: `/o/xhs/scripts/${scriptId}`, method: 'DELETE' }),
 };
 
+// ---------------- 用户反馈 ----------------
+
+export interface UserFeedback {
+  feedbackId: string;
+  userId: string | null;
+  type: 'problem' | 'suggestion' | 'other';
+  content: string;
+  contact: string | null;
+  status: 'pending' | 'resolved' | 'ignored';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const feedbackAdminApi = {
+  list: (params: Dict) => request<Paged<UserFeedback>>({ url: '/o/feedbacks', params: clean(params) }),
+  updateStatus: (feedbackId: string, status: 'resolved' | 'ignored' | 'pending') =>
+    request<{ feedbackId: string; status: string }>({
+      url: `/o/feedbacks/${feedbackId}/status`,
+      method: 'PUT',
+      data: { status },
+    }),
+};
+
 /** 下载 CSV 文本（审计导出/对账） */
 export function downloadText(fileName: string, content: string): void {
   const blob = new Blob([content], { type: 'text/csv;charset=utf-8' });

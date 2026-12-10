@@ -41,7 +41,7 @@ export async function seedDemoData(dataSource: DataSource, options: DemoSeedOpti
         counselorId: DEMO_COUNSELOR_ID,
         userId: options.counselorUserId,
         tenantId: options.tenantId,
-        realName: '演示咨询师',
+        realName: '谭老师',
         gender: null,
         avatarUrl: null,
         phoneMasked: '139****0000',
@@ -124,7 +124,7 @@ export async function seedDemoData(dataSource: DataSource, options: DemoSeedOpti
     {
       counselorId: 'c_meixing',
       userId: 'u_demo_meixing',
-      realName: '美星心理',
+      realName: '陈老师',
       title: '国家二级心理咨询师',
       intro: '每一颗心都值得被治愈。擅长情绪压力与亲子沟通，陪你把紧绷慢慢放下。',
       years: 10,
@@ -137,7 +137,7 @@ export async function seedDemoData(dataSource: DataSource, options: DemoSeedOpti
     {
       counselorId: 'c_diting',
       userId: 'u_demo_diting',
-      realName: '谛听',
+      realName: '阳老师',
       title: '婚姻家庭咨询师',
       intro: '允许一切如其所是，接受一切事与愿违。擅长婚姻情感与家庭关系修复。',
       years: 12,
@@ -150,7 +150,7 @@ export async function seedDemoData(dataSource: DataSource, options: DemoSeedOpti
     {
       counselorId: 'c_anxin',
       userId: 'u_demo_anxin',
-      realName: '安心',
+      realName: '何老师',
       title: '国家三级心理咨询师',
       intro: '把夜晚还给你，陪你慢慢安睡。擅长睡眠改善与情绪压力调节。',
       years: 6,

@@ -78,7 +78,7 @@ async function main(): Promise<void> {
     await ensureIdentity(admin.userId, 'admin');
     await ensureUserRole(admin.userId, 'platform_admin');
 
-    const counselor = await upsertUserByPhone(COUNSELOR_PHONE, '演示咨询师');
+    const counselor = await upsertUserByPhone(COUNSELOR_PHONE, '谭老师');
     const tenants = dataSource.getRepository(SysTenant);
     let tenant = await tenants.findOne({ where: { ownerUserId: counselor.userId } });
     if (!tenant) {
@@ -109,10 +109,10 @@ async function main(): Promise<void> {
     console.log('种子数据完成（登录用短信验证码，无默认密码）：');
     console.log(`  平台管理员  ${crypto.maskPhone(ADMIN_PHONE)}  user_id=${admin.userId}  role=platform_admin`);
     console.log(
-      `  演示咨询师  ${crypto.maskPhone(COUNSELOR_PHONE)}  user_id=${counselor.userId}  tenant_id=${tenant.tenantId}  role=external_counselor`,
+      `  谭老师（演示咨询师）  ${crypto.maskPhone(COUNSELOR_PHONE)}  user_id=${counselor.userId}  tenant_id=${tenant.tenantId}  role=external_counselor`,
     );
     console.log('  登录：POST /api/o/auth/sms-code → 取 devCode → POST /api/o/auth/login');
-    console.log(`  演示咨询师已上架：counselor_id=${DEMO_COUNSELOR_ID}（C 端首页/预约/IM/学习可直接联调）`);
+    console.log(`  谭老师已上架：counselor_id=${DEMO_COUNSELOR_ID}（C 端首页/预约/IM/学习可直接联调）`);
   } finally {
     await dataSource.destroy();
   }
