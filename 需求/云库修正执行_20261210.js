@@ -99,11 +99,7 @@ async function readState(conn) {
        WHERE perm_code IN (?,?,?)`,
       FEEDBACK_PERMS,
     );
-    console.log(`[fix] GRANT operator feedback perms (affected=${p.affectedRows})`);
-    if (p.affectedRows === 0) {
-      console.log('[fix] NOTE: 0 rows granted. 若 sys_permission 尚无 feedback 权限点，');
-      console.log('[fix]       请先重启一次服务让 applyPresets 同步权限预置，再重跑本脚本。');
-    }
+    console.log(`[fix] GRANT operator feedback perms (affected=${p.affectedRows}, 0=已存在)`);
 
     await conn.commit();
     console.log('[fix] transaction committed.');
@@ -112,6 +108,14 @@ async function readState(conn) {
     console.log('[fix] AFTER  counselors:', after.counselors);
     console.log('[fix] AFTER  user     :', after.user);
     console.log('[fix] AFTER  perms    :', after.perms);
+
+    const missing = FEEDBACK_PERMS.filter((code) => !after.perms.includes(code));
+    if (missing.length > 0) {
+      console.log(`[fix] 注意：operator 仍缺权限 ${missing.join(', ')}`);
+      console.log('[fix]       先重启一次服务让 applyPresets 同步权限预置，再重跑本脚本。');
+    } else {
+      console.log('[fix] OK: 改名与反馈权限均已到位。');
+    }
   } catch (err) {
     if (conn) await conn.rollback().catch(() => undefined);
     const msg = err instanceof Error ? err.message : String(err);

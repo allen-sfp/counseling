@@ -9,6 +9,11 @@
 
         <view v-if="loading" class="card center tiny">正在准备今天的内容…</view>
 
+        <view v-else-if="!today" class="card center tiny">
+          <view>今天的内容暂时没准备好，请稍后再试。</view>
+          <view class="btn btn-primary" style="margin-top:20rpx" @tap="load">重新加载</view>
+        </view>
+
         <template v-else>
           <!-- 区块 A：今天的小问题（复用每日一问） -->
           <view class="daily-hero">

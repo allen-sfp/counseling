@@ -307,7 +307,10 @@ export class QuizService {
       guideQuizId: guideQuizIdFor(q.tag),
       answeredToday,
       myOptionIndex,
-      echo: answeredToday && myOptionIndex !== null ? q.options[myOptionIndex].echo : null,
+      echo:
+        answeredToday && myOptionIndex !== null && q.options[myOptionIndex]
+          ? q.options[myOptionIndex].echo
+          : null,
       streak,
     };
   }
