@@ -61,4 +61,6 @@ export const IdPrefix = {
   aiSession: 'ais_',
   // 用户反馈（C 端）
   feedback: 'fb_',
+  // 用户收藏（C 端）
+  favorite: 'fv_',
 } as const;

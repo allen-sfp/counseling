@@ -41,6 +41,7 @@ const ROUTE: Record<string, string> = {
   T37: '/pages/quiz/t37',
   T38: '/pages/quiz/t38',
   T39: '/pages/quiz/t39',
+  T40: '/pages/quiz/t40',
 };
 const TAB = new Set(['T01', 'T02', 'T32', 'T11']);
 

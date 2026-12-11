@@ -305,6 +305,14 @@
       }
     },
     {
+      "path": "pages/quiz/t40",
+      "style": {
+        "navigationBarTitleText": "我的收藏",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
+      }
+    },
+    {
       "path": "pages/index/index",
       "style": {
         "navigationBarTitleText": "拾光心理",

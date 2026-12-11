@@ -55,6 +55,7 @@ import {
   BizUserBadge,
 } from './entities/miniapp-quiz.entities';
 import { BizUserFeedback } from './entities/business-feedback.entity';
+import { BizUserFavorite } from './entities/business-favorite.entity';
 
 // CLI（typeorm-ts-node-commonjs）与 seed 脚本共用此 DataSource。
 // 方案 A：只有本地开发/测试才读取 server/.env.local；生产环境（含云托管）只读进程环境变量。
@@ -128,6 +129,7 @@ export default new DataSource({
     BizBadgeDef,
     BizUserBadge,
     BizUserFeedback,
+    BizUserFavorite,
   ],
   migrations: [resolve(__dirname, 'migrations/*{.ts,.js}')],
   synchronize: false,

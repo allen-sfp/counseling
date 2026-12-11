@@ -35,6 +35,7 @@ import { TenantModule } from './modules/tenant/tenant.module';
 import { UserModule } from './modules/user/user.module';
 import { XhsModule } from './modules/xhs/xhs.module';
 import { FeedbackModule } from './modules/feedback/feedback.module';
+import { FavoriteModule } from './modules/favorite/favorite.module';
 
 /**
  * 配置来源隔离（方案 A）：
@@ -91,6 +92,7 @@ export const CONFIG_SOURCE = isProduction
     MarketingModule,
     XhsModule,
     FeedbackModule,
+    FavoriteModule,
     DashboardModule,
     HealthModule,
   ],

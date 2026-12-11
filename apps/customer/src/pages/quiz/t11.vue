@@ -76,7 +76,7 @@ function formatTime(iso: string): string {
   return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 function onMyReports(): void { uni.showToast({ title: '全部报告即下方「最近测评」列表', icon: 'none' }); }
-function onFav(): void { uni.showToast({ title: '收藏功能开发中', icon: 'none' }); }
+function onFav(): void { go('T40'); }
 /** 走 URL 带 reportId，结果页从服务端取详情，不再依赖内存 */
 function onReport(r: MyReportItem): void {
   quizStore.setCurrentById(r.quizId, r.kind);

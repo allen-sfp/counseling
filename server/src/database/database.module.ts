@@ -54,6 +54,7 @@ import {
   BizUserBadge,
 } from './entities/miniapp-quiz.entities';
 import { BizUserFeedback } from './entities/business-feedback.entity';
+import { BizUserFavorite } from './entities/business-favorite.entity';
 
 export const ENTITIES = [
   SysUser,
@@ -113,6 +114,7 @@ export const ENTITIES = [
   BizBadgeDef,
   BizUserBadge,
   BizUserFeedback,
+  BizUserFavorite,
 ];
 
 /**
