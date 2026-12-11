@@ -1,6 +1,7 @@
 <template>
-  <view class="page">
-    <view v-if="!loggedIn" class="login-box">
+  <view class="page msg-page">
+    <scroll-view class="msg-scroll" scroll-y>
+      <view v-if="!loggedIn" class="login-box">
       <text class="login-t">登录后查看消息</text>
       <text class="login-d">与咨询师的沟通记录、订单与预约通知都在这里</text>
       <button class="btn-primary login-btn" @click="goLogin">去登录</button>
@@ -92,9 +93,11 @@
           <view v-if="notifications.length && hasMoreNotifications" class="more" @click="loadMoreNotifications">
             {{ listLoading ? '加载中…' : '加载更多' }}
           </view>
+          </template>
         </template>
       </template>
-    </template>
+    </scroll-view>
+    <TabBar current="msg" />
   </view>
 </template>
 
@@ -102,6 +105,7 @@
 import { computed, ref } from 'vue';
 import { onHide, onShow, onUnload } from '@dcloudio/uni-app';
 import EmptyState from '../../components/EmptyState.vue';
+import TabBar from '../../components/TabBar.vue';
 import {
   imApi,
   notificationApi,
@@ -294,6 +298,21 @@ onUnload(() => {
 .page {
   min-height: 100vh;
   padding: 24rpx 28rpx 60rpx;
+}
+
+/* 作为底部 Tab 页：内容独立滚动，底栏固定在底部 */
+.msg-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.msg-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 24rpx 28rpx 32rpx;
 }
 
 /* ---- 未登录 ---- */

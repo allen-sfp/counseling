@@ -42,8 +42,9 @@ const ROUTE: Record<string, string> = {
   T38: '/pages/quiz/t38',
   T39: '/pages/quiz/t39',
   T40: '/pages/quiz/t40',
+  MSG: '/pages/message/index',
 };
-const TAB = new Set(['T01', 'T02', 'T32', 'T11']);
+const TAB = new Set(['T01', 'T02', 'MSG', 'T11']);
 
 /** 原型原始跳转：不带参数，数据从 quizStore 读 */
 export function go(id: string): void {

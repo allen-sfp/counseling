@@ -3,6 +3,7 @@
     <view class="statusbar"><text>9:41</text><text class="sb-r">●●● 📶 ▰</text></view>
 
     <view class="ai-hd">
+      <text class="hd-back" @tap="onBack">‹</text>
       <view class="ai-hd-main">
         <image class="head-logo" :src="BRAND_LOGO" mode="aspectFit" />
         <view class="ai-hd-tx">
@@ -67,16 +68,14 @@
       <view class="ai-send" :class="{ disabled: !draft.trim() || sending }" @tap="onSend">发送</view>
     </view>
 
-    <TabBar current="ai" />
   </view>
 </template>
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue';
-import TabBar from '@/components/TabBar.vue';
 import { aiApi, type AiChatMessage, type AiHandoff } from '@/api/ai';
 import { ensureQuizLogin } from '@/utils/quiz-auth';
-import { goCounselorList } from '@/utils/quiz-nav';
+import { go, goCounselorList } from '@/utils/quiz-nav';
 import { BRAND_LOGO } from '@/utils/brand-logo';
 
 interface ChatMessage extends AiChatMessage {
@@ -100,6 +99,11 @@ function scrollToBottom(): void {
       scrollTarget.value = 'ai-bottom';
     });
   });
+}
+
+/** AI 倾听已不是底部 Tab，进入后给明确的返回入口 */
+function onBack(): void {
+  uni.navigateBack({ fail: () => go('T11') });
 }
 
 function onClear(): void {

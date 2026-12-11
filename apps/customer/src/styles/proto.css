@@ -88,6 +88,9 @@ page {
 .proto-page .cta-strip {background:linear-gradient(135deg,#6E9083,#4F7367);color:#fff;border-radius:28rpx;padding:26rpx 30rpx;display:flex;align-items:center;justify-content:space-between;margin:28rpx 0;cursor:pointer}
 .proto-page .cta-strip .t1 {font-size:26rpx;font-weight:700}
 .proto-page .cta-strip .t2 {font-size:20rpx;opacity:.85;margin-top:4rpx}
+/* 我的页 AI 倾听入口，与下方咨询师入口做色彩区分并收紧间距 */
+.proto-page .cta-strip.ai-entry {background:linear-gradient(135deg,#D98657,#C26F42);margin:28rpx 0 0}
+.proto-page .cta-strip.ai-entry + .cta-strip {margin-top:20rpx}
 /* 首页增强 v1.1 */
 .proto-page .greeting {padding:8rpx 4rpx 24rpx}
 .proto-page .greeting .g1 {font-size:34rpx;font-weight:700}
