@@ -462,7 +462,7 @@ AI_MOCK=false
 2. 该咨询师 `contact_qr_consent=true`（已取得书面授权）；
 3. 该咨询师 `contact_qr_url` 非空。
 
-后端 `/api/c/counselors` 做最终兜底，关闭时不会向 C 端下发二维码；business 模式下不展示站外引流二维码。C 端统一展示 `apps/customer/src/static/contact-qr.jpg`（平台工作微信二维码），后端下发的 `contact_qr_url` 仅作为授权/开关门槛；**上线前必须确认所有展示该二维码的咨询师均已书面授权，并保留 12356 危机提示**。原占位图 `contact-qr-placeholder.svg` 仅留档。
+后端 `/api/c/counselors` 做最终兜底，关闭时不会向 C 端下发二维码；business 模式下不展示站外引流二维码。C 端统一展示 `apps/customer/src/static/contact-qr.png`（平台工作微信二维码，二值化索引 PNG，约 12KB），后端下发的 `contact_qr_url` 仅作为授权/开关门槛；**上线前必须确认所有展示该二维码的咨询师均已书面授权，并保留 12356 危机提示**。原占位图 `contact-qr-placeholder.svg` 仅留档。
 
 ---
 

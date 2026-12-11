@@ -60,7 +60,7 @@ const selectedOffering = ref<Offering | null>(null);
 const counselorId = ref('');
 const booking = ref(false);
 /** 统一展示的工作微信二维码；后端 contactQrUrl 仍作为展示门槛（授权+开关），不再逐咨询师取图 */
-const UNIFIED_CONTACT_QR = '/static/contact-qr.jpg';
+const UNIFIED_CONTACT_QR = '/static/contact-qr.png';
 
 /** 真正的「返回上一页」：原先 go('T12') 会重新压一个列表页，视觉上像没反应 */
 function onBack(): void {
