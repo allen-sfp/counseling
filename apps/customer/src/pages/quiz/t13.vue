@@ -25,15 +25,15 @@
           <!-- 咨询师对接二维码：总开关开启 + 该咨询师已授权且配置二维码时才下发 -->
           <view v-if="canContactQr && counselor?.contactQrUrl" class="card qr-card" style="text-align:center">
             <view class="bold" style="font-size:26rpx;margin-bottom:8rpx">扫码联系咨询师</view>
-            <view class="tiny" style="margin-bottom:20rpx">长按识别二维码，添加咨询师工作微信</view>
+            <view class="tiny" style="margin-bottom:20rpx">长按识别二维码，添加工作微信进一步沟通</view>
             <image
               class="qr-img"
-              :src="counselor.contactQrUrl"
+              :src="UNIFIED_CONTACT_QR"
               mode="widthFix"
               @tap="previewQr"
             />
             <view class="qr-notice">
-              该二维码由咨询师本人授权提供，平台仅作信息展示；后续沟通与服务由双方自行安排，平台不对站外沟通的内容与结果承担责任。
+              该二维码已经咨询师授权，平台仅作信息展示；后续沟通与服务由双方自行安排，平台不对站外沟通的内容与结果承担责任。
             </view>
             <view class="qr-crisis">如遇紧急情况，请立即拨打全国 24 小时心理援助热线 12356</view>
           </view>
@@ -59,6 +59,8 @@ const services = ref<Offering[]>([]);
 const selectedOffering = ref<Offering | null>(null);
 const counselorId = ref('');
 const booking = ref(false);
+/** 统一展示的工作微信二维码；后端 contactQrUrl 仍作为展示门槛（授权+开关），不再逐咨询师取图 */
+const UNIFIED_CONTACT_QR = '/static/contact-qr.jpg';
 
 /** 真正的「返回上一页」：原先 go('T12') 会重新压一个列表页，视觉上像没反应 */
 function onBack(): void {
@@ -69,9 +71,8 @@ function onPick(s: Offering): void {
 }
 /** 点击二维码放大预览，方便用户识别/保存 */
 function previewQr(): void {
-  const url = counselor.value?.contactQrUrl;
-  if (!url) return;
-  uni.previewImage({ current: url, urls: [url] });
+  // 与页面展示保持一致：统一预览同一张二维码
+  uni.previewImage({ current: UNIFIED_CONTACT_QR, urls: [UNIFIED_CONTACT_QR] });
 }
 function onBook(): void {
   if (booking.value) return;
