@@ -28,9 +28,10 @@
 
       <view v-if="isFun && reading?.emoji" class="cover-avatar">{{ reading.emoji }}</view>
       <text class="cover-quiz">{{ name }}</text>
-      <text v-if="ready" class="cover-label">{{ headline }}</text>
+      <!-- 趣味题用大字类型名；量表等级由下方 cover-level 徽章显示，避免重复 -->
+      <text v-if="ready && isFun" class="cover-label">{{ headline }}</text>
       <!-- 拉报告期间用骨架条占位，避免闪出「测评完成」这类兜底文案 -->
-      <view v-else class="cover-skel" />
+      <view v-if="!ready" class="cover-skel" />
       <text v-if="isFun && tagline" class="cover-tagline">{{ tagline }}</text>
 
       <!-- 趣味：类型匹配度 -->
@@ -45,13 +46,12 @@
         </view>
       </view>
 
-      <!-- 量表：总分 -->
-      <view v-else-if="!isFun && ready" class="cover-metric">
-        <view class="cm-row">
-          <text class="cm-num">{{ totalNum ?? '--' }}</text>
-          <text class="cm-unit">/ {{ totalMaxNum ?? '--' }}</text>
+      <!-- 量表：等级为主（v1.2：不再主打分数，避免对号入座；分数弱化到报告内参考） -->
+      <view v-else-if="!isFun && ready" class="cover-level">
+        <view class="cl-badge">
+          <text class="cl-label">{{ headline }}</text>
         </view>
-        <text class="cm-cap">量表总分</text>
+        <text class="cl-cap">本次测评结果</text>
       </view>
 
       <text class="cover-slogan">看见自己，是改变的开始</text>
@@ -101,9 +101,34 @@
         </text>
       </view>
 
-      <!-- ========== 量表：结论 ========== -->
+      <!-- ========== 量表：结论（v1.2 结构化三段式） ========== -->
       <template v-if="!isFun">
-        <view v-if="conclusion" class="sec sec-conclusion">
+        <view v-if="scaleRead" class="sec sec-conclusion">
+          <view class="sec-hd">
+            <view class="sec-bar" />
+            <text class="sec-title">测评结论</text>
+          </view>
+          <!-- 现状解读 -->
+          <view class="rd-block">
+            <view class="rd-kicker"><text class="rd-ico">◎</text><text>这个结果说明什么</text></view>
+            <text class="sec-lead">{{ scaleRead.situation }}</text>
+          </view>
+          <!-- 可操作建议 -->
+          <view v-if="scaleRead.advice?.length" class="rd-block">
+            <view class="rd-kicker"><text class="rd-ico">✦</text><text>现在可以试试</text></view>
+            <view v-for="(a, i) in scaleRead.advice" :key="'a' + i" class="li">
+              <view class="li-dot" />
+              <text class="li-tx">{{ a }}</text>
+            </view>
+          </view>
+          <!-- 求助提示：有内容才显示，价值中立 -->
+          <view v-if="scaleRead.support" class="rd-support">
+            <text class="rs-ico">＋</text>
+            <text class="rs-tx">{{ scaleRead.support }}</text>
+          </view>
+        </view>
+        <!-- 兜底：解读库无此等级时仍显示原有单句结论 -->
+        <view v-else-if="conclusion" class="sec sec-conclusion">
           <view class="sec-hd">
             <view class="sec-bar" />
             <text class="sec-title">测评结论</text>
@@ -120,13 +145,13 @@
           <view v-for="d in dimensions" :key="d.key" class="dim">
             <view class="dim-top">
               <text class="dim-label">{{ d.label }}</text>
-              <text class="dim-score">{{ d.score }}<text class="dim-max" v-if="d.max"> / {{ d.max }}</text></text>
+              <text class="dim-level">{{ dimWord(d) }}</text>
             </view>
             <view class="dim-track">
               <view class="dim-fill" :style="{ width: dimPercent(d) + '%' }" />
             </view>
           </view>
-          <text class="sec-note">分数为量表各题得分累加，需结合等级区间解读，单看分数不代表严重程度。</text>
+          <text class="sec-note">条形仅示意各维度相对高低，是自我觉察的参考，不代表能力或健康程度的评分。</text>
         </view>
 
         <!-- 完整报告入口 -->
@@ -172,7 +197,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
-import { quizApi, type FunTypeReading, type ScoreResult, type ReportDetail } from '../../api/quiz';
+import { quizApi, type FunTypeReading, type ScaleLevelReading, type ScoreResult, type ReportDetail } from '../../api/quiz';
 import { go, goHome } from '../../utils/quiz-nav';
 import { quizStore } from '../../utils/quiz-store';
 import BadgeUnlockToast from '@/components/BadgeUnlockToast.vue';
@@ -211,6 +236,10 @@ const headline = computed(() => {
 const tagline = computed(() => reading.value?.tagline || '');
 const levelText = computed(() => score.value?.level || report.value?.level || '');
 const conclusion = computed(() => report.value?.suggestion || score.value?.suggestion || '');
+/** v1.2：量表三段式结构化解读，submit 与 report 两条链路都取 */
+const scaleRead = computed<ScaleLevelReading | null>(
+  () => score.value?.scaleReading ?? report.value?.scaleReading ?? null,
+);
 const totalNum = computed<number | null>(() => score.value?.total ?? report.value?.total ?? null);
 const totalMaxNum = computed<number | null>(() => score.value?.totalMax ?? report.value?.totalMax ?? null);
 
@@ -219,6 +248,14 @@ const dimensions = computed(() => score.value?.dimensions || report.value?.dimen
 function dimPercent(d: { score: number; max?: number }): number {
   const max = d.max || 10;
   return Math.max(0, Math.min(100, Math.round((d.score / max) * 100)));
+}
+
+/** v1.2：维度用相对高低的词替代数字，弱化「打分」观感 */
+function dimWord(d: { score: number; max?: number }): string {
+  const p = dimPercent(d);
+  if (p <= 33) return '偏低';
+  if (p <= 66) return '适中';
+  return '偏高';
 }
 
 /** v1.0 接入互测的题显示入口；游客无需登录即可发起（create 接口需登录，先静默登录）
@@ -401,6 +438,17 @@ onShareAppMessage(() => {
   height: 100%; border-radius: 10rpx; background: #fff;
   box-shadow: 0 0 16rpx rgba(255, 255, 255, .45);
 }
+/* 量表结果：等级为主（v1.2） */
+.cover-level { margin-top: 30rpx; }
+.cl-badge {
+  display: inline-flex; align-items: center;
+  background: rgba(255, 255, 255, .18);
+  border: 2rpx solid rgba(255, 255, 255, .35);
+  border-radius: 20rpx; padding: 14rpx 34rpx;
+}
+.cl-label { font-size: 40rpx; font-weight: 800; color: #fff; line-height: 1.2; }
+.cl-cap { display: block; font-size: 21rpx; color: rgba(255, 255, 255, .62); letter-spacing: 2rpx; margin-top: 14rpx; }
+
 .cover-slogan {
   display: block; margin-top: 24rpx;
   font-size: 20rpx; color: rgba(255, 255, 255, .5); letter-spacing: 5rpx;
@@ -444,6 +492,33 @@ onShareAppMessage(() => {
 /* 结论卡：左侧强调线 */
 .sec-conclusion { border-left: 8rpx solid #d98657; }
 
+/* v1.2 结构化三段式解读 */
+.rd-block { margin-top: 24rpx; }
+.rd-block:first-of-type { margin-top: 0; }
+.rd-kicker {
+  display: flex; align-items: center;
+  font-size: 24rpx; font-weight: 700; color: #c26f42;
+  margin-bottom: 10rpx;
+}
+.rd-ico {
+  width: 32rpx; height: 32rpx; border-radius: 50%;
+  background: #f8ede3; color: #c26f42;
+  font-size: 20rpx; text-align: center; line-height: 32rpx;
+  margin-right: 12rpx; flex: 0 0 32rpx;
+}
+.rd-support {
+  display: flex; align-items: flex-start;
+  background: #faf3ea; border-radius: 20rpx;
+  padding: 20rpx 22rpx; margin-top: 28rpx;
+}
+.rs-ico {
+  width: 32rpx; height: 32rpx; border-radius: 50%;
+  background: #e9c9ae; color: #8a5a36;
+  font-size: 24rpx; text-align: center; line-height: 32rpx;
+  margin-right: 14rpx; flex: 0 0 32rpx; font-weight: 700;
+}
+.rs-tx { flex: 1; font-size: 24rpx; color: #8a6b52; line-height: 1.7; }
+
 /* 维度 */
 .dim { margin-top: 26rpx; }
 .dim:first-of-type { margin-top: 6rpx; }
@@ -451,6 +526,7 @@ onShareAppMessage(() => {
 .dim-label { font-size: 25rpx; color: #807870; }
 .dim-score { font-size: 28rpx; font-weight: 700; color: #c26f42; }
 .dim-max { font-size: 21rpx; color: #b3aaa2; font-weight: 400; }
+.dim-level { font-size: 22rpx; color: #b0845f; background: #faf1e7; padding: 4rpx 16rpx; border-radius: 18rpx; }
 .dim-track { height: 10rpx; border-radius: 10rpx; background: #f0e9e0; margin-top: 12rpx; overflow: hidden; }
 .dim-fill { height: 100%; border-radius: 10rpx; background: linear-gradient(90deg, #e4b46a, #d98657); }
 

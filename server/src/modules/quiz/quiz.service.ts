@@ -26,6 +26,7 @@ import {
 import { AnswerDto, QuizListQueryDto, StartSessionDto } from './quiz.dto';
 import { scoreEngine, ScoreBand, ScoreQuestion, ScoreResult, ScoreRule } from './score.engine';
 import { funReading, FunTypeReading } from './fun-type-readings';
+import { scaleReading } from './scale-readings';
 import {
   AUDIENCES,
   FUN_CATEGORIES,
@@ -914,6 +915,8 @@ export class QuizService {
       matchPercent:
         method === 'type_match' && totalMax > 0 ? Math.round((total / totalMax) * 100) : null,
       reading,
+      // v1.2：量表三段式结构化解读（现状/建议/求助）；趣味题走 reading，量表走 scaleReading
+      scaleReading: method === 'type_match' ? null : scaleReading(result.quizId, result.level),
       riskLevel: result.riskLevel,
       unlockStatus: result.unlockStatus,
       unlocked: true,
@@ -1090,12 +1093,15 @@ export class QuizService {
         : null;
     const reading: FunTypeReading | null =
       method === 'type_match' ? funReading(quizId, scored.resultType) : null;
+    const scaleRead =
+      method === 'type_match' ? null : scaleReading(quizId, scored.level);
     return {
       total: scored.total,
       totalMax: scored.totalMax,
       method,
       matchPercent,
       reading,
+      scaleReading: scaleRead,
       level: scored.level,
       dimensions: scored.dimensions,
       resultType: scored.resultType,

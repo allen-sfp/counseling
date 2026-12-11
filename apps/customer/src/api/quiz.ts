@@ -223,6 +223,16 @@ export interface FunTypeReading {
   coverPrompt?: string;
 }
 
+/** v1.2 专业量表三段式结构化解读 */
+export interface ScaleLevelReading {
+  /** 现状解读：这个结果可能意味着什么 */
+  situation: string;
+  /** 可操作建议：当下能自己做的事 */
+  advice: string[];
+  /** 求助提示：什么情况下建议找专业人士；低风险档为空串 */
+  support: string;
+}
+
 // ---------------- v1.0 好友互测 / 换位思考 / 图鉴 ----------------
 export type PairingMode = 'type_match' | 'perspective';
 
@@ -338,6 +348,8 @@ export interface ScoreResult {
   unlocked: boolean;
   /** v1.0：本次提交新解锁的勋章 badgeKey 列表（可为空） */
   unlockedBadges?: string[];
+  /** v1.2：专业量表结构化解读（仅量表 method=sum 时下发） */
+  scaleReading?: ScaleLevelReading | null;
 }
 
 /** v0.6.6 最近测评列表项（后端按当前用户从库里查） */
@@ -368,6 +380,8 @@ export interface ReportDetail {
   unlockStatus: 'basic' | 'quota' | 'paid';
   unlocked: boolean;
   suggestion: string | null;
+  /** v1.2：专业量表结构化解读（仅量表 method=sum 时下发） */
+  scaleReading?: ScaleLevelReading | null;
   disclaimer: string;
 }
 
