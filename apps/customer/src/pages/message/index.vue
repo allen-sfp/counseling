@@ -17,6 +17,8 @@
       :refresher-triggered="refreshing"
       @refresherrefresh="onRefresh"
     >
+      <!-- 内层承担左右留白：scroll-view 的 padding-right 在部分基础库下不生效，会把卡片顶到屏幕右缘 -->
+      <view class="np-inner">
       <!-- 未登录 -->
       <view v-if="!loggedIn" class="login-box">
         <image class="login-logo" :src="BRAND_LOGO" mode="aspectFit" />
@@ -74,6 +76,7 @@
           </view>
         </template>
       </template>
+      </view>
     </scroll-view>
 
     <TabBar current="msg" />
@@ -395,7 +398,8 @@ onUnload(() => {
   display: flex;
   align-items: flex-end;
   gap: 16rpx;
-  padding: 4rpx 36rpx 22rpx;
+  /* 右上角要给微信胶囊按钮留位，否则「全部已读」会被盖住 */
+  padding: 4rpx 190rpx 22rpx 36rpx;
 }
 
 .np-title {
@@ -431,7 +435,15 @@ onUnload(() => {
 .np-scroll {
   flex: 1;
   min-height: 0;
-  padding: 0 36rpx 32rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 留白放在普通 view 上，避免 scroll-view 在小程序里 padding-right 失效导致卡片贴右边缘 */
+.np-inner {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 36rpx 40rpx;
 }
 
 /* 分组标题 */
@@ -447,6 +459,8 @@ onUnload(() => {
 .np-card {
   position: relative;
   display: flex;
+  box-sizing: border-box;
+  max-width: 100%;
   gap: 20rpx;
   padding: 26rpx;
   margin-bottom: 18rpx;
@@ -502,6 +516,7 @@ onUnload(() => {
 
 .np-main {
   flex: 1;
+  width: 0;
   min-width: 0;
 }
 
@@ -530,6 +545,7 @@ onUnload(() => {
   line-height: 1.45;
   color: #3a3531;
   word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 /* 正文完整展开，不做行数截断 */
@@ -539,6 +555,7 @@ onUnload(() => {
   line-height: 1.7;
   color: #6f675f;
   word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 /* 底部信息行：时间与「查看详情」分列两端，时间独占一行，不再和类型标签抢宽度 */
@@ -547,6 +564,8 @@ onUnload(() => {
   align-items: center;
   justify-content: space-between;
   gap: 16rpx;
+  width: 100%;
+  min-width: 0;
   margin-top: 12rpx;
 }
 
