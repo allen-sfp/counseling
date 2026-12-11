@@ -30,7 +30,7 @@
 
         <template v-else>
           <EmptyState
-            v-if="!notifications.length"
+            v-if="!visibleNotifications.length"
             text="暂无通知"
             hint="预约、订单、报告解读等消息会在这里提醒你"
           />
@@ -55,11 +55,13 @@
               <view class="np-main">
                 <view class="np-meta">
                   <text class="np-tag" :style="{ color: tone(item).fg }">{{ noticeTag(item) }}</text>
-                  <text class="np-time">{{ fullTime(item.createdAt) }}</text>
                 </view>
                 <view class="np-card-title">{{ item.title }}</view>
                 <view class="np-body">{{ item.content }}</view>
-                <view v-if="noticeRoute(item)" class="np-link">查看详情 ›</view>
+                <view class="np-foot">
+                  <text class="np-time">{{ fullTime(item.createdAt) }}</text>
+                  <text v-if="noticeRoute(item)" class="np-link">查看详情 ›</text>
+                </view>
               </view>
             </view>
           </view>
@@ -67,8 +69,8 @@
           <view v-if="notifications.length && hasMore" class="np-more" @tap="loadMore">
             {{ loading ? '加载中…' : '加载更多' }}
           </view>
-          <view v-else-if="notifications.length" class="np-end">
-            已显示全部 {{ notifications.length }} 条通知
+          <view v-else-if="visibleNotifications.length" class="np-end">
+            已显示全部 {{ visibleNotifications.length }} 条通知
           </view>
         </template>
       </template>
@@ -98,19 +100,24 @@ const notificationUnread = ref(0);
 
 let pollTimer: ReturnType<typeof setInterval> | null = null;
 
+/** 这些类型的通知只做后台留档，不在用户通知中心展示（AI 风险转接由运营/审计跟进） */
+const HIDDEN_TYPES = new Set(['ai_handoff']);
+
+const visibleNotifications = computed(() =>
+  notifications.value.filter((item) => !HIDDEN_TYPES.has(item.type)),
+);
+
 const hasMore = computed(() => notifications.value.length < total.value);
 const headerSub = computed(() => {
   if (!loggedIn.value) return '登录后查看系统通知';
-  const unread = notificationUnread.value;
-  const all = notifications.value.length;
-  if (!all) return '预约、订单、报告等提醒都在这里';
-  return unread > 0 ? `共 ${all} 条 · ${unread} 条未读` : `共 ${all} 条 · 全部已读`;
+  if (!visibleNotifications.value.length) return '预约、订单、报告等提醒都在这里';
+  return notificationUnread.value > 0 ? `${notificationUnread.value} 条未读` : '全部已读';
 });
 
 /** 按自然日分组，列表本身已按时间倒序，顺序累积即可 */
 const groups = computed(() => {
   const out: { key: string; label: string; items: Notification[] }[] = [];
-  for (const item of notifications.value) {
+  for (const item of visibleNotifications.value) {
     const g = groupLabel(item.createdAt);
     const last = out[out.length - 1];
     if (last && last.key === g.key) last.items.push(item);
@@ -138,15 +145,15 @@ function pad(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-/** 精确到分钟；今天/昨天的日期信息已经由分组标题给出，卡内只显示时分，避免右侧被挤断 */
+/** 精确到分钟；分组标题已给出「今天/昨天」语境，卡内保持一致，跨年补年份 */
 function fullTime(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
   const now = new Date();
   const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  if (d.getTime() >= todayStart) return hm;
-  if (d.getTime() >= todayStart - 86_400_000) return hm;
+  if (d.getTime() >= todayStart) return `今天 ${hm}`;
+  if (d.getTime() >= todayStart - 86_400_000) return `昨天 ${hm}`;
   const md = `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   if (d.getFullYear() === now.getFullYear()) return `${md} ${hm}`;
   return `${d.getFullYear()}-${md}`;
@@ -251,6 +258,13 @@ async function loadNotifications(reset = false) {
     total.value = result.total;
     const unread = await notificationApi.unread();
     notificationUnread.value = unread.count;
+    // 兜底：若后端未过滤（如云端旧版本），首页可能全是隐藏类型，重置时自动补拉一页避免空白
+    if (reset && !visibleNotifications.value.length && notifications.value.length < total.value) {
+      page.value += 1;
+      const next = await notificationApi.list({ page: page.value, pageSize: 20 });
+      notifications.value = [...notifications.value, ...next.items];
+      total.value = next.total;
+    }
   } catch {
     // 请求层已提示
   } finally {
@@ -494,14 +508,11 @@ onUnload(() => {
 .np-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16rpx;
   min-width: 0;
 }
 
-/* 类型标签让位给时间：单行省略，绝不换行 */
 .np-tag {
-  flex: 1;
   min-width: 0;
   font-size: 20rpx;
   font-weight: 700;
@@ -509,15 +520,6 @@ onUnload(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* 时间固定不换行、不压缩，右对齐，避免被卡片裁掉 */
-.np-time {
-  flex: 0 0 auto;
-  font-size: 20rpx;
-  color: #a9a19a;
-  white-space: nowrap;
-  text-align: right;
 }
 
 /* 标题不截断，长标题换行完整显示 */
@@ -539,11 +541,28 @@ onUnload(() => {
   word-break: break-all;
 }
 
-.np-link {
+/* 底部信息行：时间与「查看详情」分列两端，时间独占一行，不再和类型标签抢宽度 */
+.np-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
   margin-top: 12rpx;
+}
+
+.np-time {
+  flex: 0 0 auto;
+  font-size: 20rpx;
+  color: #a9a19a;
+  white-space: nowrap;
+}
+
+.np-link {
+  flex: 0 0 auto;
   font-size: 22rpx;
   font-weight: 600;
   color: #c26f42;
+  white-space: nowrap;
 }
 
 /* ---- 未登录 ---- */

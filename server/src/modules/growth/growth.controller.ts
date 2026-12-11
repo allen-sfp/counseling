@@ -16,6 +16,15 @@ import {
 } from './growth.dto';
 import { GrowthService } from './growth.service';
 
+/** 逗号分隔的查询参数 → 去空白、去空值的数组 */
+function parseTypeList(raw?: string): string[] | undefined {
+  const list = (raw ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return list.length ? list : undefined;
+}
+
 @ApiTags('运营系统 · 渠道码（G-08）')
 @Controller('o/channels')
 export class ChannelController {
@@ -106,18 +115,23 @@ export class NotificationController {
     @Query('unreadOnly') unreadOnly?: string,
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
+    @Query('excludeTypes') excludeTypes?: string,
   ) {
     return this.notifications.list(userId, {
       unreadOnly: unreadOnly === 'true',
       page: Number(page ?? 1),
       pageSize: Number(pageSize ?? 20),
+      excludeTypes: parseTypeList(excludeTypes),
     });
   }
 
   @Get('unread-count')
   @ApiOperation({ summary: '未读数' })
-  async unread(@CurrentUser('sub') userId: string): Promise<{ count: number }> {
-    return { count: await this.notifications.unreadCount(userId) };
+  async unread(
+    @CurrentUser('sub') userId: string,
+    @Query('excludeTypes') excludeTypes?: string,
+  ): Promise<{ count: number }> {
+    return { count: await this.notifications.unreadCount(userId, parseTypeList(excludeTypes)) };
   }
 
   @Post('read-all')

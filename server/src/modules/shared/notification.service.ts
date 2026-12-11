@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IsNull, Repository } from 'typeorm';
+import { FindOptionsWhere, In, IsNull, Not, Repository } from 'typeorm';
 import { IdPrefix, generateId } from '../../common/utils/id.util';
 import { BizNotification } from '../../database/entities/business-growth.entities';
 
@@ -50,10 +50,18 @@ export class NotificationService {
     }
   }
 
-  async list(userId: string, options: { unreadOnly?: boolean; page?: number; pageSize?: number }) {
+  /**
+   * @param excludeTypes 不返回的通知类型（C 端通知中心用它屏蔽 AI 风险转接等后台留档类通知）
+   */
+  async list(
+    userId: string,
+    options: { unreadOnly?: boolean; page?: number; pageSize?: number; excludeTypes?: string[] },
+  ) {
     const page = options.page ?? 1;
     const pageSize = options.pageSize ?? 20;
-    const where = options.unreadOnly ? { userId, readAt: IsNull() } : { userId };
+    const where: FindOptionsWhere<BizNotification> = { userId };
+    if (options.unreadOnly) where.readAt = IsNull();
+    if (options.excludeTypes?.length) where.type = Not(In(options.excludeTypes));
     const [rows, total] = await this.notifications.findAndCount({
       where,
       order: { createdAt: 'DESC' },
@@ -63,8 +71,10 @@ export class NotificationService {
     return { items: rows, total, page, pageSize };
   }
 
-  async unreadCount(userId: string): Promise<number> {
-    return this.notifications.count({ where: { userId, readAt: IsNull() } });
+  async unreadCount(userId: string, excludeTypes?: string[]): Promise<number> {
+    const where: FindOptionsWhere<BizNotification> = { userId, readAt: IsNull() };
+    if (excludeTypes?.length) where.type = Not(In(excludeTypes));
+    return this.notifications.count({ where });
   }
 
   async markRead(userId: string, notificationId: string): Promise<void> {

@@ -406,9 +406,27 @@ export const imApi = {
   read: (sessionId: string) => request<{ ok: true }>({ url: `/c/im/sessions/${sessionId}/read`, method: 'POST' }),
 };
 
+/**
+ * C 端通知中心不展示的通知类型：AI 风险转接属于后台留档（风险事件 + 审计），
+ * 由运营和咨询师跟进，不在用户侧以通知形式反复提醒。
+ */
+export const HIDDEN_NOTIFICATION_TYPES = 'ai_handoff';
+
+/** excludeTypes 直接拼进 query，uni.request 与云托管 callContainer 两种通道都能可靠传递 */
+const NOTIFICATION_EXCLUDE_QUERY = `excludeTypes=${encodeURIComponent(HIDDEN_NOTIFICATION_TYPES)}`;
+
 export const notificationApi = {
-  list: (params: Dict = {}) => request<Paged<Notification>>({ url: '/g/notifications', data: clean(params) }),
-  unread: () => request<{ count: number }>({ url: '/g/notifications/unread-count' }),
+  list: (params: Dict = {}) => {
+    const qs = [NOTIFICATION_EXCLUDE_QUERY];
+    if (params.page) qs.push(`page=${params.page}`);
+    if (params.pageSize) qs.push(`pageSize=${params.pageSize}`);
+    if (params.unreadOnly) qs.push('unreadOnly=true');
+    return request<Paged<Notification>>({ url: `/g/notifications?${qs.join('&')}` });
+  },
+  unread: () =>
+    request<{ count: number }>({
+      url: `/g/notifications/unread-count?${NOTIFICATION_EXCLUDE_QUERY}`,
+    }),
   readAll: () => request<{ success: boolean }>({ url: '/g/notifications/read-all', method: 'POST' }),
   read: (notificationId: string) =>
     request<{ success: boolean }>({ url: `/g/notifications/${notificationId}/read`, method: 'POST' }),
