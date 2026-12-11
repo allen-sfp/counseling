@@ -138,19 +138,18 @@ function pad(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-/** 精确到分钟，避免「3 天前」这类看不出来什么时候的表述 */
+/** 精确到分钟；今天/昨天的日期信息已经由分组标题给出，卡内只显示时分，避免右侧被挤断 */
 function fullTime(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
   const now = new Date();
   const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  const sameDay =
-    d.getFullYear() === now.getFullYear() &&
-    d.getMonth() === now.getMonth() &&
-    d.getDate() === now.getDate();
-  if (sameDay) return `今天 ${hm}`;
-  if (d.getFullYear() === now.getFullYear()) return `${d.getMonth() + 1}月${d.getDate()}日 ${hm}`;
-  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  if (d.getTime() >= todayStart) return hm;
+  if (d.getTime() >= todayStart - 86_400_000) return hm;
+  const md = `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  if (d.getFullYear() === now.getFullYear()) return `${md} ${hm}`;
+  return `${d.getFullYear()}-${md}`;
 }
 
 type Tone = { bg: string; fg: string };
@@ -391,6 +390,12 @@ onUnload(() => {
   letter-spacing: 1rpx;
 }
 
+/* 标题区可压缩，保证右侧「全部已读」完整显示 */
+.np-hd-tx {
+  flex: 1;
+  min-width: 0;
+}
+
 .np-sub {
   margin-top: 6rpx;
   font-size: 20rpx;
@@ -398,6 +403,7 @@ onUnload(() => {
 }
 
 .np-readall {
+  flex: 0 0 auto;
   margin-left: auto;
   padding: 10rpx 22rpx;
   border-radius: 32rpx;
@@ -405,6 +411,7 @@ onUnload(() => {
   color: #c26f42;
   font-size: 22rpx;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .np-scroll {
@@ -489,18 +496,28 @@ onUnload(() => {
   align-items: center;
   justify-content: space-between;
   gap: 16rpx;
+  min-width: 0;
 }
 
+/* 类型标签让位给时间：单行省略，绝不换行 */
 .np-tag {
+  flex: 1;
+  min-width: 0;
   font-size: 20rpx;
   font-weight: 700;
   letter-spacing: 1rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* 时间固定不换行、不压缩，右对齐，避免被卡片裁掉 */
 .np-time {
   flex: 0 0 auto;
   font-size: 20rpx;
   color: #a9a19a;
+  white-space: nowrap;
+  text-align: right;
 }
 
 /* 标题不截断，长标题换行完整显示 */
