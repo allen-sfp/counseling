@@ -1,97 +1,101 @@
 <template>
-  <view class="page">
-    <view v-if="loading && !order" class="tip">加载中…</view>
+  <view class="od-page">
+    <view v-if="loading && !order" class="od-tip">加载中…</view>
+
     <template v-else-if="order">
-      <view class="card head" :class="order.status">
-        <text class="head-status">{{ statusText(order.status) }}</text>
-        <text class="head-title">{{ order.title }}</text>
-        <text class="head-amount">{{ money(order.payAmountCent) }}</text>
-        <text v-if="order.status === 'pending_payment' && order.expireAt" class="head-tip">
+      <view class="od-card od-head" :class="order.status">
+        <view class="od-head-top">
+          <text class="od-status">{{ statusText(order.status) }}</text>
+          <text class="od-type">{{ typeText(order.skuType) }}</text>
+        </view>
+        <view class="od-title">{{ order.title }}</view>
+        <view class="od-amount">{{ money(order.payAmountCent) }}</view>
+        <view v-if="order.status === 'pending_payment' && order.expireAt" class="od-head-tip">
           请于 {{ formatTime(order.expireAt) }} 前完成支付，超时订单自动关闭
-        </text>
-      </view>
-
-      <view class="card">
-        <text class="card-t">订单信息</text>
-        <view class="row">
-          <text class="row-k">订单号</text>
-          <text class="row-v">{{ order.orderNo }}</text>
-        </view>
-        <view class="row">
-          <text class="row-k">商品类型</text>
-          <text class="row-v">{{ typeText(order.skuType) }}</text>
-        </view>
-        <view class="row">
-          <text class="row-k">下单时间</text>
-          <text class="row-v">{{ formatTime(order.createdAt) }}</text>
-        </view>
-        <view v-if="order.paidAt" class="row">
-          <text class="row-k">支付时间</text>
-          <text class="row-v">{{ formatTime(order.paidAt) }}</text>
-        </view>
-        <view v-if="order.fulfilledAt" class="row">
-          <text class="row-k">完成时间</text>
-          <text class="row-v">{{ formatTime(order.fulfilledAt) }}</text>
-        </view>
-        <view class="row">
-          <text class="row-k">商品金额</text>
-          <text class="row-v">{{ money(order.amountCent) }}</text>
-        </view>
-        <view v-if="order.discountCent > 0" class="row">
-          <text class="row-k">优惠</text>
-          <text class="row-v discount">-{{ money(order.discountCent) }}</text>
-        </view>
-        <view class="row total">
-          <text class="row-k">应付金额</text>
-          <text class="row-v amount">{{ money(order.payAmountCent) }}</text>
         </view>
       </view>
 
-      <view v-if="order.payments?.length" class="card">
-        <text class="card-t">支付记录</text>
-        <view v-for="payment in order.payments" :key="payment.paymentId" class="flow">
-          <view class="flow-main">
-            <text class="flow-t">{{ paymentStatusText(payment.status) }}</text>
-            <text class="flow-d">{{ payment.provider }} · {{ payment.outTradeNo }}</text>
-          </view>
-          <view class="flow-side">
-            <text class="flow-amount">{{ money(payment.amountCent) }}</text>
-            <text class="flow-time">{{ formatTime(payment.createdAt) }}</text>
-          </view>
+      <view class="od-card od-section">
+        <view class="od-sec-hd"><view class="od-sec-bar" />订单信息</view>
+        <view class="od-row">
+          <text class="od-row-k">订单号</text>
+          <text class="od-row-v">{{ order.orderNo }}</text>
+        </view>
+        <view class="od-row">
+          <text class="od-row-k">商品类型</text>
+          <text class="od-row-v">{{ typeText(order.skuType) }}</text>
+        </view>
+        <view class="od-row">
+          <text class="od-row-k">下单时间</text>
+          <text class="od-row-v">{{ formatTime(order.createdAt) }}</text>
+        </view>
+        <view v-if="order.paidAt" class="od-row">
+          <text class="od-row-k">支付时间</text>
+          <text class="od-row-v">{{ formatTime(order.paidAt) }}</text>
+        </view>
+        <view v-if="order.fulfilledAt" class="od-row">
+          <text class="od-row-k">完成时间</text>
+          <text class="od-row-v">{{ formatTime(order.fulfilledAt) }}</text>
+        </view>
+        <view class="od-row">
+          <text class="od-row-k">商品金额</text>
+          <text class="od-row-v">{{ money(order.amountCent) }}</text>
+        </view>
+        <view v-if="order.discountCent > 0" class="od-row">
+          <text class="od-row-k">优惠</text>
+          <text class="od-row-v discount">-{{ money(order.discountCent) }}</text>
+        </view>
+        <view class="od-row total">
+          <text class="od-row-k">应付金额</text>
+          <text class="od-row-v amount">{{ money(order.payAmountCent) }}</text>
         </view>
       </view>
 
-      <view v-if="order.refunds?.length" class="card">
-        <text class="card-t">退款记录</text>
-        <view v-for="refund in order.refunds" :key="refund.refundId" class="flow">
-          <view class="flow-main">
-            <text class="flow-t">{{ refundStatusText(refund.status) }}</text>
-            <text class="flow-d">原因：{{ refund.reason }}</text>
-            <text v-if="refund.reviewRemark" class="flow-d">审核备注：{{ refund.reviewRemark }}</text>
+      <view v-if="order.payments?.length" class="od-card od-section">
+        <view class="od-sec-hd"><view class="od-sec-bar" />支付记录</view>
+        <view v-for="payment in order.payments" :key="payment.paymentId" class="od-flow">
+          <view class="od-flow-main">
+            <view class="od-flow-t"><text class="od-flow-ic">💳</text>{{ paymentStatusText(payment.status) }}</view>
+            <text class="od-flow-d">{{ payment.provider }} · {{ payment.outTradeNo }}</text>
           </view>
-          <view class="flow-side">
-            <text class="flow-amount">{{ money(refund.amountCent) }}</text>
-            <text class="flow-time">{{ formatTime(refund.createdAt) }}</text>
+          <view class="od-flow-side">
+            <text class="od-flow-amount">{{ money(payment.amountCent) }}</text>
+            <text class="od-flow-time">{{ formatTime(payment.createdAt) }}</text>
           </view>
         </view>
       </view>
 
-      <view class="actions">
+      <view v-if="order.refunds?.length" class="od-card od-section">
+        <view class="od-sec-hd"><view class="od-sec-bar" />退款记录</view>
+        <view v-for="refund in order.refunds" :key="refund.refundId" class="od-flow">
+          <view class="od-flow-main">
+            <view class="od-flow-t"><text class="od-flow-ic">↩️</text>{{ refundStatusText(refund.status) }}</view>
+            <text class="od-flow-d">原因：{{ refund.reason }}</text>
+            <text v-if="refund.reviewRemark" class="od-flow-d">审核备注：{{ refund.reviewRemark }}</text>
+          </view>
+          <view class="od-flow-side">
+            <text class="od-flow-amount">{{ money(refund.amountCent) }}</text>
+            <text class="od-flow-time">{{ formatTime(refund.createdAt) }}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="od-actions">
         <template v-if="order.status === 'pending_payment'">
-          <button class="ghost-btn" :disabled="paying" @click="cancelOrder">取消订单</button>
-          <button class="btn-primary pay-btn" :loading="paying" @click="payOrder">立即支付</button>
+          <button class="od-ghost" :disabled="paying" @click="cancelOrder">取消订单</button>
+          <button class="od-primary" :loading="paying" @click="payOrder">立即支付</button>
         </template>
         <template v-else-if="order.status === 'paid' || order.status === 'fulfilled'">
-          <button v-if="canContact" class="ghost-btn" @click="contactCounselor">联系咨询师</button>
-          <button class="ghost-btn" :disabled="refunding" @click="applyRefund">申请退款</button>
-          <button v-if="targetReportId" class="btn-primary pay-btn" @click="goReport">查看报告</button>
+          <button v-if="canContact" class="od-ghost" @click="contactCounselor">联系咨询师</button>
+          <button class="od-ghost" :disabled="refunding" @click="applyRefund">申请退款</button>
+          <button v-if="targetReportId" class="od-primary" @click="goReport">查看报告</button>
         </template>
         <template v-else>
-          <button v-if="targetReportId" class="btn-primary pay-btn" @click="goReport">查看报告</button>
+          <button v-if="targetReportId" class="od-primary" @click="goReport">查看报告</button>
         </template>
       </view>
 
-      <text class="foot">如对订单有疑问，可在消息中联系咨询师或平台客服</text>
+      <text class="od-foot">如对订单有疑问，可在消息中联系咨询师或平台客服</text>
     </template>
   </view>
 </template>
@@ -260,184 +264,285 @@ onLoad((options) => {
 </script>
 
 <style scoped>
-.page {
+/* 与通知页 / 咨询会话页同一套：暖米底 + 白卡 + 品牌橙 */
+.od-page {
   min-height: 100vh;
-  padding: 24rpx 40rpx 80rpx;
+  box-sizing: border-box;
+  padding: 24rpx 28rpx 80rpx;
+  background: #f6f2ec;
+  color: #3a3531;
+  font-size: 26rpx;
+  line-height: 1.5;
 }
 
-.tip {
-  padding: 100rpx 0;
+.od-tip {
+  padding: 120rpx 0;
   text-align: center;
   font-size: 24rpx;
-  color: #98a19d;
+  color: #a9a19a;
 }
 
-.head {
-  background: linear-gradient(135deg, #2f9e85, #6fdcc2);
+.od-card {
+  background: #fff;
+  border-radius: 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(90, 70, 50, 0.06);
+}
+
+/* 订单头：暖棕渐变 + 右上角柔光，待支付用品牌橙，关闭类用灰棕 */
+.od-head {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  padding: 36rpx 32rpx;
+  background: linear-gradient(135deg, #4b3529, #6d4b37);
   color: #fff;
 }
 
-.head.pending_payment {
-  background: linear-gradient(135deg, #48d6b6, #2fb99b);
+.od-head::after {
+  content: '';
+  position: absolute;
+  top: -120rpx;
+  right: -80rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.head.cancelled,
-.head.closed {
-  background: linear-gradient(135deg, #8a9490, #98a19d);
+.od-head.pending_payment {
+  background: linear-gradient(135deg, #d98657, #c26f42);
 }
 
-.head-status {
-  display: block;
-  font-size: 24rpx;
-  opacity: 0.9;
+.od-head.cancelled,
+.od-head.closed,
+.od-head.refunding,
+.od-head.refunded {
+  background: linear-gradient(135deg, #8d857f, #a79d95);
 }
 
-.head-title {
-  display: block;
-  margin-top: 12rpx;
-  font-size: 34rpx;
-  font-weight: 700;
-}
-
-.head-amount {
-  display: block;
-  margin-top: 16rpx;
-  font-size: 52rpx;
-  font-weight: 700;
-}
-
-.head-tip {
-  display: block;
-  margin-top: 12rpx;
-  font-size: 22rpx;
-  opacity: 0.9;
-}
-
-.card-t {
-  display: block;
-  font-size: 30rpx;
-  font-weight: 700;
-  margin-bottom: 16rpx;
-}
-
-.row {
+.od-head-top {
+  position: relative;
+  z-index: 1;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 12rpx 0;
+  justify-content: space-between;
+  gap: 20rpx;
 }
 
-.row-k {
-  font-size: 26rpx;
-  color: #7c8783;
+.od-status {
+  padding: 8rpx 20rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 20rpx;
+  font-weight: 700;
 }
 
-.row-v {
-  font-size: 26rpx;
-  color: #22302c;
-  max-width: 440rpx;
-  text-align: right;
+.od-type {
+  font-size: 20rpx;
+  opacity: 0.86;
+}
+
+.od-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 26rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 1.45;
   word-break: break-all;
 }
 
-.row-v.discount {
-  color: #2fb99b;
+.od-amount {
+  position: relative;
+  z-index: 1;
+  margin-top: 14rpx;
+  font-size: 56rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
 }
 
-.row.total {
-  margin-top: 8rpx;
-  padding-top: 18rpx;
-  border-top: 1rpx solid #f1f4f3;
+.od-head-tip {
+  position: relative;
+  z-index: 1;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  opacity: 0.88;
 }
 
-.row-v.amount {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #2fb99b;
+.od-section {
+  margin-bottom: 24rpx;
+  padding: 28rpx 30rpx;
 }
 
-.flow {
+.od-sec-hd {
   display: flex;
-  justify-content: space-between;
-  gap: 20rpx;
-  padding: 18rpx 0;
-  border-bottom: 1rpx solid #f1f4f3;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #3a3531;
 }
 
-.flow:last-child {
+.od-sec-bar {
+  width: 6rpx;
+  height: 28rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #d98657, #c26f42);
+}
+
+.od-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f4ede5;
+}
+
+.od-row:last-child {
   border-bottom: none;
 }
 
-.flow-main {
+.od-row-k {
+  flex: 0 0 auto;
+  font-size: 24rpx;
+  color: #9a9188;
+}
+
+.od-row-v {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #3a3531;
+  text-align: right;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.od-row-v.discount {
+  color: var(--brand);
+}
+
+.od-row.total {
+  margin-top: 8rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid #f0e6dc;
+}
+
+.od-row-v.amount {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: var(--brand-deep);
+}
+
+.od-flow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f4ede5;
+}
+
+.od-flow:last-child {
+  border-bottom: none;
+}
+
+.od-flow-main {
   flex: 1;
   min-width: 0;
 }
 
-.flow-t {
-  display: block;
+.od-flow-t {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
   font-size: 26rpx;
-  font-weight: 600;
+  font-weight: 700;
+  color: #3a3531;
 }
 
-.flow-d {
+.od-flow-ic {
+  font-size: 26rpx;
+}
+
+.od-flow-d {
   display: block;
-  margin-top: 6rpx;
-  font-size: 22rpx;
-  color: #98a19d;
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #9a9188;
   word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
-.flow-side {
+.od-flow-side {
   flex: 0 0 auto;
   text-align: right;
 }
 
-.flow-amount {
+.od-flow-amount {
   display: block;
   font-size: 26rpx;
-  font-weight: 600;
-  color: #22302c;
+  font-weight: 700;
+  color: #3a3531;
 }
 
-.flow-time {
+.od-flow-time {
   display: block;
-  margin-top: 6rpx;
-  font-size: 20rpx;
-  color: #98a19d;
+  margin-top: 8rpx;
+  font-size: 19rpx;
+  color: #b2aaa2;
 }
 
-.actions {
-  margin-top: 32rpx;
+.od-actions {
   display: flex;
-  gap: 20rpx;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 8rpx;
+  padding: 0 2rpx;
 }
 
-.ghost-btn {
-  flex: 1;
+.od-ghost,
+.od-primary {
+  flex: 1 1 200rpx;
   height: 88rpx;
-  line-height: 88rpx;
-  border-radius: 22rpx;
-  background: #fff;
-  color: #7c8783;
+  padding: 0 20rpx;
+  margin: 0;
+  border-radius: 24rpx;
   font-size: 26rpx;
+  line-height: 86rpx;
 }
 
-.ghost-btn::after {
+.od-ghost {
+  background: #fff;
+  border: 1rpx solid #e6d8ca;
+  color: #8a7060;
+}
+
+.od-primary {
+  border: none;
+  background: linear-gradient(135deg, #d98657, #c26f42);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8rpx 24rpx rgba(217, 134, 87, 0.24);
+}
+
+.od-ghost::after,
+.od-primary::after {
   border: none;
 }
 
-.pay-btn {
-  flex: 1.4;
-  height: 88rpx;
-  line-height: 88rpx;
-  font-size: 28rpx;
+.od-ghost[disabled],
+.od-primary[disabled] {
+  opacity: 0.55;
 }
 
-.foot {
+.od-foot {
   display: block;
   margin-top: 32rpx;
   text-align: center;
   font-size: 20rpx;
-  color: #98a19d;
+  color: #b2aaa2;
 }
 </style>

@@ -389,7 +389,8 @@
     {
       "path": "pages/order/detail",
       "style": {
-        "navigationBarTitleText": "订单详情"
+        "navigationBarTitleText": "订单详情",
+        "backgroundColor": "#F6F2EC"
       }
     },
     {
