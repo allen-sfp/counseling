@@ -428,7 +428,7 @@ page {
 .proto-page .gc-btn.primary {background:#534AB7;color:#fff}
 /* v0.7.7 咨询师详情页对接二维码卡片 */
 .proto-page .qr-card {padding:34rpx 28rpx;margin-top:24rpx}
-.proto-page .qr-img {display:block;width:260rpx;max-width:100%;margin:0 auto 16rpx;border-radius:12rpx}
+.proto-page .qr-img {display:block;width:220rpx;max-width:100%;margin:0 auto 12rpx;border-radius:10rpx}
 .proto-page .qr-notice {font-size:19rpx;color:#807870;line-height:1.6;text-align:left;background:#F8F5EF;border-radius:18rpx;padding:18rpx 20rpx;margin-top:8rpx}
 .proto-page .qr-crisis {font-size:19rpx;color:#C15749;line-height:1.5;text-align:center;margin-top:18rpx}
 /* v0.7.10 品牌 logo 嵌入各页头部：外观集中，尺寸由 --logo-size 随所在头部自适应 */
