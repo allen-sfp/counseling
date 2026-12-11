@@ -331,7 +331,8 @@
       "path": "pages/message/index",
       "style": {
         "navigationBarTitleText": "消息",
-        "navigationBarBackgroundColor": "#ffffff"
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
       }
     },
     {
