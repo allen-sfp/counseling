@@ -120,7 +120,7 @@ import { onLoad, onShareAppMessage } from '@dcloudio/uni-app';
 import { quizApi, type ReportDetail, type ScaleLevelReading } from '../../api/quiz';
 import { BRAND_LOGO } from '../../utils/brand-logo';
 import { safeDecodeParam } from '../../utils/param-decode';
-import { goHome } from '../../utils/quiz-nav';
+import { go, goHome } from '../../utils/quiz-nav';
 
 const reportId = ref('');
 const name = ref('心理测评');
@@ -148,7 +148,9 @@ function goBack() {
   else goHome();
 }
 function goCounselors() {
-  uni.navigateTo({ url: '/pages/counselor/detail?from=report' });
+  // 旧链路 /pages/counselor/detail 必须带 counselorId，缺参时会白屏；
+  // 「了解专业咨询」是引导浏览咨询师列表，统一走现行 T12。
+  go('T12');
 }
 function goPoster() {
   if (!reportId.value) return;
