@@ -4,7 +4,6 @@
     <scroll-view class="screen-scroll" scroll-y>
       <view class="pg">
         <view class="hd"><text class="hd-back" @tap="go('T01')">‹</text><view class="hd-title">找咨询师</view><view class="hd-sub">持证 · 专业 · 保密</view></view>
-        <view class="entry-note">📍 入口：首页「找咨询师」卡片 · 专业报告底部 · 我的页「我的预约」· 高风险提示页（中性引导）。</view>
         <view class="counselor" v-for="c in counselors" :key="c.counselorId" @tap="onDetail(c)">
           <image
             v-if="counselorAvatar(c.counselorId, c.avatarUrl)"
