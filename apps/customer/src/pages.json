@@ -425,7 +425,9 @@
     {
       "path": "pages/message/chat",
       "style": {
-        "navigationBarTitleText": "咨询会话"
+        "navigationBarTitleText": "咨询会话",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F6F2EC"
       }
     },
     {

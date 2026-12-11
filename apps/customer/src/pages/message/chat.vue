@@ -1,22 +1,62 @@
 <template>
-  <view class="page">
-    <view v-if="!loggedIn" class="login-box">
-      <text class="login-t">登录后与咨询师沟通</text>
-      <button class="btn-primary login-btn" @click="goLogin">去登录</button>
+  <view class="chat-page">
+    <view class="chat-status" />
+
+    <view class="chat-hd">
+      <view class="back-btn" @tap="onBack">‹</view>
+      <view class="hd-avatar">{{ title.slice(0, 1) }}</view>
+      <view class="hd-tx">
+        <view class="hd-name">{{ title }}</view>
+        <view class="hd-sub">{{ sessionClosed ? '会话已结束' : '咨询会话 · 仅双方可见' }}</view>
+      </view>
+    </view>
+
+    <view v-if="!loggedIn" class="login-card">
+      <image class="login-logo" :src="BRAND_LOGO" mode="aspectFit" />
+      <view class="login-t">登录后与咨询师沟通</view>
+      <view class="login-d">你的咨询记录只对你与咨询师可见</view>
+      <view class="login-btn" @tap="goLogin">去登录</view>
     </view>
 
     <template v-else>
-      <view class="notice-bar">
-        <text class="notice-t">{{ sessionClosed ? '本次会话已结束，如需继续可重新发起' : '咨询内容仅你与咨询师可见' }}</text>
-      </view>
+      <view v-if="sessionClosed" class="closed-bar">本次会话已结束，如需继续可重新发起</view>
 
-      <scroll-view class="messages" scroll-y :scroll-into-view="scrollTarget" scroll-with-animation>
-        <view v-if="messagesLoading && !messages.length" class="tip">加载中…</view>
-        <view v-for="message in messages" :key="message.messageId" class="msg-row" :class="message.senderRole">
-          <text v-if="message.senderRole === 'system'" class="msg-system">{{ message.content }}</text>
-          <view v-else-if="message.senderRole === 'client'" class="bubble mine">{{ message.content }}</view>
-          <view v-else class="bubble other">{{ message.content }}</view>
+      <scroll-view
+        class="chat-scroll"
+        scroll-y
+        :scroll-into-view="scrollTarget"
+        scroll-with-animation
+      >
+        <view v-if="messagesLoading && !messages.length" class="chat-tip">加载中…</view>
+
+        <view v-else-if="!messages.length" class="chat-empty">
+          <view class="empty-ic">💬</view>
+          <view class="empty-t">还没有消息</view>
+          <view class="empty-d">打个招呼，开始这场咨询吧</view>
         </view>
+
+        <view
+          v-for="message in messages"
+          :key="message.messageId"
+          class="chat-row"
+          :class="message.senderRole"
+        >
+          <view v-if="message.senderRole === 'system'" class="system-pill">
+            {{ message.content }}
+          </view>
+          <template v-else>
+            <view class="chat-avatar" :class="message.senderRole === 'client' ? 'me' : 'ta'">
+              {{ message.senderRole === 'client' ? '我' : title.slice(0, 1) }}
+            </view>
+            <view class="bubble-wrap">
+              <view class="bubble" :class="message.senderRole === 'client' ? 'mine' : 'other'">
+                {{ message.content }}
+              </view>
+              <view class="msg-time">{{ formatTime(message.createdAt) }}</view>
+            </view>
+          </template>
+        </view>
+
         <view id="msg-bottom" class="msg-bottom" />
       </scroll-view>
 
@@ -26,7 +66,7 @@
           class="composer-input"
           type="text"
           confirm-type="send"
-          placeholder="说点什么…"
+          placeholder="写下想说的话…"
           :disabled="sessionClosed"
           @confirm="send"
         />
@@ -44,6 +84,8 @@ import { onHide, onLoad, onShow, onUnload } from '@dcloudio/uni-app';
 import { imApi, type ImMessage } from '../../api/business';
 import { loadTokens } from '../../api/http';
 import { refreshMessageBadge } from '../../utils/badge';
+import { BRAND_LOGO } from '../../utils/brand-logo';
+import { go } from '../../utils/quiz-nav';
 
 const loggedIn = ref(false);
 const initialized = ref(false);
@@ -59,6 +101,25 @@ const sending = ref(false);
 let pollTimer: ReturnType<typeof setInterval> | null = null;
 
 const title = computed(() => counselorName.value || '咨询会话');
+
+function onBack(): void {
+  uni.navigateBack({ fail: () => go('MSG') });
+}
+
+function formatTime(iso: string): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const now = new Date();
+  const sameDay =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  return sameDay
+    ? `${pad(d.getHours())}:${pad(d.getMinutes())}`
+    : `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
 
 function goLogin() {
   uni.navigateTo({
@@ -152,7 +213,6 @@ function stopPolling() {
 onLoad((options) => {
   sessionId.value = (options?.sessionId as string) || '';
   counselorName.value = options?.name ? decodeURIComponent(options.name as string) : '';
-  if (counselorName.value) uni.setNavigationBarTitle({ title: counselorName.value });
   if (!sessionId.value) {
     uni.showToast({ title: '会话不存在', icon: 'none' });
     return;
@@ -176,100 +236,209 @@ onUnload(() => {
 </script>
 
 <style scoped>
-.page {
+/* 与通知页、首页同一套视觉：暖米底 + 白卡 + 品牌橙 */
+.chat-page {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--window-top));
-  background: #f6f7f9;
+  height: 100vh;
+  overflow: hidden;
+  background: #f6f2ec;
+  color: #3a3531;
+  font-size: 26rpx;
+  line-height: 1.5;
 }
 
-.login-box {
-  margin-top: 220rpx;
-  padding: 40rpx;
+.chat-status {
+  flex: 0 0 80rpx;
+  height: 80rpx;
+}
+
+.chat-hd {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 8rpx 190rpx 18rpx 28rpx;
+  background: #f6f2ec;
+  border-bottom: 1rpx solid #ebe3d9;
+}
+
+.back-btn {
+  flex: 0 0 60rpx;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2rpx 12rpx rgba(90, 70, 50, 0.08);
+  color: var(--brand-deep);
+  font-size: 48rpx;
+  line-height: 54rpx;
   text-align: center;
 }
 
-.login-t {
-  display: block;
-  font-size: 32rpx;
+.hd-avatar {
+  flex: 0 0 68rpx;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d98657, #c26f42);
+  color: #fff;
+  font-size: 30rpx;
   font-weight: 700;
 }
 
-.login-btn {
-  margin-top: 36rpx;
-  height: 84rpx;
-  line-height: 84rpx;
-  font-size: 28rpx;
-}
-
-.notice-bar {
-  display: flex;
-  justify-content: center;
-  padding: 18rpx 32rpx 8rpx;
-}
-
-.notice-t {
-  font-size: 20rpx;
-  color: #98a19d;
-}
-
-.messages {
+.hd-tx {
   flex: 1;
-  height: 0;
-  padding: 10rpx 28rpx 20rpx;
+  min-width: 0;
 }
 
-.tip {
-  padding: 60rpx 0;
+.hd-name {
+  font-size: 31rpx;
+  font-weight: 800;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hd-sub {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #a9a19a;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.closed-bar {
+  flex: 0 0 auto;
+  margin: 18rpx 36rpx 0;
+  padding: 14rpx 22rpx;
+  border-radius: 20rpx;
+  background: #f8ede3;
+  color: var(--brand-deep);
+  font-size: 22rpx;
   text-align: center;
+}
+
+.chat-scroll {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24rpx 36rpx 20rpx;
+}
+
+.chat-tip,
+.chat-empty {
+  padding: 90rpx 0;
+  text-align: center;
+  color: #a9a19a;
   font-size: 24rpx;
-  color: #9aa5a1;
 }
 
-.msg-row {
+.empty-ic {
+  font-size: 72rpx;
+}
+
+.empty-t {
+  margin-top: 16rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #6f675f;
+}
+
+.empty-d {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+}
+
+.chat-row {
   display: flex;
-  margin-top: 20rpx;
+  align-items: flex-start;
+  gap: 18rpx;
+  margin-bottom: 30rpx;
 }
 
-.msg-row.client {
-  justify-content: flex-end;
+.chat-row.client {
+  flex-direction: row-reverse;
 }
 
-.msg-row.counselor {
-  justify-content: flex-start;
-}
-
-.msg-row.system {
+.chat-row.system {
   justify-content: center;
+}
+
+.chat-avatar {
+  flex: 0 0 64rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.chat-avatar.me {
+  background: linear-gradient(135deg, #d98657, #c26f42);
+  color: #fff;
+}
+
+.chat-avatar.ta {
+  background: #f1e6d9;
+  color: #a66f4b;
+}
+
+.bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100% - 164rpx);
+  min-width: 0;
+}
+
+.chat-row.client .bubble-wrap {
+  align-items: flex-end;
 }
 
 .bubble {
-  max-width: 76%;
+  max-width: 100%;
   padding: 20rpx 24rpx;
   border-radius: 24rpx;
   font-size: 27rpx;
   line-height: 1.6;
-  word-break: break-word;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4rpx 16rpx rgba(90, 70, 50, 0.06);
 }
 
 .bubble.mine {
-  background: linear-gradient(135deg, #48d6b6, #2fb99b);
+  background: linear-gradient(135deg, #d98657, #c26f42);
   color: #fff;
-  border-bottom-right-radius: 8rpx;
+  border-top-right-radius: 8rpx;
 }
 
 .bubble.other {
   background: #fff;
-  color: #22302c;
-  border-bottom-left-radius: 8rpx;
+  color: #3a3531;
+  border-top-left-radius: 8rpx;
 }
 
-.msg-system {
+.msg-time {
+  margin-top: 8rpx;
+  font-size: 18rpx;
+  color: #b2aaa2;
+}
+
+.system-pill {
+  max-width: 90%;
+  padding: 10rpx 24rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.75);
+  color: #a9a19a;
   font-size: 20rpx;
-  color: #8a9490;
-  background: #eef1f0;
-  padding: 8rpx 20rpx;
-  border-radius: 20rpx;
   text-align: center;
 }
 
@@ -278,20 +447,24 @@ onUnload(() => {
 }
 
 .composer {
+  flex: 0 0 auto;
   display: flex;
-  gap: 16rpx;
   align-items: center;
-  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  gap: 14rpx;
+  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
   background: #fff;
-  border-top: 1rpx solid #eef1f0;
+  border-top: 1rpx solid #ebe3d9;
 }
 
 .composer-input {
   flex: 1;
+  min-width: 0;
   height: 80rpx;
   padding: 0 24rpx;
+  box-sizing: border-box;
   border-radius: 40rpx;
-  background: #f2f4f3;
+  background: #f6f2ec;
+  color: #3a3531;
   font-size: 26rpx;
 }
 
@@ -302,10 +475,11 @@ onUnload(() => {
   padding: 0 32rpx;
   margin: 0;
   border-radius: 40rpx;
-  background: linear-gradient(135deg, #48d6b6, #2fb99b);
+  background: linear-gradient(135deg, #d98657, #c26f42);
   color: #fff;
   font-size: 26rpx;
   font-weight: 600;
+  box-shadow: 0 6rpx 18rpx rgba(217, 134, 87, 0.24);
 }
 
 .send-btn::after {
@@ -314,5 +488,44 @@ onUnload(() => {
 
 .send-btn[disabled] {
   opacity: 0.5;
+  box-shadow: none;
+}
+
+.login-card {
+  flex: 1;
+  margin: 160rpx 36rpx 0;
+  padding: 56rpx 40rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 30rpx rgba(90, 70, 50, 0.06);
+  text-align: center;
+}
+
+.login-logo {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.login-t {
+  margin-top: 24rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.login-d {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #a9a19a;
+}
+
+.login-btn {
+  display: inline-block;
+  margin-top: 40rpx;
+  padding: 18rpx 56rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #d98657, #c26f42);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
 }
 </style>
