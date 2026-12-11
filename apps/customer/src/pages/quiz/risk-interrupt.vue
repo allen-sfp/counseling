@@ -26,7 +26,7 @@
     </view>
 
     <view class="q-card q-center">
-      <text class="q-muted">你也可以在「咨询师」入口了解咨询师介绍，或回到首页与 AI 倾听聊聊。</text>
+      <text class="q-muted">你也可以在「咨询师」入口了解咨询师介绍。</text>
       <button class="q-btn-ghost back-btn" @click="goHome">返回首页</button>
     </view>
 

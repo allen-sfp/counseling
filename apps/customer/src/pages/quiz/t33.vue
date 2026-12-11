@@ -39,7 +39,6 @@
             <view class="gc-sub">这个问题背后，藏着一个可以慢慢探索的主题。</view>
             <view class="gc-btns">
               <view class="gc-btn primary" @tap="onGuideQuiz">去做个测评</view>
-              <view class="gc-btn" @tap="go('T32')">找 AI 聊聊</view>
             </view>
           </view>
 

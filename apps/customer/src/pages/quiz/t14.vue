@@ -7,7 +7,7 @@
         <!-- 个人主体瘦身版：不展示金额、不走真实下单，中性引导 -->
         <template v-if="!canBook">
           <view class="info-box" style="text-align:left;margin-top:48rpx">
-            当前版本暂不开放在线预约与付费。如需专业支持，可拨打全国 24 小时心理援助热线 12356，或先与 AI 倾听聊聊。
+            当前版本暂不开放在线预约与付费。如需专业支持，可拨打全国 24 小时心理援助热线 12356。
           </view>
           <view class="disclaimer">本页信息仅供了解 · 不构成诊断或治疗建议</view>
         </template>

@@ -26,9 +26,8 @@
           <view class="rm">{{ r.resultLabel || r.level || '已完成' }} · {{ formatTime(r.createdAt) }} · 查看报告 →</view>
         </view>
         <view class="tiny center" v-if="!recentReports.length" style="margin-top:40rpx">还没有测评记录，去首页测一测吧</view>
-        <view class="cta-strip ai-entry" @tap="go('T32')"><view><view class="t1">想找人聊聊？AI 倾听在线 →</view><view class="t2">情绪与关系陪伴 · 不评判，慢慢说</view></view><view style="font-size:40rpx">🌿</view></view>
         <view class="cta-strip" @tap="go('T12')"><view><view class="t1">需要专业支持？了解咨询师 →</view><view class="t2">{{ canBook ? '持证咨询师 · 1对1倾听' : '查看咨询师介绍 · 公益热线 12356' }}</view></view><view style="font-size:40rpx">→</view></view>
-        <view class="disclaimer">「记录」已并入本页 · 底部 Tab 为 首页/分类/消息/我的 · AI 倾听在上方入口</view>
+        <view class="disclaimer">「记录」已并入本页 · 底部 Tab 为 首页/分类/消息/我的</view>
       </view>
     </scroll-view>
     <TabBar current="me" />

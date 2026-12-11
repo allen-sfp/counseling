@@ -20,7 +20,7 @@
         <!-- 个人主体瘦身版：保留咨询师展示，不引导预约/付费，给中性求助入口 -->
         <template v-else>
           <view class="info-box" style="text-align:left">
-            当前版本仅提供咨询师信息展示，暂不开放在线预约与付费。如需专业支持，可拨打全国心理援助热线 12356，或先与 AI 倾听聊聊。
+            当前版本仅提供咨询师信息展示，暂不开放在线预约与付费。如需专业支持，可拨打全国心理援助热线 12356。
           </view>
           <!-- 咨询师对接二维码：总开关开启 + 该咨询师已授权且配置二维码时才下发 -->
           <view v-if="canContactQr && counselor?.contactQrUrl" class="card qr-card" style="text-align:center">

@@ -73,6 +73,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue';
+import { onLoad } from '@dcloudio/uni-app';
 import { aiApi, type AiChatMessage, type AiHandoff } from '@/api/ai';
 import { ensureQuizLogin } from '@/utils/quiz-auth';
 import { go, goCounselorList } from '@/utils/quiz-nav';
@@ -81,6 +82,12 @@ import { BRAND_LOGO } from '@/utils/brand-logo';
 interface ChatMessage extends AiChatMessage {
   blocked?: boolean;
 }
+
+/** AI 倾听入口已在全站隐藏；页面与后端能力保留，仅拦截旧缓存/深链直接进入 */
+const AI_LISTEN_VISIBLE = false;
+onLoad(() => {
+  if (!AI_LISTEN_VISIBLE) uni.reLaunch({ url: '/pages/quiz/t01' });
+});
 
 const disclaimer = 'AI 倾听仅提供心理与情感支持，不做诊断、不开药、不替代专业咨询。遇到紧急情况请及时求助。';
 const quicks = ['最近总是有点焦虑', '和伴侣沟通很累', '睡不着，脑子停不下来', '想梳理一下情绪'];
