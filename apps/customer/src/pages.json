@@ -330,7 +330,7 @@
     {
       "path": "pages/message/index",
       "style": {
-        "navigationBarTitleText": "消息",
+        "navigationBarTitleText": "通知",
         "navigationStyle": "custom",
         "backgroundColor": "#F6F2EC"
       }

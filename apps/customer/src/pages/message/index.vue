@@ -1,117 +1,74 @@
 <template>
-  <view class="msg-page">
-    <view class="msg-status" />
+  <view class="notice-page">
+    <view class="np-status" />
 
-    <view class="msg-hd">
-      <view class="mh-tx">
-        <view class="mh-title">消息</view>
-        <view class="mh-sub">与咨询师的对话、系统通知都在这里</view>
+    <view class="np-hd">
+      <view class="np-hd-tx">
+        <view class="np-title">通知</view>
+        <view class="np-sub">{{ headerSub }}</view>
       </view>
-      <view
-        v-if="loggedIn && listTab === 'notifications' && notificationUnread > 0"
-        class="mh-action"
-        @tap="readAll"
-      >
-        全部已读
-      </view>
+      <view v-if="loggedIn && notificationUnread > 0" class="np-readall" @tap="readAll">全部已读</view>
     </view>
 
-    <view v-if="loggedIn" class="msg-seg">
-      <view
-        class="seg-item"
-        :class="{ active: listTab === 'sessions' }"
-        @tap="switchListTab('sessions')"
-      >
-        <text>消息</text>
-        <text v-if="sessionUnread > 0" class="seg-num">{{ sessionUnread > 99 ? '99+' : sessionUnread }}</text>
-      </view>
-      <view
-        class="seg-item"
-        :class="{ active: listTab === 'notifications' }"
-        @tap="switchListTab('notifications')"
-      >
-        <text>通知</text>
-        <text v-if="notificationUnread > 0" class="seg-num">{{ notificationUnread > 99 ? '99+' : notificationUnread }}</text>
-      </view>
-    </view>
-
-    <scroll-view class="msg-scroll" scroll-y>
+    <scroll-view
+      class="np-scroll"
+      scroll-y
+      refresher-enabled
+      :refresher-triggered="refreshing"
+      @refresherrefresh="onRefresh"
+    >
       <!-- 未登录 -->
       <view v-if="!loggedIn" class="login-box">
         <image class="login-logo" :src="BRAND_LOGO" mode="aspectFit" />
-        <view class="login-t">登录后查看消息</view>
-        <view class="login-d">与咨询师的沟通记录、订单与预约通知都在这里</view>
+        <view class="login-t">登录后查看通知</view>
+        <view class="login-d">预约、订单、报告解读等提醒都会出现在这里</view>
         <view class="login-btn" @tap="goLogin">去登录</view>
       </view>
 
       <template v-else>
-        <view v-if="listLoading && !hasListData" class="tip">加载中…</view>
-
-        <template v-else-if="listTab === 'sessions'">
-          <EmptyState
-            v-if="!sessions.length"
-            text="还没有消息会话"
-            hint="预约咨询或从咨询师主页发起沟通后，会话会出现在这里"
-          />
-          <view
-            v-for="session in sessions"
-            :key="session.sessionId"
-            class="m-sess"
-            :class="{ unread: session.unreadClient > 0 }"
-            @tap="openSession(session)"
-          >
-            <view class="m-ava-wrap">
-              <image
-                v-if="session.counselorAvatarUrl"
-                class="m-ava"
-                :src="session.counselorAvatarUrl"
-                mode="aspectFill"
-              />
-              <view v-else class="m-ava fallback">{{ (session.counselorName || '咨')[0] }}</view>
-            </view>
-            <view class="m-sess-main">
-              <view class="m-row1">
-                <text class="m-name">{{ session.counselorName || '咨询师' }}</text>
-                <text class="m-time">{{ session.lastMessageAt ? timeAgo(session.lastMessageAt) : '' }}</text>
-              </view>
-              <view class="m-row2">
-                <text class="m-last">{{ session.lastMessage || '开始和咨询师聊聊吧' }}</text>
-                <text v-if="session.unreadClient > 0" class="m-unread">
-                  {{ session.unreadClient > 99 ? '99+' : session.unreadClient }}
-                </text>
-              </view>
-            </view>
-          </view>
-        </template>
+        <view v-if="loading && !notifications.length" class="tip">加载中…</view>
 
         <template v-else>
           <EmptyState
             v-if="!notifications.length"
             text="暂无通知"
-            hint="订单、预约、报告解读等消息会在这里提醒你"
+            hint="预约、订单、报告解读等消息会在这里提醒你"
           />
-          <view
-            v-for="item in notifications"
-            :key="item.notificationId"
-            class="m-noti"
-            :class="{ unread: !item.readAt }"
-            @tap="openNotification(item)"
-          >
-            <view class="m-noti-ic">{{ noticeIcon(item.refType) }}</view>
-            <view class="m-noti-main">
-              <view class="m-row1">
-                <text class="m-noti-title">{{ item.title }}</text>
-                <text class="m-time">{{ timeAgo(item.createdAt) }}</text>
+
+          <view v-for="group in groups" :key="group.key" class="np-group">
+            <view class="np-group-hd">{{ group.label }}</view>
+
+            <view
+              v-for="item in group.items"
+              :key="item.notificationId"
+              class="np-card"
+              :class="{ unread: !item.readAt }"
+              @tap="openNotification(item)"
+            >
+              <view class="np-ic-wrap">
+                <view class="np-ic" :style="{ background: tone(item).bg, color: tone(item).fg }">
+                  {{ noticeIcon(item) }}
+                </view>
+                <text v-if="!item.readAt" class="np-dot" />
               </view>
-              <text class="m-noti-body">{{ item.content }}</text>
+
+              <view class="np-main">
+                <view class="np-meta">
+                  <text class="np-tag" :style="{ color: tone(item).fg }">{{ noticeTag(item) }}</text>
+                  <text class="np-time">{{ fullTime(item.createdAt) }}</text>
+                </view>
+                <view class="np-card-title">{{ item.title }}</view>
+                <view class="np-body">{{ item.content }}</view>
+                <view v-if="noticeRoute(item)" class="np-link">查看详情 ›</view>
+              </view>
             </view>
           </view>
-          <view
-            v-if="notifications.length && hasMoreNotifications"
-            class="m-more"
-            @tap="loadMoreNotifications"
-          >
-            {{ listLoading ? '加载中…' : '加载更多' }}
+
+          <view v-if="notifications.length && hasMore" class="np-more" @tap="loadMore">
+            {{ loading ? '加载中…' : '加载更多' }}
+          </view>
+          <view v-else-if="notifications.length" class="np-end">
+            已显示全部 {{ notifications.length }} 条通知
           </view>
         </template>
       </template>
@@ -126,55 +83,157 @@ import { computed, ref } from 'vue';
 import { onHide, onShow, onUnload } from '@dcloudio/uni-app';
 import EmptyState from '../../components/EmptyState.vue';
 import TabBar from '../../components/TabBar.vue';
-import {
-  imApi,
-  notificationApi,
-  type ImSession,
-  type Notification,
-} from '../../api/business';
+import { notificationApi, type Notification } from '../../api/business';
 import { loadTokens } from '../../api/http';
-import { timeAgo } from '../../utils/format';
 import { refreshMessageBadge } from '../../utils/badge';
 import { BRAND_LOGO } from '../../utils/brand-logo';
 
 const loggedIn = ref(false);
-const listTab = ref<'sessions' | 'notifications'>('sessions');
-
-const sessions = ref<ImSession[]>([]);
 const notifications = ref<Notification[]>([]);
-const notificationPage = ref(1);
-const notificationTotal = ref(0);
-const listLoading = ref(false);
-
-const sessionUnread = ref(0);
+const page = ref(1);
+const total = ref(0);
+const loading = ref(false);
+const refreshing = ref(false);
 const notificationUnread = ref(0);
 
 let pollTimer: ReturnType<typeof setInterval> | null = null;
 
-const hasListData = computed(() => sessions.value.length > 0 || notifications.value.length > 0);
-const hasMoreNotifications = computed(() => notifications.value.length < notificationTotal.value);
+const hasMore = computed(() => notifications.value.length < total.value);
+const headerSub = computed(() => {
+  if (!loggedIn.value) return '登录后查看系统通知';
+  const unread = notificationUnread.value;
+  const all = notifications.value.length;
+  if (!all) return '预约、订单、报告等提醒都在这里';
+  return unread > 0 ? `共 ${all} 条 · ${unread} 条未读` : `共 ${all} 条 · 全部已读`;
+});
 
-/** 通知按关联类型给一个图标，纯装饰，未知类型回落到铃铛 */
-function noticeIcon(refType: string | null): string {
-  switch (refType) {
+/** 按自然日分组，列表本身已按时间倒序，顺序累积即可 */
+const groups = computed(() => {
+  const out: { key: string; label: string; items: Notification[] }[] = [];
+  for (const item of notifications.value) {
+    const g = groupLabel(item.createdAt);
+    const last = out[out.length - 1];
+    if (last && last.key === g.key) last.items.push(item);
+    else out.push({ key: g.key, label: g.label, items: [item] });
+  }
+  return out;
+});
+
+function groupLabel(iso: string): { key: string; label: string } {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return { key: 'unknown', label: '更早' };
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const t = d.getTime();
+  const DAY = 86_400_000;
+  if (t >= todayStart) return { key: 'today', label: '今天' };
+  if (t >= todayStart - DAY) return { key: 'yesterday', label: '昨天' };
+  if (d.getFullYear() === now.getFullYear()) {
+    return { key: `m${d.getMonth() + 1}`, label: `${d.getMonth() + 1} 月` };
+  }
+  return { key: `y${d.getFullYear()}m${d.getMonth() + 1}`, label: `${d.getFullYear()} 年 ${d.getMonth() + 1} 月` };
+}
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+/** 精确到分钟，避免「3 天前」这类看不出来什么时候的表述 */
+function fullTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const now = new Date();
+  const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const sameDay =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  if (sameDay) return `今天 ${hm}`;
+  if (d.getFullYear() === now.getFullYear()) return `${d.getMonth() + 1}月${d.getDate()}日 ${hm}`;
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
+type Tone = { bg: string; fg: string };
+
+const TONES: Record<string, Tone> = {
+  brand: { bg: '#FFF4EC', fg: '#C26F42' },
+  sage: { bg: '#EAF2EE', fg: '#4F7367' },
+  purple: { bg: '#EFECF7', fg: '#6F6796' },
+  alert: { bg: '#FBEAE7', fg: '#B05346' },
+  gold: { bg: '#FCF3E2', fg: '#A67C2E' },
+};
+
+/** 按业务类型归到五个色系，让不同通知一眼可分 */
+function tone(item: Notification): Tone {
+  const t = item.type || '';
+  if (t.startsWith('appointment')) return TONES.brand;
+  if (t.startsWith('payment') || t.startsWith('order') || t.startsWith('refund') || t === 'settlement_generated') {
+    return TONES.sage;
+  }
+  if (t === 'ai_handoff' || t.startsWith('im_')) return TONES.purple;
+  if (t === 'journal_crisis' || t === 'care_reminder' || t === 'assessment_risk') return TONES.alert;
+  if (t === 'report_interpreted' || t.startsWith('assessment')) return TONES.gold;
+  if (t.startsWith('credential') || t.startsWith('counselor') || t.startsWith('offering')) return TONES.sage;
+  return TONES.brand;
+}
+
+function noticeIcon(item: Notification): string {
+  const t = item.type || '';
+  if (t.startsWith('appointment')) return '📅';
+  if (t.startsWith('payment')) return '💰';
+  if (t.startsWith('order')) return '🧾';
+  if (t.startsWith('refund')) return '↩️';
+  if (t === 'ai_handoff') return '🤖';
+  if (t === 'journal_crisis' || t === 'care_reminder') return '💗';
+  if (t === 'report_interpreted') return '📄';
+  if (t.startsWith('im_')) return '💬';
+  if (t.startsWith('assessment')) return '🧠';
+  if (t.startsWith('credential') || t.startsWith('counselor') || t.startsWith('offering')) return '🛡️';
+  return '🔔';
+}
+
+function noticeTag(item: Notification): string {
+  const t = item.type || '';
+  if (t.startsWith('appointment')) return '预约';
+  if (t.startsWith('payment') || t.startsWith('settlement')) return '支付';
+  if (t.startsWith('order')) return '订单';
+  if (t.startsWith('refund')) return '退款';
+  if (t === 'ai_handoff') return 'AI 转接';
+  if (t === 'journal_crisis') return '情绪关怀';
+  if (t === 'care_reminder') return '关怀提醒';
+  if (t === 'report_interpreted') return '报告解读';
+  if (t.startsWith('im_')) return '会话';
+  if (t.startsWith('assessment')) return '测评';
+  if (t.startsWith('credential') || t.startsWith('counselor') || t.startsWith('offering')) return '咨询师';
+  return '系统通知';
+}
+
+/** 只在真正能落到页面时才给出「查看详情」入口，避免点了没反应 */
+function noticeRoute(item: Notification): string {
+  const id = item.refId ?? '';
+  switch (item.refType) {
     case 'report':
-      return '📄';
+      return id ? `/pages/quiz/result?reportId=${encodeURIComponent(id)}` : '';
     case 'order':
-      return '🧾';
+      return id ? `/pages/order/detail?orderId=${encodeURIComponent(id)}` : '';
     case 'refund':
-      return '💰';
+      return '/pages/order/index';
     case 'appointment':
-      return '📅';
+      return '/pages/appointment/index';
     case 'im_session':
-      return '💬';
+      return id ? `/pages/message/chat?sessionId=${encodeURIComponent(id)}` : '';
     case 'content':
-      return '📚';
+      return id ? `/pages/learning/content?contentId=${encodeURIComponent(id)}` : '';
     case 'counselor':
-      return '🌿';
+      return id ? `/pages/quiz/t13?counselorId=${encodeURIComponent(id)}` : '';
     case 'assessment':
-      return '🧠';
+      return '/pages/assessment/index';
+    case 'ai_session':
+      return '/pages/quiz/t32';
+    case 'emotion_journal':
+      return '/pages/quiz/t34';
     default:
-      return '🔔';
+      return '';
   }
 }
 
@@ -184,73 +243,46 @@ function goLogin() {
   });
 }
 
-async function loadSessions() {
-  listLoading.value = true;
-  try {
-    const [list, unread] = await Promise.all([imApi.sessions(), imApi.unread()]);
-    sessions.value = list;
-    sessionUnread.value = unread.count;
-  } catch {
-    // 请求层已提示
-  } finally {
-    listLoading.value = false;
-  }
-  void refreshMessageBadge();
-}
-
 async function loadNotifications(reset = false) {
-  listLoading.value = true;
+  if (reset) page.value = 1;
+  loading.value = true;
   try {
-    const page = reset ? 1 : notificationPage.value;
-    const result = await notificationApi.list({ page, pageSize: 20 });
-    if (reset) {
-      notificationPage.value = 1;
-      notifications.value = result.items;
-    } else {
-      notificationPage.value = page;
-      notifications.value = [...notifications.value, ...result.items];
-    }
-    notificationTotal.value = result.total;
+    const result = await notificationApi.list({ page: page.value, pageSize: 20 });
+    notifications.value = reset ? result.items : [...notifications.value, ...result.items];
+    total.value = result.total;
     const unread = await notificationApi.unread();
     notificationUnread.value = unread.count;
   } catch {
     // 请求层已提示
   } finally {
-    listLoading.value = false;
+    loading.value = false;
   }
   void refreshMessageBadge();
 }
 
 async function refreshUnread() {
   try {
-    const [im, notice] = await Promise.all([imApi.unread(), notificationApi.unread()]);
-    sessionUnread.value = im.count;
-    notificationUnread.value = notice.count;
+    const unread = await notificationApi.unread();
+    notificationUnread.value = unread.count;
   } catch {
     // 静默
   }
   void refreshMessageBadge();
 }
 
-function switchListTab(tab: 'sessions' | 'notifications') {
-  listTab.value = tab;
-  // 每次切换都以服务端状态为准重拉，避免本地已读状态被旧列表覆盖
-  if (tab === 'sessions') void loadSessions();
-  if (tab === 'notifications') void loadNotifications(true);
+async function onRefresh() {
+  refreshing.value = true;
+  try {
+    await loadNotifications(true);
+  } finally {
+    refreshing.value = false;
+  }
 }
 
-function loadMoreNotifications() {
-  if (listLoading.value || !hasMoreNotifications.value) return;
-  notificationPage.value += 1;
+function loadMore() {
+  if (loading.value || !hasMore.value) return;
+  page.value += 1;
   void loadNotifications(false);
-}
-
-function openSession(session: ImSession) {
-  uni.navigateTo({
-    url: `/pages/message/chat?sessionId=${session.sessionId}&name=${encodeURIComponent(
-      session.counselorName ?? '咨询师',
-    )}`,
-  });
 }
 
 async function openNotification(item: Notification) {
@@ -264,26 +296,15 @@ async function openNotification(item: Notification) {
       // 忽略已读失败
     }
   }
-  const refId = item.refId ?? '';
-  if (item.refType === 'report' && refId) {
-    uni.navigateTo({ url: `/pages/report/detail?reportId=${refId}` });
-  } else if (item.refType === 'order' && refId) {
-    uni.navigateTo({ url: `/pages/order/detail?orderId=${refId}` });
-  } else if (item.refType === 'refund') {
-    uni.navigateTo({ url: '/pages/order/index' });
-  } else if (item.refType === 'appointment') {
-    uni.navigateTo({ url: '/pages/appointment/index' });
-  } else if (item.refType === 'im_session' && refId) {
-    uni.navigateTo({ url: `/pages/message/chat?sessionId=${refId}` });
-  } else if (item.refType === 'content' && refId) {
-    uni.navigateTo({ url: `/pages/learning/content?contentId=${refId}` });
-  } else if (item.refType === 'counselor' && refId) {
-    uni.navigateTo({ url: `/pages/counselor/detail?counselorId=${refId}` });
-  } else if (item.refType === 'assessment') {
-    uni.navigateTo({ url: '/pages/assessment/index' });
-  } else {
-    uni.showToast({ title: '该消息暂无关联页面', icon: 'none' });
+  const url = noticeRoute(item);
+  if (!url) {
+    uni.showToast({ title: '该通知没有关联页面', icon: 'none' });
+    return;
   }
+  uni.navigateTo({
+    url,
+    fail: () => uni.showToast({ title: '页面打开失败，请稍后再试', icon: 'none' }),
+  });
 }
 
 async function readAll() {
@@ -303,9 +324,9 @@ async function readAll() {
 
 function startPolling() {
   stopPolling();
+  // 只轮询未读数，避免列表被自动重拉打断浏览和滚动
   pollTimer = setInterval(() => {
     void refreshUnread();
-    if (listTab.value === 'sessions') void loadSessions();
   }, 15_000);
 }
 
@@ -319,13 +340,12 @@ function stopPolling() {
 onShow(() => {
   loggedIn.value = !!loadTokens();
   if (!loggedIn.value) {
-    sessionUnread.value = 0;
+    notifications.value = [];
+    total.value = 0;
     notificationUnread.value = 0;
     void refreshMessageBadge();
     return;
   }
-  // 从其他 tab 切回来时，两个列表都按服务端状态刷新
-  void loadSessions();
   void loadNotifications(true);
   startPolling();
 });
@@ -340,8 +360,8 @@ onUnload(() => {
 </script>
 
 <style scoped>
-/* 与全站原型风格对齐：暖米底 + 白卡 + 品牌橙 */
-.msg-page {
+/* 与全站原型风格一致：暖米底 + 白卡 + 品牌橙 */
+.notice-page {
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -352,33 +372,32 @@ onUnload(() => {
   line-height: 1.5;
 }
 
-/* 自定义导航后留出状态栏高度，和首页/我的保持一致 */
-.msg-status {
+/* 自定义导航后留出状态栏高度，与首页/我的保持一致 */
+.np-status {
   flex: 0 0 80rpx;
   height: 80rpx;
 }
 
-.msg-hd {
+.np-hd {
   display: flex;
   align-items: flex-end;
   gap: 16rpx;
   padding: 4rpx 36rpx 22rpx;
 }
 
-.mh-title {
+.np-title {
   font-size: 44rpx;
   font-weight: 800;
-  color: #3a3531;
   letter-spacing: 1rpx;
 }
 
-.mh-sub {
+.np-sub {
   margin-top: 6rpx;
   font-size: 20rpx;
   color: #a9a19a;
 }
 
-.mh-action {
+.np-readall {
   margin-left: auto;
   padding: 10rpx 22rpx;
   border-radius: 32rpx;
@@ -388,62 +407,131 @@ onUnload(() => {
   font-weight: 600;
 }
 
-/* 分栏：白底胶囊，选中用品牌橙渐变 */
-.msg-seg {
-  display: flex;
-  gap: 8rpx;
-  margin: 0 36rpx 24rpx;
-  padding: 8rpx;
-  background: #fff;
-  border-radius: 26rpx;
-  box-shadow: 0 4rpx 20rpx rgba(90, 70, 50, 0.06);
-}
-
-.seg-item {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8rpx;
-  padding: 18rpx 0;
-  border-radius: 20rpx;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: #807870;
-}
-
-.seg-item.active {
-  background: linear-gradient(135deg, #d98657, #c26f42);
-  color: #fff;
-  box-shadow: 0 6rpx 16rpx rgba(217, 134, 87, 0.28);
-}
-
-.seg-num {
-  min-width: 30rpx;
-  height: 30rpx;
-  padding: 0 9rpx;
-  border-radius: 15rpx;
-  background: #f4e6d9;
-  color: #c26f42;
-  font-size: 18rpx;
-  line-height: 30rpx;
-  text-align: center;
-}
-
-.seg-item.active .seg-num {
-  background: rgba(255, 255, 255, 0.28);
-  color: #fff;
-}
-
-.msg-scroll {
+.np-scroll {
   flex: 1;
   min-height: 0;
   padding: 0 36rpx 32rpx;
 }
 
+/* 分组标题 */
+.np-group-hd {
+  padding: 12rpx 6rpx 14rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #a9a19a;
+  letter-spacing: 1rpx;
+}
+
+/* 通知卡：左侧图标 + 右侧完整信息 */
+.np-card {
+  position: relative;
+  display: flex;
+  gap: 20rpx;
+  padding: 26rpx;
+  margin-bottom: 18rpx;
+  background: #fff;
+  border-radius: 28rpx;
+  box-shadow: 0 4rpx 20rpx rgba(90, 70, 50, 0.06);
+  overflow: hidden;
+}
+
+.np-card.unread {
+  background: linear-gradient(135deg, #fff8f2, #ffffff);
+  box-shadow: 0 6rpx 22rpx rgba(217, 134, 87, 0.12);
+}
+
+.np-card.unread::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 26rpx;
+  bottom: 26rpx;
+  width: 6rpx;
+  border-radius: 0 6rpx 6rpx 0;
+  background: linear-gradient(180deg, #d98657, #c26f42);
+}
+
+.np-ic-wrap {
+  position: relative;
+  flex: 0 0 76rpx;
+  width: 76rpx;
+  height: 76rpx;
+}
+
+.np-ic {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+}
+
+.np-dot {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #c15749;
+  border: 3rpx solid #fff;
+}
+
+.np-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.np-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.np-tag {
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.np-time {
+  flex: 0 0 auto;
+  font-size: 20rpx;
+  color: #a9a19a;
+}
+
+/* 标题不截断，长标题换行完整显示 */
+.np-card-title {
+  margin-top: 6rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #3a3531;
+  word-break: break-all;
+}
+
+/* 正文完整展开，不做行数截断 */
+.np-body {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #6f675f;
+  word-break: break-all;
+}
+
+.np-link {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #c26f42;
+}
+
 /* ---- 未登录 ---- */
 .login-box {
-  margin-top: 160rpx;
+  margin-top: 140rpx;
   padding: 56rpx 44rpx;
   background: #fff;
   border-radius: 32rpx;
@@ -486,172 +574,8 @@ onUnload(() => {
   box-shadow: 0 8rpx 24rpx rgba(217, 134, 87, 0.3);
 }
 
-/* ---- 会话 ---- */
-.m-sess {
-  display: flex;
-  align-items: center;
-  gap: 22rpx;
-  padding: 26rpx;
-  margin-bottom: 18rpx;
-  background: #fff;
-  border-radius: 28rpx;
-  box-shadow: 0 4rpx 20rpx rgba(90, 70, 50, 0.06);
-}
-
-.m-sess.unread {
-  background: linear-gradient(135deg, #fffaf5, #ffffff);
-  box-shadow: 0 6rpx 22rpx rgba(217, 134, 87, 0.12);
-}
-
-.m-ava-wrap {
-  position: relative;
-  flex: 0 0 92rpx;
-  width: 92rpx;
-  height: 92rpx;
-}
-
-.m-ava {
-  width: 92rpx;
-  height: 92rpx;
-  border-radius: 50%;
-  background: #f1eae2;
-}
-
-.m-ava.fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #f3dcc9, #e7c3a6);
-  color: #8a5a33;
-  font-size: 34rpx;
-  font-weight: 700;
-}
-
-.m-sess-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.m-row1 {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-}
-
-.m-row2 {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-  margin-top: 8rpx;
-}
-
-.m-name {
-  flex: 1;
-  font-size: 29rpx;
-  font-weight: 700;
-  color: #3a3531;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.m-time {
-  flex: 0 0 auto;
-  font-size: 20rpx;
-  color: #a9a19a;
-}
-
-.m-last {
-  flex: 1;
-  font-size: 24rpx;
-  color: #807870;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.m-sess.unread .m-last {
-  color: #5a524b;
-}
-
-.m-unread {
-  flex: 0 0 auto;
-  min-width: 34rpx;
-  height: 34rpx;
-  padding: 0 9rpx;
-  border-radius: 17rpx;
-  background: #d98657;
-  color: #fff;
-  font-size: 18rpx;
-  line-height: 34rpx;
-  text-align: center;
-}
-
-/* ---- 通知 ---- */
-.m-noti {
-  position: relative;
-  display: flex;
-  gap: 20rpx;
-  padding: 26rpx;
-  margin-bottom: 18rpx;
-  background: #fff;
-  border-radius: 28rpx;
-  box-shadow: 0 4rpx 20rpx rgba(90, 70, 50, 0.06);
-  overflow: hidden;
-}
-
-.m-noti.unread {
-  background: linear-gradient(135deg, #fff8f2, #ffffff);
-  box-shadow: 0 6rpx 22rpx rgba(217, 134, 87, 0.12);
-}
-
-.m-noti.unread::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 26rpx;
-  bottom: 26rpx;
-  width: 6rpx;
-  border-radius: 0 6rpx 6rpx 0;
-  background: linear-gradient(180deg, #d98657, #c26f42);
-}
-
-.m-noti-ic {
-  flex: 0 0 76rpx;
-  width: 76rpx;
-  height: 76rpx;
-  border-radius: 24rpx;
-  background: #fff4ec;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 34rpx;
-}
-
-.m-noti-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.m-noti-title {
-  flex: 1;
-  font-size: 28rpx;
-  font-weight: 700;
-  color: #3a3531;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.m-noti-body {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 23rpx;
-  color: #807870;
-  line-height: 1.65;
-}
-
-.m-more {
+/* ---- 分页 ---- */
+.np-more {
   width: 240rpx;
   margin: 12rpx auto 24rpx;
   padding: 16rpx 0;
@@ -661,6 +585,13 @@ onUnload(() => {
   background: #fff;
   border-radius: 36rpx;
   box-shadow: 0 4rpx 20rpx rgba(90, 70, 50, 0.06);
+}
+
+.np-end {
+  padding: 10rpx 0 28rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #b8b0a8;
 }
 
 .tip {
