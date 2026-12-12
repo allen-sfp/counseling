@@ -263,7 +263,10 @@ onLoad((options) => {
   quizName.value = safeDecodeParam(options?.name) || '测评中';
   kind.value = safeDecodeParam(options?.kind);
   if (!quizId.value) {
-    uni.showToast({ title: '缺少测评参数', icon: 'none' });
+    // v1.3：不能只 toast + return —— loading 初始为 true 会让页面永远卡在「题目加载中…」。
+    // 统一回首页让用户重新选择测评，其他历史深链也因此不再卡死。
+    uni.showToast({ title: '缺少测评参数，请重新选择', icon: 'none' });
+    setTimeout(() => goHome(), 600);
     return;
   }
   void init();

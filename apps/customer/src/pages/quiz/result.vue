@@ -315,10 +315,19 @@ function goPoster() {
 }
 
 function retest() {
+  // v1.3：分享/历史入口可能没有 quizId（只有 reportId），此时从 report 详情回填。
+  // 仍拿不到则回首页，不能跳 play —— play 收到空 quizId 会直接 return 并卡在「题目加载中…」。
+  const qid = quizId.value || report.value?.quizId || '';
+  if (!qid) {
+    uni.showToast({ title: '测评信息缺失，请从首页重新选择', icon: 'none' });
+    setTimeout(() => goHome(), 600);
+    return;
+  }
+  quizId.value = qid;
   // v0.7.20：redirectTo 而非 navigateTo，避免旧结果页残留在栈中（连点返回会出现重复结果页）。
   // name 仍传给 play.vue 作首帧占位的容错解码兜底，权威名字由 start 接口返回覆盖。
   uni.redirectTo({
-    url: `/pages/quiz/play?quizId=${encodeURIComponent(quizId.value)}&name=${encodeURIComponent(name.value)}&kind=${encodeURIComponent(kind.value)}`,
+    url: `/pages/quiz/play?quizId=${encodeURIComponent(qid)}&name=${encodeURIComponent(name.value)}&kind=${encodeURIComponent(kind.value)}`,
   });
 }
 
@@ -335,7 +344,12 @@ onLoad(async (options) => {
   }
   if (reportId.value) {
     loading.value = !score.value;
-    try { report.value = await quizApi.report(reportId.value); } catch { /* ignore */ }
+    try {
+      report.value = await quizApi.report(reportId.value);
+      // v1.3：分享链接只带 reportId、我的页内存兜底记录可能缺 quizId。
+      // 用报告详情回填，否则「再测一次」跳 play 会因 quizId 为空卡在「题目加载中…」
+      if (!quizId.value && report.value?.quizId) quizId.value = report.value.quizId;
+    } catch { /* ignore */ }
     loading.value = false;
   }
 });
