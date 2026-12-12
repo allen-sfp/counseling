@@ -68,6 +68,7 @@ import { computed, ref } from 'vue';
 import { onLoad, onShareAppMessage } from '@dcloudio/uni-app';
 import { BRAND_LOGO } from '../../utils/brand-logo';
 import { safeDecodeParam } from '../../utils/param-decode';
+import { goHome } from '../../utils/quiz-nav';
 
 const CW = 600;
 const CH = 900;
@@ -99,7 +100,14 @@ const metricUnit = computed(() => {
 const metricCap = computed(() => (isFun.value ? '类型匹配度' : '量表总分'));
 
 function back() {
-  uni.navigateBack();
+  // v1.3：深链/单页栈（如从分享直接进入）时 navigateBack 无上级可退，静默失败=点了没反应。
+  // 有上级就返回，否则回首页，保证按钮永远有响应。
+  const pages = getCurrentPages();
+  if (pages.length > 1) {
+    uni.navigateBack({ fail: () => goHome() });
+  } else {
+    goHome();
+  }
 }
 
 onLoad((options) => {
