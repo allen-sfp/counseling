@@ -38,7 +38,7 @@
       <text class="p-slogan">看见自己，是改变的开始</text>
 
       <view class="p-foot">
-        <view class="p-qr"><text class="p-qr-tx">小程序码</text></view>
+        <image class="p-qr-img" :src="MINI_QR_SRC" mode="aspectFit" />
         <view class="p-foot-tx">
           <text class="p-foot-t">扫码测测你的{{ name }}</text>
           <text class="p-foot-s">拾光心理 · 自我觉察工具</text>
@@ -71,6 +71,8 @@ import { safeDecodeParam } from '../../utils/param-decode';
 
 const CW = 600;
 const CH = 900;
+/** 小程序码：放在 static 目录，预览与 canvas 导出共用 */
+const MINI_QR_SRC = '/static/gh_e6c146d6c1e0_258.jpg';
 
 const quizId = ref('');
 const name = ref('心理测评');
@@ -218,8 +220,27 @@ function resolveLogoPath(): Promise<string | null> {
   // #endif
 }
 
+/** static 里的图片 → canvas 可绘制路径：H5 直接用 src，小程序用 getImageInfo 取本地路径 */
+function resolveStaticImagePath(src: string): Promise<string | null> {
+  // #ifdef H5
+  return Promise.resolve(src);
+  // #endif
+  // #ifndef H5
+  return new Promise((resolve) => {
+    uni.getImageInfo({
+      src,
+      success: (res) => resolve(res.path || null),
+      fail: () => resolve(null),
+    });
+  });
+  // #endif
+}
+
 async function renderCanvas(): Promise<string> {
-  const logoPath = await resolveLogoPath();
+  const [logoPath, qrPath] = await Promise.all([
+    resolveLogoPath(),
+    resolveStaticImagePath(MINI_QR_SRC),
+  ]);
   return new Promise((resolve, reject) => {
     const ctx = uni.createCanvasContext('posterCanvas');
 
@@ -335,15 +356,19 @@ async function renderCanvas(): Promise<string> {
     ctx.fill();
     ctx.fillRect(0, CH - 32, CW, 32);
 
-    // 二维码占位
+    // 小程序码：白底圆角衬 + 图片；取不到图片时退回占位文字，不阻断导出
     roundRect(ctx, 52, 744, 128, 128, 20);
-    ctx.setFillStyle('#F4EDE4');
+    ctx.setFillStyle('#ffffff');
     ctx.fill();
-    ctx.setTextAlign('center');
-    useFont(ctx, 18);
-    ctx.setFillStyle('#B9AC9E');
-    ctx.fillText('小程序码', 116, 814);
-    ctx.setTextAlign('left');
+    if (qrPath) {
+      ctx.drawImage(qrPath, 56, 748, 120, 120);
+    } else {
+      ctx.setTextAlign('center');
+      useFont(ctx, 18);
+      ctx.setFillStyle('#B9AC9E');
+      ctx.fillText('小程序码', 116, 814);
+      ctx.setTextAlign('left');
+    }
 
     useFont(ctx, 25, true);
     ctx.setFillStyle('#3A3531');
@@ -481,11 +506,10 @@ async function savePoster() {
   background: #fff;
   border-radius: 32rpx 32rpx 0 0;
 }
-.p-qr {
-  width: 140rpx; height: 140rpx; border-radius: 22rpx; background: #f4ede4;
-  display: flex; align-items: center; justify-content: center; flex: 0 0 140rpx;
+.p-qr-img {
+  width: 140rpx; height: 140rpx; border-radius: 18rpx; flex: 0 0 140rpx;
+  background: #fff;
 }
-.p-qr-tx { font-size: 20rpx; color: #b9ac9e; }
 .p-foot-tx { flex: 1; min-width: 0; margin-left: 26rpx; }
 .p-foot-t { display: block; font-size: 26rpx; font-weight: 700; color: #3a3531; }
 .p-foot-s { display: block; font-size: 20rpx; color: #a9a19a; margin-top: 10rpx; }
