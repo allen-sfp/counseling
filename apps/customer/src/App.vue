@@ -8,6 +8,13 @@ import { loadCompliance } from './utils/compliance';
 import { initCloudContainer } from './api/cloud-container';
 
 onLaunch(() => {
+  // 注意：小程序码的参数在 query.scene，不是 options.scene（后者是微信场景值数字）
+  const scene = (options as any)?.query?.scene;
+  if (scene) {
+    // scene 就是渠道 code，调后端归因解析落库
+    attributionApi.resolve(scene).catch(() => {});
+  }
+
   // v0.7.18：初始化微信云托管内网通道（仅小程序端生效，H5 为空操作）
   initCloudContainer();
   // 启动即预热 mock 登录（WX_MOCK=true，无需真实授权码），确保测评 API 有 token
