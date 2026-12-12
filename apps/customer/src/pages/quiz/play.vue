@@ -1,12 +1,9 @@
 <template>
   <view class="quiz-page play">
-    <view class="q-hd">
-      <text class="q-hd-back" @click="onBack">‹</text>
-      <text class="q-hd-title">{{ quizName }}</text>
-      <text class="q-hd-tail">
-        <text class="q-hd-home" @click="goHome">首页</text>
-        <text class="q-tiny">{{ answeredCount }}/{{ questions.length }}</text>
-      </text>
+    <!-- v1.3：原生导航栏已显示返回箭头+测评名，自绘头部精简为一行元信息，避免双层挤压换行 -->
+    <view class="q-meta">
+      <text class="q-meta-count">第 {{ answeredCount + 1 }} 题 / 共 {{ questions.length }} 题</text>
+      <text class="q-hd-home" @click="goHome">首页</text>
     </view>
 
     <!-- 进度条 -->
@@ -49,7 +46,7 @@
             :class="{ selected: selected === opt.value }"
             @click="choose(opt.value)"
           >
-            <view class="opt-dot">{{ opt.value }}</view>
+            <view class="opt-dot">{{ opt.letter }}</view>
             <text class="opt-label">{{ opt.label }}</text>
           </view>
         </view>
@@ -103,9 +100,19 @@ const answeredCount = computed(() => questions.value.filter((q) => q.no < curren
 const progressPercent = computed(() =>
   questions.value.length ? Math.round((answeredCount.value / questions.value.length) * 100) : 0,
 );
+/**
+ * v1.3：展示序号（A/B/C/D）与提交值分离。
+ * 趣味题 value 是英文标识（pioneer / earth_anchor 等长串），旧版直接拿它当圆标，
+ * 撑破 48rpx 圆并与中文文案重叠。提交仍用真实 value（后端按它匹配，见 use-quiz-play.optionValue）。
+ */
+function optionLetter(i: number): string {
+  return String.fromCharCode(65 + i);
+}
 const textOptions = computed(() =>
   (current.value?.options || []).map((o, i) => ({
-    value: o.value ?? o.label ?? String(i),
+    letter: optionLetter(i),
+    // 提交值：优先 value，量表题无 value 时用 label，都不存在才回退字母
+    value: o.value ?? o.label ?? optionLetter(i),
     label: o.label ?? o.value ?? '',
   })),
 );
@@ -197,6 +204,8 @@ async function init() {
       selected.value = '';
       uni.setStorageSync(`quiz_session_${quizId.value}`, r.sessionId);
     }
+    // v1.3：测评名交给原生导航栏显示，避免和自绘头部双层叠加
+    uni.setNavigationBarTitle({ title: quizName.value || '测评中' });
   } catch (e) {
     uni.showToast({ title: '题目加载失败', icon: 'none' });
   } finally {
@@ -318,6 +327,9 @@ onUnload(cancelAdvance);
 .q-hd-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .q-hd-tail { flex: 0 0 auto; display: flex; align-items: center; gap: 12rpx; }
 .q-hd-home { font-size: 24rpx; color: #c26f42; padding: 6rpx 16rpx; border: 2rpx solid #e8d8c8; border-radius: 40rpx; white-space: nowrap; }
+/* v1.3：单行元信息条，原生导航栏已承载返回与测评名 */
+.q-meta { display: flex; align-items: center; justify-content: space-between; padding: 4rpx 0 20rpx; }
+.q-meta-count { font-size: 24rpx; color: #8c8378; }
 .hint { display: block; margin: 8rpx 12rpx 160rpx; line-height: 1.6; }
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0;
